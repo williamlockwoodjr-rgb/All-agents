@@ -2,7 +2,7 @@
 ---
 
 
-## [6.9.0](https://github.com/williamlockwoodjr-rgb/All-agents/compare/rea-agents-6.8.0...rea-agents-6.9.0) (2026-11-16)
+## [6.9.0](https://github.com/williamlockwoodjr-rgb/All-agents/compare/rea-agents-6.8.0...rea-agents-6.9.0) (2026-12-05)
 
 
 ### ⚠ BREAKING CHANGES
@@ -1517,6 +1517,7 @@
 * **providers:** verify malformed HTTP acquisition recovery ([ce5373e](https://github.com/williamlockwoodjr-rgb/All-agents/commit/ce5373e42f119f47b5c91759fe00d7a79e96cde7))
 * prune duplicate managed comparison limitation ([ff542ad](https://github.com/williamlockwoodjr-rgb/All-agents/commit/ff542ada4750275c69a7fef44e5e35863be44ff6))
 * prune redundant native parser assertions ([33b4762](https://github.com/williamlockwoodjr-rgb/All-agents/commit/33b4762d5c161abf93d53d656d3e74eff5a3a9bb))
+* raise active Electron MCP test timeout ([cc7d496](https://github.com/williamlockwoodjr-rgb/All-agents/commit/cc7d496e16a6f1489a5c3c2918605cca4be4d147))
 * reduce brittle assertions and test-only runtime paths ([#9289](https://github.com/williamlockwoodjr-rgb/All-agents/issues/9289)) ([352a846](https://github.com/williamlockwoodjr-rgb/All-agents/commit/352a8461272b4214651066f8ffae87f64947ee8b))
 * reduce wording coupling and prune redundant coverage ([1596d6a](https://github.com/williamlockwoodjr-rgb/All-agents/commit/1596d6a275e5569426f1932b5eb1327f0f877f72))
 * **reference:** pin excluded package main resolution ([#7941](https://github.com/williamlockwoodjr-rgb/All-agents/issues/7941)) ([7c57005](https://github.com/williamlockwoodjr-rgb/All-agents/commit/7c5700542ec37756f0974b54b0246c01e397dfa0))
