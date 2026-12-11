@@ -1130,13 +1130,11 @@ export class PcapProvider {
       } catch (cause) {
         if (cause instanceof AnalysisError && cause.cleanupIncomplete)
           throw cause;
-        if (
-          !(
-            cause instanceof AnalysisResourceConstraintError ||
-            cause instanceof AnalysisProtocolError ||
-            cause instanceof AnalysisOutputError
-          )
-        )
+        if (!(
+          cause instanceof AnalysisResourceConstraintError ||
+          cause instanceof AnalysisProtocolError ||
+          cause instanceof AnalysisOutputError
+        ))
           throw cause;
         dnsLimitation = `DNS wire identity extraction was unavailable: ${cause.message}; producer queries and addresses are retained without inferred ownership`;
       }

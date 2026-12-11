@@ -50,13 +50,11 @@ const execute = async (): Promise<string> => {
       );
     return reply;
   } catch (cause: unknown) {
-    if (
-      !(
-        cause instanceof SourceMapFormatFailure ||
-        cause instanceof z.ZodError ||
-        cause instanceof SyntaxError
-      )
-    )
+    if (!(
+      cause instanceof SourceMapFormatFailure ||
+      cause instanceof z.ZodError ||
+      cause instanceof SyntaxError
+    ))
       throw cause;
     return JSON.stringify({
       state: "failure",
