@@ -17,6 +17,14 @@ export function describeReleaseProposalError(error) {
   if (!(error instanceof Error)) return String(error);
   const description = error.message || error.name || "Unknown error";
   const status = error.status;
+  if (
+    status === 403 &&
+    description.includes(
+      "GitHub Actions is not permitted to create or approve pull requests",
+    )
+  ) {
+    return `${description} (HTTP 403). Ask a repository administrator to enable "Allow GitHub Actions to create and approve pull requests" under Settings > Actions > General > Workflow permissions; see docs/development/releasing.md.`;
+  }
   return Number.isInteger(status) && status >= 400 && status <= 599
     ? `${description} (HTTP ${status})`
     : description;

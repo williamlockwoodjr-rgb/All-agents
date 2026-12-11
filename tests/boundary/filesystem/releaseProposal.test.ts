@@ -44,6 +44,25 @@ it("reports an HTTP status when a release proposal error has no message", () => 
   expect(describeReleaseProposalError(new Error("broken"))).toBe("broken");
 });
 
+it("reports the administrator action for GitHub's Actions PR policy denial", () => {
+  const message =
+    "GitHub Actions is not permitted to create or approve pull requests. - https://docs.github.com/rest/pulls/pulls#create-a-pull-request";
+  expect(
+    describeReleaseProposalError(
+      Object.assign(new Error(message), { status: 403 }),
+    ),
+  ).toContain(
+    'enable "Allow GitHub Actions to create and approve pull requests"',
+  );
+  expect(
+    describeReleaseProposalError(
+      Object.assign(new Error("Resource not accessible by integration"), {
+        status: 403,
+      }),
+    ),
+  ).toBe("Resource not accessible by integration (HTTP 403)");
+});
+
 beforeAll(async () => {
   upstream = await import("release-please");
   githubRuntime = require("release-please/build/src/github.js");

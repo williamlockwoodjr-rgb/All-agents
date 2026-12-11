@@ -92,6 +92,17 @@ the optional manual path below. It retains explicit prepare and publish phases.
 
 Automatic main proposals and manual checkpoint preparation use
 `scripts/release-proposal.mjs` with the pinned release-please dependency.
+With the built-in `GITHUB_TOKEN`, a repository administrator must enable
+**Allow GitHub Actions to create and approve pull requests** in **Settings >
+Actions > General > Workflow permissions**, then save. This setting also allows
+workflow approvals; repository or organization policy may restrict it. The
+workflow's `pull-requests: write` permission alone does not override that
+setting. See [GitHub's Actions settings guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests).
+If GitHub rejects PR creation with that policy error, the proposal branch may
+already have been updated. After correcting the setting, trigger a fresh main
+push to regenerate the proposal; rerunning the old push uses its original SHA
+and may not reflect newer main commits.
+
 The controller applies `patches/release-please+17.3.0.patch` only when invoked;
 normal dependency installation and published-package installation do not apply it.
 The patch avoids commit-file backfills, associated PR file lists and path splitting
