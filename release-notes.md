@@ -2,7 +2,7 @@
 ---
 
 
-## [6.9.0](https://github.com/williamlockwoodjr-rgb/All-agents/compare/rea-agents-6.8.0...rea-agents-6.9.0) (2026-12-05)
+## [6.9.0](https://github.com/williamlockwoodjr-rgb/All-agents/compare/rea-agents-6.8.0...rea-agents-6.9.0) (2026-12-11)
 
 
 ### ⚠ BREAKING CHANGES
@@ -358,6 +358,7 @@
 * **ci:** consolidate shared timer limit export ([ebfef27](https://github.com/williamlockwoodjr-rgb/All-agents/commit/ebfef27b4682ed6ed47843bad641a6200bc1942b))
 * **ci:** consume owned command failure output in verifiers ([#9334](https://github.com/williamlockwoodjr-rgb/All-agents/issues/9334)) ([c818ca9](https://github.com/williamlockwoodjr-rgb/All-agents/commit/c818ca9042dae02a8e572c546aa95ee5767a26fc))
 * **ci:** enforce architecture guards before dependency setup ([#8027](https://github.com/williamlockwoodjr-rgb/All-agents/issues/8027)) ([cac6e06](https://github.com/williamlockwoodjr-rgb/All-agents/commit/cac6e0613e314238999ce4cc0249107ae936e8d3))
+* **ci:** explain release proposal pull request policy denial ([6fc0399](https://github.com/williamlockwoodjr-rgb/All-agents/commit/6fc039927f6625a761b423d68fd136e01164c823))
 * **ci:** include hidden VitePress configuration in CodeQL ([#8486](https://github.com/williamlockwoodjr-rgb/All-agents/issues/8486)) ([e5e0dc5](https://github.com/williamlockwoodjr-rgb/All-agents/commit/e5e0dc5542f6a63b790881ac906dc9fcd6d46659))
 * **ci:** own source-map captures and honor browser startup budget ([9031adf](https://github.com/williamlockwoodjr-rgb/All-agents/commit/9031adf0b06cd2f02f4ef813d2e97a51375c3dad))
 * **ci:** preserve lint diagnostics without source locations ([b45a833](https://github.com/williamlockwoodjr-rgb/All-agents/commit/b45a83368c11d02b9ed2acfeb04a19cac747b611))
