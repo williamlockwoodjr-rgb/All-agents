@@ -450,6 +450,6 @@
     "frida": "17.26.4"
   },
   "allowScripts": {
-    "frida@17.23.2": true
+    "frida@17.26.4": true
   }
 }

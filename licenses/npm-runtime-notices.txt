@@ -1,12 +1,12 @@
 REA third-party npm runtime copyright, license and NOTICE texts
 Collected from integrity-verified locked npm archives. Release-specific supplements and upstream notice gaps are identified in their entries.
 External engines are separately obtained; see THIRD_PARTY_NOTICES.md.
-Runtime dependency fingerprint (SHA-256): 0119b7e66d63524f25c35f294b3264a901b764282b7d3bd1d0b493a9143498d0
+Runtime dependency fingerprint (SHA-256): fad6726aa7fdbeafc899a4d8943bb3d83c942bce57c6d445c45a19226f23a7a5
 
-===== @babel/helper-string-parser@8.0.6 =====
+===== @babel/helper-string-parser@8.1.2 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.0.6.tgz
-Integrity: sha512-+6HYEBnsDRZHJtUTAEfMQd0zMDqdFHS7C+5vAsEZqBUr3vEMWOWlHJ0Jz1gS8jJIlCvLsuA6ivmeoqzH936YcA==
+Archive: https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.2.tgz
+Integrity: sha512-TRz5Z0MgfIfWqwEIq/pCpUpEXQxUt2Ig2ZbxG3SdmhSbHMAFFYGOix0kI4JLV371/TA+qWnQ4xWHPWjojkyRFA==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -65,10 +65,10 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-===== @babel/parser@8.0.4 =====
+===== @babel/parser@8.1.2 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/@babel/parser/-/parser-8.0.4.tgz
-Integrity: sha512-srpptsAkEbbNIC/q8nT7o+m6CQe8CJUTV/t7MYc9NnWlgYVtHOb7JH6SorxMhN0kuRJjVqXbKClG6xSbPtzz+g==
+Archive: https://registry.npmjs.org/@babel/parser/-/parser-8.1.2.tgz
+Integrity: sha512-ZDKU7vaX0VORd2BhaO+3FKr/30TKjbUy3SMZcydiPngnAb+MesgUoh5SJcE5EwEyBj14M5J6fK56GuBqvYmOpw==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -94,10 +94,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-===== @babel/types@8.0.4 =====
+===== @babel/types@8.1.2 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/@babel/types/-/types-8.0.4.tgz
-Integrity: sha512-eY+Yn3dCqTGmyiq2QRU66lA5FL8lqqqvecHt0fF3uHONIa7ToYsaCiWV8lOKqAs0Rb2SjixiKFROngnulPtt2g==
+Archive: https://registry.npmjs.org/@babel/types/-/types-8.1.2.tgz
+Integrity: sha512-uXt6qt2f5G61jZwNIzK1RKu7l5Xjt1VXtPPOGuVveha9fxbx0QM94U1kM4pFZKTRLjWK+X8vmwjwbIemJjiQTA==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -126,10 +126,10 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-===== @bufbuild/protobuf@2.16.0 =====
+===== @bufbuild/protobuf@2.17.0 =====
 Declared license: (Apache-2.0 AND BSD-3-Clause)
-Archive: https://registry.npmjs.org/@bufbuild/protobuf/-/protobuf-2.16.0.tgz
-Integrity: sha512-FWa0sPlqYGJgpTs6OxBRcL/AW4JT0OIO+W1ajerluoTVh8CV0B7XM1qsNCRgnkSCkRCgOICKHRQlY17jrsm0+Q==
+Archive: https://registry.npmjs.org/@bufbuild/protobuf/-/protobuf-2.17.0.tgz
+Integrity: sha512-hcPkSz6D7MiTU/5VBBhK+kxaYDoOdQ6yJRFJ3kS8Nydp+VZXfg1vrpABKPNod8bXMufsVCmiUJVIKFzCzta4uw==
 Scope: npm runtime dependency, including optional platform packages.
 
 The locked archive omits standalone license files. The Apache license is preserved from its v2.16.0 upstream commit; the BSD notice is embedded in the integrity-verified archive.
@@ -405,10 +405,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-===== @clack/core@1.4.3 =====
+===== @clack/core@1.6.0 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/@clack/core/-/core-1.4.3.tgz
-Integrity: sha512-/kr3UWNtdJfxZtPgDqUOmG2pvwlmcLGheex5yiZKdwbzZJxhV+HMNR9QNmyY5cGwTNV6LrR7Jtp+KjhUAP1qBQ==
+Archive: https://registry.npmjs.org/@clack/core/-/core-1.6.0.tgz
+Integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -424,10 +424,10 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-===== @clack/prompts@1.7.0 =====
+===== @clack/prompts@1.9.0 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/@clack/prompts/-/prompts-1.7.0.tgz
-Integrity: sha512-y7/yvZ2TPAnR9+jnc00klvNNLkJiXFFrQA/hlLCcxA9a2A4zQIOimyFQ9XfwYKiGD1fb5GY8vbKIIgO8d5Tb2A==
+Archive: https://registry.npmjs.org/@clack/prompts/-/prompts-1.9.0.tgz
+Integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -1082,10 +1082,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-===== @modelcontextprotocol/client@2.3.1 =====
+===== @modelcontextprotocol/client@2.4.0 =====
 Declared license: Apache-2.0
-Archive: https://registry.npmjs.org/@modelcontextprotocol/client/-/client-2.3.1.tgz
-Integrity: sha512-mIGZXpHsjnZ6lD+gD/WCMpR5k8yVQQ8nNFH1N0Srf7AvnwTUMYD6pvTY8ng2+He5FfV7YMZLmrjL7cLa/cc3dQ==
+Archive: https://registry.npmjs.org/@modelcontextprotocol/client/-/client-2.4.0.tgz
+Integrity: sha512-LgrD2OphHuG12vfKFKz6SOnq7bKHQmhGJIAYdD+MZBn2npHEyry6uD8zvktodtl5CQM85MO0anUyD9JwmUmxww==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -1308,10 +1308,10 @@ CC-BY-4.0. See https://creativecommons.org/licenses/by/4.0/legalcode for
 the full license text.
 
 
-===== @modelcontextprotocol/core@2.3.1 =====
+===== @modelcontextprotocol/core@2.4.0 =====
 Declared license: Apache-2.0
-Archive: https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.3.1.tgz
-Integrity: sha512-laVmIhPGpWi7rG9q+0UigblRN0Hws/Yjlb6qLFtVqryXVLkc4h+yN8z731POD2LnAGQlFe7/tXhUm7Bi0YB91g==
+Archive: https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.4.0.tgz
+Integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -1534,10 +1534,10 @@ CC-BY-4.0. See https://creativecommons.org/licenses/by/4.0/legalcode for
 the full license text.
 
 
-===== @modelcontextprotocol/server@2.3.1 =====
+===== @modelcontextprotocol/server@2.4.0 =====
 Declared license: Apache-2.0
-Archive: https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.3.1.tgz
-Integrity: sha512-e59MfWuSssj6DoQ96JCTqdW1AXT5/XtnTl0WWd6MU1Ka434fFUGGosCLJbGNySDhHGvxQWoRWK137FXYFkYNWw==
+Archive: https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.4.0.tgz
+Integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -1995,10 +1995,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-===== @zip.js/zip.js@2.15.0 =====
+===== @zip.js/zip.js@2.25.0 =====
 Declared license: BSD-3-Clause
-Archive: https://registry.npmjs.org/@zip.js/zip.js/-/zip.js-2.15.0.tgz
-Integrity: sha512-hYAuHAaWjt0axbofaDL5XUlmrQPsBDcK3f45ApZuh6N+8UGVk26GoGdtGDvcvzahsHytTQ6DtBVXwG9IcCMjjQ==
+Archive: https://registry.npmjs.org/@zip.js/zip.js/-/zip.js-2.25.0.tgz
+Integrity: sha512-oNRqUuU1XFu6G5d7Z0jufJ9dS9WteO0xiU/PNxsUrb4itZCsSbn191jpJzU00Gmc6S680X3DPZeF5EV4zAEMAg==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -3740,10 +3740,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-===== evmole@0.9.3 =====
+===== evmole@0.9.4 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/evmole/-/evmole-0.9.3.tgz
-Integrity: sha512-UhO5HMAoEPCupSxvBJPlm/L0Qk/KVJ/OJo3r4EyhXADIEHqU5aTkAzsBfzk4lXGjqxVnaYbh1GPSmZtmSHFnQQ==
+Archive: https://registry.npmjs.org/evmole/-/evmole-0.9.4.tgz
+Integrity: sha512-bXy0WM9YHff/wj4WWrfRH4jtQlxxBbC0oNx/AMzmrLrzzn63w5RKzQohNYNHjoclc/Yb3x6Rg8k/j33lbCmHtw==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- third_party/evmole/LICENSE (unchanged upstream 0.9.3 license) ---
@@ -4289,10 +4289,10 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-===== ignore@7.0.6 =====
+===== ignore@7.0.14 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/ignore/-/ignore-7.0.6.tgz
-Integrity: sha512-BAg6QkE8W+TuQLrrw0Ugr7HegXduRuuj8/ti2kSOc+jz1dmx8/WNcjr6XGnq5YpDWxFwwaavqD0+jIUOKelTsw==
+Archive: https://registry.npmjs.org/ignore/-/ignore-7.0.14.tgz
+Integrity: sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE-MIT ---
@@ -4349,10 +4349,10 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-===== incur@0.6.1 =====
+===== incur@0.7.1 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/incur/-/incur-0.6.1.tgz
-Integrity: sha512-QgaPKsKH+/3SLdUTSkCYwMWzL56vO3wn7iheEwKE0jOtWSa9Irzn8KeyhkRIkTzHW0ReiQwo0EtT8bBGR9PpMw==
+Archive: https://registry.npmjs.org/incur/-/incur-0.7.1.tgz
+Integrity: sha512-tXEStxASXtVWOjY7wNBBMy03+3HPpiLPkrEaqNb5iYerRNRWqTYqwdAEgLfU6Ga2OUrz9LpRuMWFvdj5kIaUlg==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -4751,10 +4751,10 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
-===== isomorphic-git@1.38.7 =====
+===== isomorphic-git@1.44.15 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/isomorphic-git/-/isomorphic-git-1.38.7.tgz
-Integrity: sha512-2J2rCV7gTgcpscEDT7PjU5shbsKKI10E4RqBlPDI3LmMXDjSKsN2w1jTIKiay14v87sPDfXjJkgp/Rrxc0zlSg==
+Archive: https://registry.npmjs.org/isomorphic-git/-/isomorphic-git-1.44.15.tgz
+Integrity: sha512-jm7drCsGNOuyAKCKiZ9n0WtGImsEjfTbms0HxLHJF3H8A+luGSerLnVFeAo/gADjF8PrdLzmO/p2G/0IqjNwig==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE.md ---
@@ -4946,10 +4946,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-===== lossless-json@4.3.1 =====
+===== lossless-json@4.3.3 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/lossless-json/-/lossless-json-4.3.1.tgz
-Integrity: sha512-SqD/Bg3ZfltBJ2Z14hJ/BihnvtV553WO4g9/ePtlp4lrnl9jF3AdIJt53A/Wkg/0Li+LMfxaBqgx1MiFZdQlpQ==
+Archive: https://registry.npmjs.org/lossless-json/-/lossless-json-4.3.3.tgz
+Integrity: sha512-FGFrGArHsv7BRiYOf37ZRieT9HlKw+Kpu9HvtpYjcoOEo8lqNkjny8A2YAfWNWWQC+9pcLIrLZ+IviKJhaHwGQ==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE.md ---
@@ -5403,10 +5403,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-===== parse5@8.0.1 =====
+===== parse5@8.1.1 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/parse5/-/parse5-8.0.1.tgz
-Integrity: sha512-z1e/HMG90obSGeidlli3hj7cbocou0/wa5HacvI3ASx34PecNjNQeaHNo5WIZpWofN9kgkqV1q5YvXe3F0FoPw==
+Archive: https://registry.npmjs.org/parse5/-/parse5-8.1.1.tgz
+Integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -5432,10 +5432,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-===== entities@8.1.0 =====
+===== entities@9.0.0 =====
 Declared license: BSD-2-Clause
-Archive: https://registry.npmjs.org/entities/-/entities-8.1.0.tgz
-Integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==
+Archive: https://registry.npmjs.org/entities/-/entities-9.0.0.tgz
+Integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -5601,10 +5601,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-===== playwright-core@1.64.1 =====
+===== playwright-core@1.65.1 =====
 Declared license: Apache-2.0
-Archive: https://registry.npmjs.org/playwright-core/-/playwright-core-1.64.1.tgz
-Integrity: sha512-BC4s8y6SEVA6Q1rSxZTto8hI1KUI3xXlHGZgvGqP4IqPdI/a6FX9H29IDNz7vKo9l21b6LfYosScPL6M3xxyDQ==
+Archive: https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.1.tgz
+Integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -7973,10 +7973,10 @@ used by default, but certain options use it (e.g., the optional closure compiler
 flag will run closure compiler from third_party/).
 
 
-===== plist@5.0.0 =====
+===== plist@5.1.1 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/plist/-/plist-5.0.0.tgz
-Integrity: sha512-20N+g1DvMm/DFRbsvER7tT4wDryq0WunK7VMkDaiJcKNapAnUMkTsAnacFYf8n420F4Hf6/hefgmJRkMb1M0fg==
+Archive: https://registry.npmjs.org/plist/-/plist-5.1.1.tgz
+Integrity: sha512-n55fGiwWNHf6zFdP9qvtr1x7P898lfJ/rbDvB3pYqVRcO+iG3sl5SSkGSLiIoAI9ZZc2F3Ga/5wPtM8EqhgSqA==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -8348,10 +8348,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-===== semver@7.8.5 =====
+===== semver@7.8.6 =====
 Declared license: ISC
-Archive: https://registry.npmjs.org/semver/-/semver-7.8.5.tgz
-Integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==
+Archive: https://registry.npmjs.org/semver/-/semver-7.8.6.tgz
+Integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -8587,10 +8587,10 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-===== sisteransi@1.0.5 =====
+===== sisteransi@2.0.0 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/sisteransi/-/sisteransi-1.0.5.tgz
-Integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==
+Archive: https://registry.npmjs.org/sisteransi/-/sisteransi-2.0.0.tgz
+Integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/license ---
@@ -8618,10 +8618,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-===== smol-toml@1.9.0 =====
+===== smol-toml@1.9.1 =====
 Declared license: BSD-3-Clause
-Archive: https://registry.npmjs.org/smol-toml/-/smol-toml-1.9.0.tgz
-Integrity: sha512-hpd+HLON7HdZXqYchMM/+LaTTbdK0AU3NngIJ4KVyWbY9bfQqdL9cD+4yf6dUoU2Ap4VsU0JkQi6FxAI1B2mXQ==
+Archive: https://registry.npmjs.org/smol-toml/-/smol-toml-1.9.1.tgz
+Integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -8706,10 +8706,10 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
-===== stream-chain@4.2.6 =====
+===== stream-chain@4.4.2 =====
 Declared license: BSD-3-Clause
-Archive: https://registry.npmjs.org/stream-chain/-/stream-chain-4.2.6.tgz
-Integrity: sha512-1zeJ8CrtJfmiba26ui8jXkq/xLRFvhzkdH02D5QLO9Cnovgeb28IJxg88DdraWnjnkbOol/++uIAybJbJhk7ig==
+Archive: https://registry.npmjs.org/stream-chain/-/stream-chain-4.4.2.tgz
+Integrity: sha512-6WQtf7XW70N8/IXV4DfpTswi0VHTahsB0nO5UlLGp5HarJN+Q7VHT5HvBMlH9x0x77e+kJFnQkhkCdvFkwv2Vw==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -8727,10 +8727,10 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-===== stream-json@3.7.0 =====
+===== stream-json@3.9.0 =====
 Declared license: BSD-3-Clause
-Archive: https://registry.npmjs.org/stream-json/-/stream-json-3.7.0.tgz
-Integrity: sha512-rCSBdcBP/bPk6T8QFcxAj1MSzAuc5i49cYW6IE7sYObNEPccBJIUiL6fU9c9BWt40aJK0siVynLX7lWaW8alXw==
+Archive: https://registry.npmjs.org/stream-json/-/stream-json-3.9.0.tgz
+Integrity: sha512-kL2w6owYCdzCRApK9/9HI7Vgrd+0iWE5tTGc8P/AS2AdPoHcFTQwUek66sbMpfaX73lgHvDN+u1AoRC/dzB1Hw==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -9028,10 +9028,10 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 
 
-===== ws@8.21.0 =====
+===== ws@8.23.0 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/ws/-/ws-8.21.0.tgz
-Integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==
+Archive: https://registry.npmjs.org/ws/-/ws-8.23.0.tgz
+Integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -9089,10 +9089,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-===== yaml@2.9.0 =====
+===== yaml@2.9.1 =====
 Declared license: ISC
-Archive: https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz
-Integrity: sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==
+Archive: https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz
+Integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -9112,10 +9112,10 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 
-===== zod@4.6.6 =====
+===== zod@4.6.7 =====
 Declared license: MIT
-Archive: https://registry.npmjs.org/zod/-/zod-4.6.6.tgz
-Integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==
+Archive: https://registry.npmjs.org/zod/-/zod-4.6.7.tgz
+Integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- package/LICENSE ---
@@ -9595,10 +9595,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 
-===== frida@17.23.2 =====
+===== frida@17.26.4 =====
 Declared license: LGPL-2.0 WITH WxWindows-exception-3.1
-Archive: https://registry.npmjs.org/frida/-/frida-17.23.2.tgz
-Integrity: sha512-gRCmmTUFdEILyHRN1b66erRoXafwsfWTqXyoBBqkSCFX0Ue7Jhvs/KhA3JO0XrgITNlPd91QAGsFvWzh0mhVgg==
+Archive: https://registry.npmjs.org/frida/-/frida-17.26.4.tgz
+Integrity: sha512-835gtBbbZNGOnp4g9hP0/RMfdPizuJZIH1P/N6IRbhKNGvtJtdXqf2oTXdLCZuRsxj/MbJwTV357JDFlijujqg==
 Scope: npm runtime dependency, including optional platform packages.
 
 --- Declared metadata and supplemental licensing texts ---
