@@ -1,7 +1,7 @@
 {
   "name": "rea-agents",
   "mcpName": "io.github.morluto/rea",
-  "version": "6.8.0",
+  "version": "7.0.0",
   "description": "Reverse engineer anything from your terminal or agent with one CLI and MCP server.",
   "license": "MIT",
   "repository": {
@@ -378,7 +378,7 @@
     "ajv-formats": "3.0.1",
     "canonicalize": "3.0.0",
     "cborg": "6.1.3",
-    "cross-spawn": "7.0.6",
+    "cross-spawn": "7.1.0",
     "diff": "9.0.0",
     "evmole": "0.9.3",
     "graphql": "17.1.0",
