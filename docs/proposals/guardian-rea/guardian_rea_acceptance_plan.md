@@ -42,7 +42,7 @@ packet capture, audit log excerpt, or equivalent). Untested items remain
 | Test                                                   | Status                                                                 |
 | ------------------------------------------------------ | ---------------------------------------------------------------------- |
 | Source inventory of effects, families, routes          | Done in companion docs (source-derived)                                |
-| Pin expected tool catalog hash/count for future trials | Procedure below; 253 tools OBSERVED at tip (count pin only until hash) |
+| Pin expected tool catalog hash/count for future trials | Pin this [catalog](../../reference/mcp-contracts.md#generated-catalog) |
 
 **Catalog pin procedure (for a future mock/live trial branch):**
 
