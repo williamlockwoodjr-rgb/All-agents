@@ -84,7 +84,7 @@ jobs:
     needs: scope
     if: vars.REA_CODEQL_ADVANCED == 'true' && needs.scope.outputs.run == 'true'
     name: Analyze production (${{ matrix.language }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.language == 'swift' && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 45
     permissions:
       contents: read
@@ -102,10 +102,16 @@ jobs:
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
-          build-mode: none
+          build-mode: ${{ matrix.language == 'swift' && 'manual' || 'none' }}
           config-file: .github/codeql/production.yml
           threads: 2
           ram: 4096
+      - name: Build Swift helpers
+        if: matrix.language == 'swift'
+        run: |
+          ln -s "$GITHUB_WORKSPACE/bridge/native/ReaNativeUI.swift" "$RUNNER_TEMP/main.swift"
+          xcrun swiftc bridge/native/NativeUIChildren.swift bridge/native/NativeUIValues.swift "$RUNNER_TEMP/main.swift" -o "$RUNNER_TEMP/rea-native-ui"
+          xcrun swiftc bridge/process/ProcessRunTokenReader.swift bridge/process/ProcessRunTokenReaderMain.swift -o "$RUNNER_TEMP/rea-process-token-reader"
       - name: Analyze production code
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:

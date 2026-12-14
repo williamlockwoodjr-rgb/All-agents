@@ -54,6 +54,7 @@ const workflowDocument = z
       }),
       analyze: z.object({
         needs: z.literal("scope"),
+        "runs-on": z.string(),
         if: z.string(),
         permissions: z.object({
           contents: z.literal("read"),
@@ -65,7 +66,9 @@ const workflowDocument = z
         }),
         steps: z.array(
           z.object({
-            uses: z.string(),
+            uses: z.string().optional(),
+            if: z.string().optional(),
+            run: z.string().optional(),
             with: z.record(z.string(), z.unknown()).optional(),
           }),
         ),
@@ -183,17 +186,25 @@ it("uses the scope in a bounded workflow gated on administrator activation", () 
   expect(job.strategy.matrix.language).toBe(
     "${{ fromJSON(needs.scope.outputs.languages) }}",
   );
+  expect(job["runs-on"]).toBe(
+    "${{ matrix.language == 'swift' && 'macos-latest' || 'ubuntu-latest' }}",
+  );
+  const build = job.steps.find(
+    (step) => step.if === "matrix.language == 'swift'",
+  );
+  expect(build?.run).toContain("ReaNativeUI.swift");
+  expect(build?.run).toContain("ProcessRunTokenReaderMain.swift");
   const init = job.steps.find((step) =>
-    step.uses.startsWith("github/codeql-action/init@"),
+    step.uses?.startsWith("github/codeql-action/init@"),
   );
   expect(init?.with).toMatchObject({
     "config-file": ".github/codeql/production.yml",
-    "build-mode": "none",
+    "build-mode": "${{ matrix.language == 'swift' && 'manual' || 'none' }}",
     threads: 2,
     ram: 4096,
   });
   const analyze = job.steps.find((step) =>
-    step.uses.startsWith("github/codeql-action/analyze@"),
+    step.uses?.startsWith("github/codeql-action/analyze@"),
   );
   expect(analyze?.with).toMatchObject({
     category: "/language:${{ matrix.language }}",
@@ -212,6 +223,10 @@ const selectPr = (files: readonly string[]) =>
   );
 
 it("selects affected CodeQL languages on pull requests and fails closed on shared or unknown inputs", () => {
+  expect(selectPr(["bridge/native/ReaNativeUI.swift"])).toMatchObject({
+    run: true,
+    languages: ["swift"],
+  });
   for (const event of ["push", "schedule", "workflow_dispatch"]) {
     expect(
       planCodeqlLanguages(

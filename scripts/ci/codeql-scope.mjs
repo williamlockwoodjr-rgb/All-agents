@@ -3,10 +3,15 @@ import { matchesGlob } from "node:path";
 import { pathToFileURL } from "node:url";
 
 /** @type {readonly import("./codeql-scope.d.mts").CodeqlLanguage[]} */
-export const CODEQL_LANGUAGES = ["javascript-typescript", "python", "actions"];
+export const CODEQL_LANGUAGES = [
+  "javascript-typescript",
+  "python",
+  "actions",
+  "swift",
+];
 
 // Inputs excluded by .github/codeql/production.yml plus pure prose, assets, and
-// source languages outside CodeQL's javascript-typescript/python/actions extractors.
+// source languages outside CodeQL's configured extractors.
 const EXCLUDED_PATTERNS = [
   "tests/**",
   "scripts/fixtures/**",
@@ -26,7 +31,7 @@ const EXCLUDED_PATTERNS = [
   "website/locales/**/*.po",
   "website/locales/**/*.pot",
   "**/*.{png,jpg,jpeg,gif,svg,ico,webp}",
-  "bridge/**/*.{java,swift}",
+  "bridge/**/*.java",
   "native/windows/**/*.{cc,cpp,c,h,hpp}",
   "**/*.{go,sol,rs}",
 ];
@@ -106,6 +111,10 @@ export function planCodeqlLanguages(request, repository) {
     let matched = false;
     if (isActionsInput(file)) {
       selected.add("actions");
+      matched = true;
+    }
+    if (file.endsWith(".swift")) {
+      selected.add("swift");
       matched = true;
     }
     if (isPythonInput(file)) {

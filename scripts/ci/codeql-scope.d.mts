@@ -1,4 +1,8 @@
-export type CodeqlLanguage = "javascript-typescript" | "python" | "actions";
+export type CodeqlLanguage =
+  | "javascript-typescript"
+  | "python"
+  | "actions"
+  | "swift";
 
 export interface CodeqlScopeRequest {
   readonly event: string | undefined;
