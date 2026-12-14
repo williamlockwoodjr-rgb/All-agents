@@ -2,7 +2,7 @@
 ---
 
 
-## [6.9.0](https://github.com/williamlockwoodjr-rgb/All-agents/compare/rea-agents-6.8.0...rea-agents-6.9.0) (2026-12-11)
+## [6.9.0](https://github.com/williamlockwoodjr-rgb/All-agents/compare/rea-agents-6.8.0...rea-agents-6.9.0) (2026-12-14)
 
 
 ### ⚠ BREAKING CHANGES
