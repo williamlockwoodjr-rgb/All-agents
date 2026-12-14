@@ -1039,6 +1039,7 @@
 * **release:** anchor release proposal baseline ([76322d6](https://github.com/williamlockwoodjr-rgb/All-agents/commit/76322d6edf94d779b6d956e869da6d5fcd0aa9bc))
 * **release:** reject missing manifest release boundaries ([bc14312](https://github.com/williamlockwoodjr-rgb/All-agents/commit/bc143125edd223b7e0d315d5ea7efdc270c29f9e))
 * report provider admission failures as typed codes ([#8066](https://github.com/williamlockwoodjr-rgb/All-agents/issues/8066)) ([317bf3f](https://github.com/williamlockwoodjr-rgb/All-agents/commit/317bf3fe235e655b2d752d3be261cc0da7d00f2b))
+* restore compatible release proposal dependency ([f6ce874](https://github.com/williamlockwoodjr-rgb/All-agents/commit/f6ce874aed43594d5a431a606d8d20dfedbd7baa))
 * retain address context cleanup failures ([#8417](https://github.com/williamlockwoodjr-rgb/All-agents/issues/8417)) ([7c755f2](https://github.com/williamlockwoodjr-rgb/All-agents/commit/7c755f2147528151d8186278d1c739fbf455f238))
 * retain integrity conflicts for duplicate artifact paths ([9e0bc71](https://github.com/williamlockwoodjr-rgb/All-agents/commit/9e0bc71e7878d3e93a91ff270e796f204e492fe1))
 * **rizin:** keep debug targets off the debugger command stream ([#8647](https://github.com/williamlockwoodjr-rgb/All-agents/issues/8647)) ([fe677f6](https://github.com/williamlockwoodjr-rgb/All-agents/commit/fe677f6cf9853fb12490dfb8ef23ccae3a551049))
