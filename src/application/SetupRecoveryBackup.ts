@@ -115,9 +115,11 @@ export const preserveCurrentRecoveryBackup = async (
     try {
       await copy(source, backupPath);
     } catch (cause: unknown) {
-      if (
-        !(cause instanceof Error && "code" in cause && cause.code === "EEXIST")
-      )
+      if (!(
+        cause instanceof Error &&
+        "code" in cause &&
+        cause.code === "EEXIST"
+      ))
         return err({
           kind: "copy",
           path: backupPath,
