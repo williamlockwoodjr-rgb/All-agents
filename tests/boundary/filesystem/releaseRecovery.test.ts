@@ -306,6 +306,14 @@ it("limits recovery to verification and dependent MCP publication from the relea
     "pull-requests": "read",
   });
   const steps = workflow.jobs.verify.steps;
+  for (const { uses, with: inputs } of steps) {
+    expect(uses).not.toBe("./.github/actions/npm-cache");
+    expect(uses ?? "").not.toMatch(/^actions\/cache/);
+    if (uses?.startsWith("actions/setup-node@")) {
+      expect(inputs).toMatchObject({ "package-manager-cache": false });
+      expect(inputs).not.toHaveProperty("cache");
+    }
+  }
   for (const name of ["verified-release-package", "rea-test-runtime"])
     expect(
       steps.find((candidate) => candidate.with?.name === name)?.with,
