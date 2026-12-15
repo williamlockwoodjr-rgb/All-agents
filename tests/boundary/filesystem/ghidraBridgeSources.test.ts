@@ -57,9 +57,23 @@ const installation = async (
     ].join("\n"),
   );
   await chmod(javac, 0o755);
+  // Only this test process sees the fixture as an enumerated JDK.
+  // Production discovery never consults a test flag or an extra search path.
+  const discovery = join(root, "fixture-discovery.mjs");
+  await writeFile(
+    discovery,
+    [
+      'import fs from "node:fs";',
+      'import { syncBuiltinESMExports } from "node:module";',
+      "const original = fs.globSync;",
+      `fs.globSync = (patterns, ...rest) => Array.isArray(patterns) && patterns.includes("/usr/lib/jvm/*") ? [${JSON.stringify(javaHome)}] : original(patterns, ...rest);`,
+      "syncBuiltinESMExports();",
+    ].join("\n"),
+  );
   const scratchParent = join(root, "scratch");
   await mkdir(scratchParent);
   return {
+    discovery,
     scratchParent,
     javacMarker: join(root, "javac-invocations"),
     environment: {
@@ -71,6 +85,26 @@ const installation = async (
     },
   };
 };
+
+it.skipIf(process.platform === "win32")(
+  "rejects an unlisted JAVA_HOME before invoking the compiler",
+  async () => {
+    const fixture = await installation();
+    await expect(
+      execute(process.execPath, ["scripts/verify-ghidra-bridge-sources.mjs"], {
+        env: fixture.environment,
+        timeout: 30_000,
+      }),
+    ).rejects.toMatchObject({
+      code: 1,
+      stderr: expect.stringContaining("JAVA_HOME must select"),
+    });
+    await expect(readFile(fixture.javacMarker)).rejects.toMatchObject({
+      code: "ENOENT",
+    });
+    expect(await readdir(fixture.scratchParent)).toEqual([]);
+  },
+);
 
 type AdmissionCase = {
   name: string;
@@ -131,7 +165,11 @@ it.skipIf(process.platform === "win32").each(admissionCases)(
     const fixture = await installation(properties, compilerStatus);
     const run = execute(
       process.execPath,
-      ["scripts/verify-ghidra-bridge-sources.mjs"],
+      [
+        "--import",
+        fixture.discovery,
+        "scripts/verify-ghidra-bridge-sources.mjs",
+      ],
       {
         cwd: process.cwd(),
         env: fixture.environment,
