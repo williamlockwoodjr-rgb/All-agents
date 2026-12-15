@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { ghidraCompiler } from "./lib/ghidra-compiler.mjs";
 import { verifyProjectCoverage } from "./verify-real-ghidra-project-coverage.mjs";
 
 import { execFile } from "node:child_process";
@@ -92,7 +93,7 @@ const pePath = join(fixtureRoot, "rea-ghidra-cross-x86_64.exe");
 const peImportLibraryPath = join(fixtureRoot, "rea-ghidra-cross-x86_64.lib");
 const machObjectPath = join(fixtureRoot, "rea-ghidra-cross-x86_64.o");
 const malformedPath = join(fixtureRoot, "rea-ghidra-malformed");
-const compiler = process.env.REA_CC ?? "cc";
+const compiler = ghidraCompiler();
 const clang = process.env.REA_CLANG ?? "clang";
 const lld = process.env.REA_LLD ?? "ld.lld";
 const lldLink = process.env.REA_LLD_LINK ?? "lld-link";

@@ -1,3 +1,4 @@
+import { ghidraCompiler } from "./lib/ghidra-compiler.mjs";
 import { AnalysisSettings } from "../dist/application/AnalysisSettings.js";
 import { runtimeAnalysisConfig } from "../dist/config/runtimeAnalysisSettings.js";
 import assert from "node:assert/strict";
@@ -134,7 +135,7 @@ try {
       : "slow-decompile.so",
   );
   const compiler = {
-    command: process.env.REA_CC ?? "cc",
+    command: ghidraCompiler(),
     arguments: [
       ...(process.platform === "darwin" ? ["-dynamiclib"] : ["-shared"]),
       "-fPIC",

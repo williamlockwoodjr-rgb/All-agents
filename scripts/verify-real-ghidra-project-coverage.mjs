@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { ghidraCompiler } from "./lib/ghidra-compiler.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
@@ -127,9 +128,8 @@ export async function verifyProjectCoverage(run) {
   };
   const result = await withVerifierCleanup(async () => {
     await mkdir(projects);
-    // REA_CC is the invoking developer's explicitly selected compiler, not target input.
     await command(
-      process.env.REA_CC ?? "cc",
+      ghidraCompiler(),
       [
         "-O0",
         "-g",
