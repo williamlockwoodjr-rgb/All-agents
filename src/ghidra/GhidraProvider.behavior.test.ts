@@ -2032,6 +2032,11 @@ describe("Ghidra failures during cancellation cleanup", () => {
           "Ghidra decompilation of 0x401000 exceeded the 5-second configured decompilation limit (ghidra.decompile_timeout_seconds; launch seed REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS)",
       },
       {
+        remoteCode: "regex_work_limit",
+        projectedCode: "resource_constraint",
+        message: "Ghidra regex search exceeded its character processing limit.",
+      },
+      {
         remoteCode: "regex_stack_exhausted",
         projectedCode: "resource_constraint",
         message:
@@ -2076,12 +2081,11 @@ describe("Ghidra failures during cancellation cleanup", () => {
         { REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: "5" },
       );
       const client = await createElfClient(ghidra);
-      const result =
-        remoteCode === "regex_stack_exhausted"
-          ? await client.execute("search_procedures", { pattern: "(a+)+$" })
-          : await client.execute("procedure_pseudo_code", {
-              procedure: "main",
-            });
+      const result = remoteCode.startsWith("regex_")
+        ? await client.execute("search_procedures", { pattern: "(a+)+$" })
+        : await client.execute("procedure_pseudo_code", {
+            procedure: "main",
+          });
       if (result.ok) throw new Error("Expected the observed remote failure");
       const projected = projectAnalysisError(result.error);
       expect(projected.code).toBe(
@@ -2101,7 +2105,7 @@ describe("Ghidra failures during cancellation cleanup", () => {
         expect(invocation).not.toContain(retained);
       if (!cancelled) {
         expect(projected.message).toContain(
-          remoteCode === "regex_stack_exhausted"
+          remoteCode.startsWith("regex_")
             ? "remain available"
             : "remains usable",
         );

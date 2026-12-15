@@ -1498,7 +1498,8 @@ const projectPrimarySessionError = (
     );
   if (
     failure.kind === "remote" &&
-    failure.remoteCode === "regex_stack_exhausted"
+    (failure.remoteCode === "regex_stack_exhausted" ||
+      failure.remoteCode === "regex_work_limit")
   ) {
     const outcome = ghidraRequestOutcome(
       failure,
@@ -1508,7 +1509,7 @@ const projectPrimarySessionError = (
     );
     return new AnalysisResourceConstraintError(
       operation,
-      "memory",
+      failure.remoteCode === "regex_work_limit" ? "cpu" : "memory",
       outcome.userMessage,
       null,
       {

@@ -5152,7 +5152,41 @@ public final class ReaGhidraBridge extends HeadlessScript {
         };
     }
 
+    // One budget per search, shared by every candidate and subsequence. A
+    // character read also counts when the matcher backtracks over old input.
+    private static final class RegexBudget {
+        private int remaining = 64 * 1024 * 1024;
+
+        void charge(int count) {
+            if (count > remaining)
+                throw new RequestFailure("regex_work_limit",
+                    "Ghidra regex search exceeded its character processing limit.");
+            remaining -= count;
+        }
+    }
+
+    private record RegexInput(String text, RegexBudget budget) implements CharSequence {
+        public int length() { return text.length(); }
+
+        public char charAt(int index) {
+            budget.charge(1);
+            return text.charAt(index);
+        }
+
+        public CharSequence subSequence(int start, int end) {
+            java.util.Objects.checkFromToIndex(start, end, length());
+            budget.charge(end - start);
+            return new RegexInput(text.substring(start, end), budget);
+        }
+
+        public String toString() { return text; }
+    }
+
     private static ValueMatcher regexMatcher(String expression, boolean caseSensitive) {
+        if (expression.length() > 8192)
+            throw new RequestFailure("regex_work_limit",
+                "Ghidra regex patterns are limited to 8192 UTF-16 code units.");
+        RegexBudget budget = new RegexBudget();
         Pattern pattern;
         try {
             pattern = Pattern.compile(
@@ -5172,7 +5206,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
         }
         return value -> {
             try {
-                return pattern.matcher(value).find();
+                return pattern.matcher(new RegexInput(value, budget)).find();
             }
             catch (StackOverflowError exhausted) {
                 throw regexStackExhausted(expression, "matching");
