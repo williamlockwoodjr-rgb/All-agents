@@ -3,7 +3,13 @@
 This compiles the shipped Java producer with controlled Ghidra and upstream API
 doubles and real Gson. It checks late failures, success, partial recovery, and
 cancellation against the transaction and report contract. It does not test the
-real Ghidra APIs or engine. With JDK 21+ and a Gson jar already available:
+real Ghidra APIs or engine.
+
+Three doubles share fully qualified names with production NativeAOT classes.
+Keep them as `.java.in` templates so CodeQL sees only the production definitions.
+The runner copies them to temporary `.java` files before compilation.
+
+With JDK 21+ and a Gson jar already available:
 
 ```sh
 JAVA_HOME=/path/to/jdk GSON_JAR=/path/to/gson.jar npm run test:local -- src/ghidra/extensions/nativeaot/NativeAotProducer.test.ts
