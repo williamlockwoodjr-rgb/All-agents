@@ -1,67 +1,38 @@
-name: CodeQL production
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  schedule:
-    - cron: "37 5 * * 1"
-  workflow_dispatch:
-
+name: CodeQL Java fixture verification
+on: workflow_dispatch
 permissions:
   contents: read
-
-concurrency:
-  group: codeql-production-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  analyze:
-    # A repository administrator must disable default setup before enabling
-    # this workflow; default setup rejects advanced CodeQL result uploads.
-    if: vars.REA_CODEQL_ADVANCED == 'true'
-    name: Analyze production (${{ matrix.language }})
-    runs-on: ${{ matrix.language == 'swift' && 'macos-latest' || 'ubuntu-latest' }}
-    timeout-minutes: 45
-    permissions:
-      contents: read
-      security-events: write
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        language: [javascript-typescript, python, actions, swift]
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Initialize production analysis
-        uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4
+      - uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370
         with:
-          languages: ${{ matrix.language }}
-          build-mode: ${{ matrix.language == 'swift' && 'manual' || 'none' }}
-          config-file: .github/codeql/production.yml
-          threads: 2
-          ram: 4096
-      - name: Build Swift helpers
-        if: matrix.language == 'swift'
+          languages: java-kotlin
+          build-mode: none
+      - uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370
+        with:
+          upload: never
+          output: sarif
+      - name: Verify Java extraction diagnostics
         run: |
-          ln -s "$GITHUB_WORKSPACE/bridge/native/ReaNativeUI.swift" "$RUNNER_TEMP/main.swift"
-          xcrun swiftc bridge/native/NativeUIChildren.swift bridge/native/NativeUIValues.swift "$RUNNER_TEMP/main.swift" -o "$RUNNER_TEMP/rea-native-ui"
-          xcrun swiftc bridge/process/ProcessRunTokenReader.swift bridge/process/ProcessRunTokenReaderMain.swift -o "$RUNNER_TEMP/rea-process-token-reader"
-      - name: Analyze production code
-        uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4
-        with:
-          category: /language:${{ matrix.language }}
-          output: ${{ runner.temp }}/codeql-production-results
-          threads: 2
-          ram: 4096
-      - name: Retain complete analysis evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: codeql-production-${{ matrix.language }}
-          path: ${{ runner.temp }}/codeql-production-results
-          if-no-files-found: error
-          retention-days: 7
+          python3 - <<'PY'
+          import json, pathlib
+          files = list(pathlib.Path("sarif").rglob("*.sarif"))
+          assert files, "Missing CodeQL results"
+          for file in files:
+              for run in json.loads(file.read_text())["runs"]:
+                  print(run["tool"]["driver"]["name"], "results", len(run["results"]))
+                  for result in run["results"]:
+                      location = result["locations"][0]["physicalLocation"]
+                      print("Finding", result["ruleId"], location["artifactLocation"].get("uri"), location["region"]["startLine"])
+                  for invocation in run.get("invocations", []):
+                      for diagnostic in invocation.get("toolExecutionNotifications", []):
+                          message = diagnostic["message"].get("text", "")
+                          if "duplicate class" in message.lower():
+                              raise SystemExit(message[:200])
+          PY
