@@ -2,7 +2,7 @@
 ---
 
 
-## [6.9.0](https://github.com/williamlockwoodjr-rgb/All-agents/compare/rea-agents-6.8.0...rea-agents-6.9.0) (2026-12-14)
+## [6.9.0](https://github.com/williamlockwoodjr-rgb/All-agents/compare/rea-agents-6.8.0...rea-agents-6.9.0) (2026-12-15)
 
 
 ### ⚠ BREAKING CHANGES
@@ -474,6 +474,7 @@
 * **decompile:** retain published output receipts ([#9633](https://github.com/williamlockwoodjr-rgb/All-agents/issues/9633)) ([694edef](https://github.com/williamlockwoodjr-rgb/All-agents/commit/694edef9516eb0d2e90a1340e36d7877d30f6d49))
 * **deps:** patch fast-uri, qs and HTTP/3 certifi ([#7704](https://github.com/williamlockwoodjr-rgb/All-agents/issues/7704)) ([e556134](https://github.com/williamlockwoodjr-rgb/All-agents/commit/e556134302f055936c0295838d72ebcd5454bc96)), closes [#7700](https://github.com/williamlockwoodjr-rgb/All-agents/issues/7700)
 * **deps:** patch Vite and isolate ASAR tooling ([#9374](https://github.com/williamlockwoodjr-rgb/All-agents/issues/9374)) ([08637b0](https://github.com/williamlockwoodjr-rgb/All-agents/commit/08637b0c24b98ac9b32b925f1237aff57cabe601))
+* **deps:** update affected runtime, release and skills dependencies ([4af678d](https://github.com/williamlockwoodjr-rgb/All-agents/commit/4af678da9f6a501bcb8ca3e3520700c718f51692))
 * **deps:** upgrade zod without narrowing timestamp inputs ([e3066c1](https://github.com/williamlockwoodjr-rgb/All-agents/commit/e3066c1705316b53b08f84814ae929eb6563e511))
 * **desktop:** align exported XML formatting whitespace ([#9020](https://github.com/williamlockwoodjr-rgb/All-agents/issues/9020)) ([d774422](https://github.com/williamlockwoodjr-rgb/All-agents/commit/d77442228d769ba20d7006bf4befea3a4c2f06d9))
 * **desktop:** bound exported task array-index conversion ([#9139](https://github.com/williamlockwoodjr-rgb/All-agents/issues/9139)) ([ee2f5b9](https://github.com/williamlockwoodjr-rgb/All-agents/commit/ee2f5b965a7b5cb0036444330d89fa32302f7845))
@@ -1051,6 +1052,7 @@
 * **rust:** read rustc commit paths written with a Windows separator ([#9542](https://github.com/williamlockwoodjr-rgb/All-agents/issues/9542)) ([ca16744](https://github.com/williamlockwoodjr-rgb/All-agents/commit/ca1674473ce19e65421eee97a7a5bfe301b90b61))
 * **rust:** state inflate limits on the consumed zlib stream ([#8835](https://github.com/williamlockwoodjr-rgb/All-agents/issues/8835)) ([6c3c5eb](https://github.com/williamlockwoodjr-rgb/All-agents/commit/6c3c5ebc69c408f938ec200b58c8876548fed2c6))
 * **search:** clarify regex diagnostics and recovery ([#8776](https://github.com/williamlockwoodjr-rgb/All-agents/issues/8776)) ([63b66fa](https://github.com/williamlockwoodjr-rgb/All-agents/commit/63b66fa4981ee7688ac39492bca29ff89d0b120e))
+* **security:** remediate 32 Dependabot vulnerability alerts ([96db7d3](https://github.com/williamlockwoodjr-rgb/All-agents/commit/96db7d32a0d65f840b17ec37493ccd0f970031d5))
 * **server:** preserve cleanup failure diagnostics ([7cc33fc](https://github.com/williamlockwoodjr-rgb/All-agents/commit/7cc33fcf7ea7c8568f676eed6007c7749bf260f1))
 * **session:** align resource-only status and snapshot recovery ([#7896](https://github.com/williamlockwoodjr-rgb/All-agents/issues/7896)) ([845080a](https://github.com/williamlockwoodjr-rgb/All-agents/commit/845080aef61b4e1b0d051da8f873f4cd00d20f1b))
 * **session:** classify unavailable snapshot prerequisites ([477f63a](https://github.com/williamlockwoodjr-rgb/All-agents/commit/477f63ae2155ec77562b04671baf6fff4d2eb6d3))
