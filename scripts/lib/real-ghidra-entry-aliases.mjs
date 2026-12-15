@@ -1,3 +1,4 @@
+import { systemCompiler } from "./system-build-tool.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -19,7 +20,7 @@ export async function verifyGhidraEntryAliases({
   env,
 }) {
   const exec = promisify(execFile);
-  const compiler = process.env.REA_CC ?? "cc";
+  const compiler = systemCompiler(process.env.REA_CC);
   const workspace = await mkdtemp(join(tmpdir(), "rea-ghidra-entry-aliases-"));
   const source = fileURLToPath(
     new URL("../../tests/conformance/ghidra/entry-aliases.c", import.meta.url),

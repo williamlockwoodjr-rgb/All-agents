@@ -33,7 +33,7 @@ jobs:
         shell: bash
         run: |
           tarball="$(npm pack --silent)"
-          prefix="${RUNNER_TEMP}/rea-prefix"
+          prefix="${GITHUB_WORKSPACE}/.cache/rea-prefix"
           npm install --global --prefix "${prefix}" "./${tarball}"
           echo "REA_VERIFY_SERVER_COMMAND=${prefix}/bin/rea" >> "${GITHUB_ENV}"
       - name: Verify clean Linux setup through CLI and MCP

@@ -550,7 +550,7 @@ sockets to recover.
 `verify:setup:linux` exercises installation on a clean supported Linux runner as
 root. Use a disposable VM: this lane installs Hopper and its Linux runtime
 dependencies through the system package manager. Set `REA_VERIFY_SERVER_COMMAND`
-to the CLI entrypoint being verified. The command builds and checks source-owned
+to the absolute path of the checkout’s installed `.cache/rea-prefix/bin/rea`. The command builds and checks source-owned
 ELF fixtures before testing the read-only Hopper setup plan, approved
 installation, scoped doctor, real CLI/MCP analysis, rejection of a modified
 launcher, idempotent setup without requesting a reinstall, and owned child

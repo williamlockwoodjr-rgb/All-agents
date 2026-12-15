@@ -1,3 +1,4 @@
+import { linuxSetupCommand } from "./lib/linux-setup-command.mjs";
 import { execFile } from "node:child_process";
 import { access, appendFile, chmod, copyFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -13,10 +14,10 @@ import {
 
 const execFileAsync = promisify(execFile);
 const verifierRun = createVerifierRun();
-const command = process.env.REA_VERIFY_SERVER_COMMAND;
+
 if (process.platform !== "linux" || process.getuid?.() !== 0)
   throw new Error("Linux setup verification requires a root Linux runner");
-if (!command) throw new Error("REA_VERIFY_SERVER_COMMAND is required");
+const command = linuxSetupCommand(process.env.REA_VERIFY_SERVER_COMMAND);
 await assertCleanLinuxHopperRuntime();
 try {
   await access("/opt/hopper/bin/Hopper");

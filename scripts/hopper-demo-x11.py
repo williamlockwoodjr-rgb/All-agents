@@ -637,9 +637,11 @@ def authorize_display(
     xauth_path: str,
 ) -> None:
     try:
+        if xauth_path != "/usr/bin/xauth":
+            raise FileNotFoundError("Unsupported xauth path")
         authorized = subprocess.run(
             [
-                xauth_path,
+                "/usr/bin/xauth",
                 "-q",
                 "-f",
                 str(authority),
@@ -760,9 +762,11 @@ def start_xvfb(
             continue
         authorize_display(authority, display_name, args.xauth)
         try:
+            if args.xvfb != "/usr/bin/Xvfb":
+                raise FileNotFoundError("Unsupported Xvfb path")
             process = subprocess.Popen(
                 [
-                    args.xvfb,
+                    "/usr/bin/Xvfb",
                     display_name,
                     "-screen",
                     "0",
@@ -835,7 +839,7 @@ def run_launch(args: argparse.Namespace) -> int:
     owner = OwnerLifetime(args.owner_stdin)
     if not owner.alive():
         return 0
-    hopper = Path(args.hopper)
+    hopper = Path(args.hopper).resolve()
     socket = Path(args.socket)
     try:
         # The parent owns publisher/package interpretation. Recheck its admitted
@@ -883,7 +887,7 @@ def run_launch(args: argparse.Namespace) -> int:
         )
         # Children must not consume or retain REA's lifetime pipe.
         child = subprocess.Popen(
-            command, env=hopper_environment, stdin=subprocess.DEVNULL
+            [str(hopper), *command[1:]], env=hopper_environment, stdin=subprocess.DEVNULL
         )
         leader = os.getpid()
         os.environ["XAUTHORITY"] = str(authority)

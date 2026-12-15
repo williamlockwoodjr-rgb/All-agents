@@ -19,13 +19,14 @@ def resource_exit(status, marker):
     os._exit(status)
 
 try:
-    implementation = os.path.join(os.path.dirname(__file__), "launch_impl.py")
-    with open(implementation, "rb") as handle:
-        source = handle.read()
-    exec(compile(source, implementation, "exec"), {
-        "__file__": implementation,
-        "__name__": "__main__",
-    })
+    import runpy
+    import stat
+
+    # Accept only the packaged source file, never a symlink or directory.
+    implementation = os.path.join(os.path.dirname(os.path.realpath(__file__)), "launch_impl.py")
+    if not stat.S_ISREG(os.lstat(implementation).st_mode):
+        raise RuntimeError("Expected a regular adapter source file")
+    runpy.run_path(implementation, run_name="__main__")
 except MemoryError:
     # Reserved status: an observed allocation failure, including imports/compile.
     resource_exit(75, b"M")

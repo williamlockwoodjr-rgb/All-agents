@@ -5,6 +5,7 @@
 // operation and surfaces only after import and auto-analysis. This check
 // reports the same javac diagnostics without launching Ghidra or selecting,
 // importing or executing a target.
+import { jdkExecutable } from "./lib/system-build-tool.mjs";
 import { spawnSync } from "node:child_process";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
@@ -100,9 +101,7 @@ const sources = sourceNames
   .map((name) => relative(root, join(bridge, name)))
   .sort();
 
-const javac = process.env.JAVA_HOME
-  ? join(process.env.JAVA_HOME, "bin", "javac")
-  : "javac";
+const javac = jdkExecutable("javac");
 const banner = run(javac, ["-version"]);
 if (banner.error || banner.status !== 0)
   fail(`javac is unavailable: ${banner.error?.message ?? output(banner)}`);

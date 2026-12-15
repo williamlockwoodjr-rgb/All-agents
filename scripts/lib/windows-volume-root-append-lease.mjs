@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createInterface } from "node:readline";
-import { resolve } from "node:path";
+import { boundaryExecutable } from "./windows-boundary-fixture.mjs";
 
 const withDeadline = async (promise, milliseconds, description) => {
   let timer;
@@ -28,7 +28,7 @@ export async function verifyVolumeRootAppendLease({
   verifyAdmission,
 }) {
   const lease = spawn(
-    resolve(fixturePath),
+    boundaryExecutable(fixturePath),
     ["volume-root-append-lease", volumeRoot],
     { stdio: ["pipe", "pipe", "pipe"], windowsHide: true },
   );
