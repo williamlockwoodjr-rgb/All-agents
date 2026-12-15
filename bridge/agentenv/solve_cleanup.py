@@ -14,8 +14,19 @@ from pathlib import Path
 DOCKER_TIMEOUT_S = 30
 
 
+def _docker_executable() -> str:
+    """Use a host installation even when the caller controls PATH."""
+    requested = os.environ.get("REA_DOCKER_COMMAND") or "docker"
+    for executable in ("/usr/bin/docker", "/usr/local/bin/docker", "/snap/bin/docker"):
+        if requested not in ("docker", executable):
+            continue
+        if os.path.isfile(executable) and os.access(executable, os.X_OK):
+            return executable
+    raise RuntimeError("Docker cleanup requires an executable at a supported system path")
+
+
 def _docker(*args: str) -> str:
-    command = os.environ.get("REA_DOCKER_COMMAND") or "docker"
+    command = _docker_executable()
     try:
         result = subprocess.run([command, *args], capture_output=True, text=True, check=False,
                                 timeout=DOCKER_TIMEOUT_S)

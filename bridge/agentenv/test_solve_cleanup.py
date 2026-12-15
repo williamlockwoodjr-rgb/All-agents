@@ -94,13 +94,34 @@ class SolveCleanupTest(unittest.TestCase):
 
 
 class DockerTimeoutTest(unittest.TestCase):
+    def test_untrusted_override_stops_before_launch(self):
+        with patch.dict(os.environ, {"REA_DOCKER_COMMAND": "/tmp/docker"}), \
+                patch.object(solve_cleanup.subprocess, "run") as run:
+            with self.assertRaisesRegex(RuntimeError, "supported system path"):
+                solve_cleanup._docker("ps")
+            run.assert_not_called()
+
+    def test_system_selection_ignores_path_and_honors_explicit_install(self):
+        with patch.dict(os.environ, {"REA_DOCKER_COMMAND": "docker", "PATH": "/tmp"}), \
+                patch.object(os.path, "isfile", return_value=True), \
+                patch.object(os, "access", return_value=True):
+            self.assertEqual(solve_cleanup._docker_executable(), "/usr/bin/docker")
+            os.environ["REA_DOCKER_COMMAND"] = "/usr/local/bin/docker"
+            self.assertEqual(solve_cleanup._docker_executable(), "/usr/local/bin/docker")
+
+    def test_missing_install_does_not_fall_back_to_path(self):
+        with patch.dict(os.environ, {"REA_DOCKER_COMMAND": "docker"}), \
+                patch.object(os.path, "isfile", return_value=False):
+            with self.assertRaisesRegex(RuntimeError, "supported system path"):
+                solve_cleanup._docker_executable()
+
     @unittest.skipIf(os.name == "nt", "the stand-in Docker command is a POSIX shell script")
     def test_stuck_docker_check_is_named_and_stopped_before_reas_cleanup_deadline(self):
         with tempfile.TemporaryDirectory() as folder:
             docker = Path(folder) / "docker"
             docker.write_text("#!/bin/sh\nexec sleep 30\n", encoding="utf-8")
             docker.chmod(docker.stat().st_mode | stat.S_IXUSR)
-            with patch.dict(os.environ, {"REA_DOCKER_COMMAND": str(docker)}), \
+            with patch.object(solve_cleanup, "_docker_executable", return_value=str(docker)), \
                     patch.object(solve_cleanup, "DOCKER_TIMEOUT_S", 0.5):
                 started = time.monotonic()
                 with self.assertRaisesRegex(RuntimeError, r"^Docker ps -aq did not finish within 0\.5 seconds$"):
