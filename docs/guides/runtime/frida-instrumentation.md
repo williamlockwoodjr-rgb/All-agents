@@ -1,6 +1,6 @@
 # Frida instrumentation
 
-REA exposes Frida device and process discovery, attach or spawn sessions, and caller-authored JavaScript instrumentation through the CLI and MCP. The Node bindings are an optional package dependency and load only when a Frida operation runs. REA does not install Frida server on a target.
+REA exposes Frida device and process discovery, attach or spawn sessions, and caller-authored JavaScript instrumentation through the CLI and MCP. The Node bindings load only when a Frida operation runs. The published package declares Frida as an optional peer. To opt in, supply `frida@17.30.0` in the same host project as REA. Review the native installer and use a host lockfile that resolves Frida’s minimatch dependency to the reviewed version `11.0.10` before enabling the binding. Source checkouts include Frida for development. REA does not install Frida server on a target.
 
 For remote devices, pass a host with an optional port (`host[:port]`; bracket IPv6 addresses) and any token, certificate, origin, or keepalive options on that operation. The keepalive interval is measured in seconds, matching Frida Core 17.23.2. Authentication values are held only for the active call or session and are excluded from Evidence. Do not embed credentials in the endpoint address.
 

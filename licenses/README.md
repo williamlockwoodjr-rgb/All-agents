@@ -44,8 +44,8 @@ remain explicitly identified in the runtime texts. Do not describe those
 entries as complete recovered attribution.
 
 `frida@17.30.0` also lacks an original standalone notice in its npm archive and
-tagged Node source. Its declared license and the preserved licensing supplements
-are recorded explicitly without inferring a copyright holder or year.
+tagged Node source. It is a development dependency and optional peer. Its licensing supplements
+remain available separately from the runtime inventory.
 
 These records do not establish the legal accuracy of upstream metadata or
 prove that every upstream source-file attribution has been supplied in an

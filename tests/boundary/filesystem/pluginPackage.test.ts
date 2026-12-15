@@ -81,3 +81,17 @@ it("refuses a stale lock before producing a release artifact", () => {
     "matching v3 package lock",
   );
 });
+
+it("keeps Frida opt-in and out of the published runtime lock", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const manifest = JSON.parse(await readFile("package.json", "utf8"));
+  const lock = JSON.parse(await readFile("package-lock.json", "utf8"));
+  const { packageJson, shrinkwrap } = pluginPackageMetadata(manifest, lock);
+  expect(packageJson.peerDependencies.frida).toBe(
+    manifest.devDependencies.frida,
+  );
+  expect(packageJson.peerDependenciesMeta.frida.optional).toBe(true);
+  expect(packageJson.bundleDependencies).not.toContain("frida");
+  expect(packageJson.optionalDependencies?.frida).toBeUndefined();
+  expect(shrinkwrap.packages["node_modules/frida"]).toBeUndefined();
+});

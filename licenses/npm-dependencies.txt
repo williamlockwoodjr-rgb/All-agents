@@ -2,7 +2,7 @@ REA npm dependency inventory
 Prepared from the root package-lock.json; refresh this inventory when locked dependencies change.
 License identifiers are upstream lockfile declarations, not a legal assessment.
 Runtime includes transitive and optional platform packages; development includes build, test and website tooling.
-Locked package entries: 939; runtime: 170.
+Locked package entries: 939; runtime: 137.
 Full runtime copyright/license/NOTICE texts: npm-runtime-notices.txt.
 
 @algolia/abtesting@1.25.0 | development | MIT
@@ -650,7 +650,7 @@ unist-util-visit-parents@3.1.1 | development | MIT
   Package: https://www.npmjs.com/package/@inquirer/type/v/4.2.0
   Archive: https://registry.npmjs.org/@inquirer/type/-/type-4.2.0.tgz
   Integrity: sha512-2rnHX8RPo4glJYqnFc/v3nQeIhDcjyRRyaT7MGcfL/8xv/8K03SXYoA2tX06WVSKywWOE/ncbG3dtuzLjR5TCQ==
-@isaacs/nonrecursive-glob-match@1.1.0 | runtime | BlueOak-1.0.0
+@isaacs/nonrecursive-glob-match@1.1.0 | development | BlueOak-1.0.0
   Lockfile path: node_modules/@isaacs/nonrecursive-glob-match
   Package: https://www.npmjs.com/package/@isaacs/nonrecursive-glob-match/v/1.1.0
   Archive: https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz
@@ -2080,12 +2080,12 @@ available-typed-arrays@1.0.7 | runtime | MIT
   Package: https://www.npmjs.com/package/available-typed-arrays/v/1.0.7
   Archive: https://registry.npmjs.org/available-typed-arrays/-/available-typed-arrays-1.0.7.tgz
   Integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==
-balanced-match@4.0.4 | runtime | MIT
+balanced-match@4.0.4 | development | MIT
   Lockfile path: node_modules/balanced-match
   Package: https://www.npmjs.com/package/balanced-match/v/4.0.4
   Archive: https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz
   Integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==
-base64-js@1.5.1 | runtime, optional | MIT
+base64-js@1.5.1 | development | MIT
   Lockfile path: node_modules/base64-js
   Package: https://www.npmjs.com/package/base64-js/v/1.5.1
   Archive: https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz
@@ -2100,7 +2100,7 @@ before-after-hook@2.2.3 | development | Apache-2.0
   Package: https://www.npmjs.com/package/before-after-hook/v/2.2.3
   Archive: https://registry.npmjs.org/before-after-hook/-/before-after-hook-2.2.3.tgz
   Integrity: sha512-NzUnlZexiaH/46WDhANlyR2bXRopNg4F/zuSA3OpZnllCUgRaOF2znDioDWrmbNVsuZk6l9pMquQB38cfBZwkQ==
-bindings@1.5.0 | runtime, optional | MIT
+bindings@1.5.0 | development | MIT
   Lockfile path: node_modules/bindings
   Package: https://www.npmjs.com/package/bindings/v/1.5.0
   Archive: https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz
@@ -2110,17 +2110,17 @@ birpc@2.9.0 | development | MIT
   Package: https://www.npmjs.com/package/birpc/v/2.9.0
   Archive: https://registry.npmjs.org/birpc/-/birpc-2.9.0.tgz
   Integrity: sha512-KrayHS5pBi69Xi9JmvoqrIgYGDkD6mcSe/i6YKi3w5kekCLzrX4+nawcXqrj2tIp50Kw/mT/s3p+GVK0A0sKxw==
-bl@4.1.0 | runtime, optional | MIT
+bl@4.1.0 | development | MIT
   Lockfile path: node_modules/bl
   Package: https://www.npmjs.com/package/bl/v/4.1.0
   Archive: https://registry.npmjs.org/bl/-/bl-4.1.0.tgz
   Integrity: sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==
-buffer@5.7.1 | runtime, optional | MIT
+buffer@5.7.1 | development | MIT
   Lockfile path: node_modules/bl/node_modules/buffer
   Package: https://www.npmjs.com/package/buffer/v/5.7.1
   Archive: https://registry.npmjs.org/buffer/-/buffer-5.7.1.tgz
   Integrity: sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==
-readable-stream@3.6.2 | runtime, optional | MIT
+readable-stream@3.6.2 | development | MIT
   Lockfile path: node_modules/bl/node_modules/readable-stream
   Package: https://www.npmjs.com/package/readable-stream/v/3.6.2
   Archive: https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz
@@ -2130,7 +2130,7 @@ boolbase@2.0.0 | development | ISC
   Package: https://www.npmjs.com/package/boolbase/v/2.0.0
   Archive: https://registry.npmjs.org/boolbase/-/boolbase-2.0.0.tgz
   Integrity: sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==
-brace-expansion@5.0.12 | runtime | MIT
+brace-expansion@5.0.12 | development | MIT
   Lockfile path: node_modules/brace-expansion
   Package: https://www.npmjs.com/package/brace-expansion/v/5.0.12
   Archive: https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz
@@ -2210,7 +2210,7 @@ chardet@2.2.0 | development | MIT
   Package: https://www.npmjs.com/package/chardet/v/2.2.0
   Archive: https://registry.npmjs.org/chardet/-/chardet-2.2.0.tgz
   Integrity: sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==
-chownr@1.1.4 | runtime, optional | ISC
+chownr@1.1.4 | development | ISC
   Lockfile path: node_modules/chownr
   Package: https://www.npmjs.com/package/chownr/v/1.1.4
   Archive: https://registry.npmjs.org/chownr/-/chownr-1.1.4.tgz
@@ -2440,7 +2440,7 @@ decompress-response@6.0.0 | runtime | MIT
   Package: https://www.npmjs.com/package/decompress-response/v/6.0.0
   Archive: https://registry.npmjs.org/decompress-response/-/decompress-response-6.0.0.tgz
   Integrity: sha512-aW35yZM6Bb/4oJlZncMH2LCoZtJXTRxES17vE3hoRiowU2kWHaJKFkSBDnDR+cm9J+9QhXmREyIfv0pji9ejCQ==
-deep-extend@0.6.0 | runtime, optional | MIT
+deep-extend@0.6.0 | development | MIT
   Lockfile path: node_modules/deep-extend
   Package: https://www.npmjs.com/package/deep-extend/v/0.6.0
   Archive: https://registry.npmjs.org/deep-extend/-/deep-extend-0.6.0.tgz
@@ -2470,7 +2470,7 @@ detect-indent@6.1.0 | development | MIT
   Package: https://www.npmjs.com/package/detect-indent/v/6.1.0
   Archive: https://registry.npmjs.org/detect-indent/-/detect-indent-6.1.0.tgz
   Integrity: sha512-reYkTUJAZb9gUuZ2RvVCNhVHdg62RHnJ7WJl8ftMi4diZ6NWlciOzQN88pUhSELEwflJht4oQDv0F0BMlwaYtA==
-detect-libc@2.1.2 | runtime | Apache-2.0
+detect-libc@2.1.2 | development | Apache-2.0
   Lockfile path: node_modules/detect-libc
   Package: https://www.npmjs.com/package/detect-libc/v/2.1.2
   Archive: https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz
@@ -2555,7 +2555,7 @@ empathic@2.1.0 | development | MIT
   Package: https://www.npmjs.com/package/empathic/v/2.1.0
   Archive: https://registry.npmjs.org/empathic/-/empathic-2.1.0.tgz
   Integrity: sha512-AnfC1ATldl49/cvZdLPDjBfrRNwbDO05aibiOtzQu3qtlbJtomNLhF30HEtn/7iBz50dlMECqATo3fG0LrdEgw==
-end-of-stream@1.4.5 | runtime, optional | MIT
+end-of-stream@1.4.5 | development | MIT
   Lockfile path: node_modules/end-of-stream
   Package: https://www.npmjs.com/package/end-of-stream/v/1.4.5
   Archive: https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz
@@ -2640,7 +2640,7 @@ execa@9.6.1 | development | MIT
   Package: https://www.npmjs.com/package/execa/v/9.6.1
   Archive: https://registry.npmjs.org/execa/-/execa-9.6.1.tgz
   Integrity: sha512-9Be3ZoN4LmYR90tUoVu2te2BsbzHfhJyfEiAVfz7N5/zv+jduIfLrV2xdQXOHbaD6KgpGdO9PRPM1Y4Q9QkPkA==
-expand-template@2.0.3 | runtime, optional | (MIT OR WTFPL)
+expand-template@2.0.3 | development | (MIT OR WTFPL)
   Lockfile path: node_modules/expand-template
   Package: https://www.npmjs.com/package/expand-template/v/2.0.3
   Archive: https://registry.npmjs.org/expand-template/-/expand-template-2.0.3.tgz
@@ -2695,7 +2695,7 @@ figures@6.1.0 | development | MIT
   Package: https://www.npmjs.com/package/figures/v/6.1.0
   Archive: https://registry.npmjs.org/figures/-/figures-6.1.0.tgz
   Integrity: sha512-d+l3qxjSesT4V7v2fh+QnmFnUWv9lSpjarhShNTgBOfA0ttejbQUAlHLitbjkoRiDulW0OPoQPYIGhIC8ohejg==
-file-uri-to-path@1.0.0 | runtime, optional | MIT
+file-uri-to-path@1.0.0 | development | MIT
   Lockfile path: node_modules/file-uri-to-path
   Package: https://www.npmjs.com/package/file-uri-to-path/v/1.0.0
   Archive: https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz
@@ -2725,12 +2725,12 @@ formatly@0.12.3 | development | MIT
   Package: https://www.npmjs.com/package/formatly/v/0.12.3
   Archive: https://registry.npmjs.org/formatly/-/formatly-0.12.3.tgz
   Integrity: sha512-jGtjZLVw6OXvfwqxrxYBc+x+CxmOcMT/KjZagmkrYCQTEtQxJPablRqZPFSNq75drNsHsadjb1djIsE9KE705w==
-frida@17.30.0 | runtime, optional | LGPL-2.0 WITH WxWindows-exception-3.1
+frida@17.30.0 | development | LGPL-2.0 WITH WxWindows-exception-3.1
   Lockfile path: node_modules/frida
   Package: https://www.npmjs.com/package/frida/v/17.30.0
   Archive: https://registry.npmjs.org/frida/-/frida-17.30.0.tgz
   Integrity: sha512-j7JF7wWaz62uCrmB8Vz0piW8F0A2dTcNPPIyaWsaRKM4iCtdsMxu/In5djZ3Dt5ueqB1a3lnNUYNpgixgd4XAg==
-fs-constants@1.0.0 | runtime, optional | MIT
+fs-constants@1.0.0 | development | MIT
   Lockfile path: node_modules/fs-constants
   Package: https://www.npmjs.com/package/fs-constants/v/1.0.0
   Archive: https://registry.npmjs.org/fs-constants/-/fs-constants-1.0.0.tgz
@@ -2780,7 +2780,7 @@ get-tsconfig@4.14.3 | development | MIT
   Package: https://www.npmjs.com/package/get-tsconfig/v/4.14.3
   Archive: https://registry.npmjs.org/get-tsconfig/-/get-tsconfig-4.14.3.tgz
   Integrity: sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==
-github-from-package@0.0.0 | runtime, optional | MIT
+github-from-package@0.0.0 | development | MIT
   Lockfile path: node_modules/github-from-package
   Package: https://www.npmjs.com/package/github-from-package/v/0.0.0
   Archive: https://registry.npmjs.org/github-from-package/-/github-from-package-0.0.0.tgz
@@ -2900,7 +2900,7 @@ iconv-lite@0.7.3 | development | MIT
   Package: https://www.npmjs.com/package/iconv-lite/v/0.7.3
   Archive: https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz
   Integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==
-ieee754@1.2.1 | runtime, optional | BSD-3-Clause
+ieee754@1.2.1 | development | BSD-3-Clause
   Lockfile path: node_modules/ieee754
   Package: https://www.npmjs.com/package/ieee754/v/1.2.1
   Archive: https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz
@@ -2935,7 +2935,7 @@ inherits@2.0.4 | runtime | ISC
   Package: https://www.npmjs.com/package/inherits/v/2.0.4
   Archive: https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz
   Integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==
-ini@1.3.8 | runtime, optional | ISC
+ini@1.3.8 | development | ISC
   Lockfile path: node_modules/ini
   Package: https://www.npmjs.com/package/ini/v/1.3.8
   Archive: https://registry.npmjs.org/ini/-/ini-1.3.8.tgz
@@ -3345,7 +3345,7 @@ minimalistic-assert@1.0.1 | development | ISC
   Package: https://www.npmjs.com/package/minimalistic-assert/v/1.0.1
   Archive: https://registry.npmjs.org/minimalistic-assert/-/minimalistic-assert-1.0.1.tgz
   Integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==
-minimatch@11.0.10 | runtime | BlueOak-1.0.0
+minimatch@11.0.10 | development | BlueOak-1.0.0
   Lockfile path: node_modules/minimatch
   Package: https://www.npmjs.com/package/minimatch/v/11.0.10
   Archive: https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz
@@ -3385,7 +3385,7 @@ mitt@3.0.1 | development | MIT
   Package: https://www.npmjs.com/package/mitt/v/3.0.1
   Archive: https://registry.npmjs.org/mitt/-/mitt-3.0.1.tgz
   Integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==
-mkdirp-classic@0.5.3 | runtime, optional | MIT
+mkdirp-classic@0.5.3 | development | MIT
   Lockfile path: node_modules/mkdirp-classic
   Package: https://www.npmjs.com/package/mkdirp-classic/v/0.5.3
   Archive: https://registry.npmjs.org/mkdirp-classic/-/mkdirp-classic-0.5.3.tgz
@@ -3430,7 +3430,7 @@ nanoid@3.3.20 | development | MIT
   Package: https://www.npmjs.com/package/nanoid/v/3.3.20
   Archive: https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz
   Integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==
-napi-build-utils@2.0.0 | runtime, optional | MIT
+napi-build-utils@2.0.0 | development | MIT
   Lockfile path: node_modules/napi-build-utils
   Package: https://www.npmjs.com/package/napi-build-utils/v/2.0.0
   Archive: https://registry.npmjs.org/napi-build-utils/-/napi-build-utils-2.0.0.tgz
@@ -3445,7 +3445,7 @@ neo-async@2.6.2 | development | MIT
   Package: https://www.npmjs.com/package/neo-async/v/2.6.2
   Archive: https://registry.npmjs.org/neo-async/-/neo-async-2.6.2.tgz
   Integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==
-node-abi@3.98.0 | runtime, optional | MIT
+node-abi@3.98.0 | development | MIT
   Lockfile path: node_modules/node-abi
   Package: https://www.npmjs.com/package/node-abi/v/3.98.0
   Archive: https://registry.npmjs.org/node-abi/-/node-abi-3.98.0.tgz
@@ -3705,7 +3705,7 @@ preact@10.29.8 | development | MIT
   Package: https://www.npmjs.com/package/preact/v/10.29.8
   Archive: https://registry.npmjs.org/preact/-/preact-10.29.8.tgz
   Integrity: sha512-ej2aVZ+vZ8WO7tvlQWRM9N63A0KzF9q4mWJfDUHgYaIofWY9hu74QdnQrjoPMmZi2/nZ5gN0bJCQF49xQqx09Q==
-prebuild-install@7.1.3 | runtime, optional | MIT
+prebuild-install@7.1.3 | development | MIT
   Lockfile path: node_modules/prebuild-install
   Package: https://www.npmjs.com/package/prebuild-install/v/7.1.3
   Archive: https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.3.tgz
@@ -3730,7 +3730,7 @@ property-information@7.2.0 | development | MIT
   Package: https://www.npmjs.com/package/property-information/v/7.2.0
   Archive: https://registry.npmjs.org/property-information/-/property-information-7.2.0.tgz
   Integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==
-pump@3.0.4 | runtime, optional | MIT
+pump@3.0.4 | development | MIT
   Lockfile path: node_modules/pump
   Package: https://www.npmjs.com/package/pump/v/3.0.4
   Archive: https://registry.npmjs.org/pump/-/pump-3.0.4.tgz
@@ -3755,12 +3755,12 @@ quick-lru@4.0.1 | development | MIT
   Package: https://www.npmjs.com/package/quick-lru/v/4.0.1
   Archive: https://registry.npmjs.org/quick-lru/-/quick-lru-4.0.1.tgz
   Integrity: sha512-ARhCpm70fzdcvNQfPoy49IaanKkTlRWF2JMzqhcJbhSFRZv7nPTvZJdcY7301IPmvW+/p0RgIWnQDLJxifsQ7g==
-rc@1.2.8 | runtime, optional | (BSD-2-Clause OR MIT OR Apache-2.0)
+rc@1.2.8 | development | (BSD-2-Clause OR MIT OR Apache-2.0)
   Lockfile path: node_modules/rc
   Package: https://www.npmjs.com/package/rc/v/1.2.8
   Archive: https://registry.npmjs.org/rc/-/rc-1.2.8.tgz
   Integrity: sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==
-strip-json-comments@2.0.1 | runtime, optional | MIT
+strip-json-comments@2.0.1 | development | MIT
   Lockfile path: node_modules/rc/node_modules/strip-json-comments
   Package: https://www.npmjs.com/package/strip-json-comments/v/2.0.1
   Archive: https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-2.0.1.tgz
@@ -4115,7 +4115,7 @@ string-width@8.2.2 | development | MIT
   Package: https://www.npmjs.com/package/string-width/v/8.2.2
   Archive: https://registry.npmjs.org/string-width/-/string-width-8.2.2.tgz
   Integrity: sha512-GaPUh5gfdrYzqeVNZvUfT23vYYxXzKYidUcnMtJg/3rxRV63EFZy3k6xfKlmfeJD0176lnUV/Usr3XcwSvFzpg==
-string_decoder@1.3.0 | runtime, optional | MIT
+string_decoder@1.3.0 | development | MIT
   Lockfile path: node_modules/string_decoder
   Package: https://www.npmjs.com/package/string_decoder/v/1.3.0
   Archive: https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz
@@ -4165,17 +4165,17 @@ tabbable@6.5.0 | development | MIT
   Package: https://www.npmjs.com/package/tabbable/v/6.5.0
   Archive: https://registry.npmjs.org/tabbable/-/tabbable-6.5.0.tgz
   Integrity: sha512-wieBHXygIm7OyQOu5hQlkk62/WyCFYGlWg7L6/ZCUZwx0o398Zkn4pVmMyfYhfMG8kGrj/Krt8eIk6UKC6VzwA==
-tar-fs@2.1.5 | runtime, optional | MIT
+tar-fs@2.1.5 | development | MIT
   Lockfile path: node_modules/tar-fs
   Package: https://www.npmjs.com/package/tar-fs/v/2.1.5
   Archive: https://registry.npmjs.org/tar-fs/-/tar-fs-2.1.5.tgz
   Integrity: sha512-OboTd8mmMhZDNPV+UjQcK9yKAatXu2aJ+r1w4im1Otd4M4fl2hwvdoXUxIYHFTHWK/3y3FarBP70v3vwmGlOxw==
-tar-stream@2.2.0 | runtime, optional | MIT
+tar-stream@2.2.0 | development | MIT
   Lockfile path: node_modules/tar-stream
   Package: https://www.npmjs.com/package/tar-stream/v/2.2.0
   Archive: https://registry.npmjs.org/tar-stream/-/tar-stream-2.2.0.tgz
   Integrity: sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==
-readable-stream@3.6.2 | runtime, optional | MIT
+readable-stream@3.6.2 | development | MIT
   Lockfile path: node_modules/tar-stream/node_modules/readable-stream
   Package: https://www.npmjs.com/package/readable-stream/v/3.6.2
   Archive: https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz
@@ -4260,7 +4260,7 @@ tunnel@0.0.6 | development | MIT
   Package: https://www.npmjs.com/package/tunnel/v/0.0.6
   Archive: https://registry.npmjs.org/tunnel/-/tunnel-0.0.6.tgz
   Integrity: sha512-1h/Lnq9yajKY2PEbBadPXj3VxsDDu844OnaAo52UVmIzIvwwtBPIuNvkjuzBlTWpfJyUbG3ez0KSBibQkj4ojg==
-tunnel-agent@0.6.0 | runtime, optional | Apache-2.0
+tunnel-agent@0.6.0 | development | Apache-2.0
   Lockfile path: node_modules/tunnel-agent
   Package: https://www.npmjs.com/package/tunnel-agent/v/0.6.0
   Archive: https://registry.npmjs.org/tunnel-agent/-/tunnel-agent-0.6.0.tgz
@@ -4365,7 +4365,7 @@ update-browserslist-db@1.4.0 | development | MIT
   Package: https://www.npmjs.com/package/update-browserslist-db/v/1.4.0
   Archive: https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.4.0.tgz
   Integrity: sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==
-util-deprecate@1.0.2 | runtime, optional | MIT
+util-deprecate@1.0.2 | development | MIT
   Lockfile path: node_modules/util-deprecate
   Package: https://www.npmjs.com/package/util-deprecate/v/1.0.2
   Archive: https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz

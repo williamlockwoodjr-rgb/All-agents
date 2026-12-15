@@ -23,8 +23,7 @@ export function pluginPackageMetadata(manifest, lock) {
   delete packageJson.devDependencies;
   delete packageJson.overrides;
   // Codex's npm source fetches the archive without installing dependencies.
-  // Keep optional Frida outside the bundle so ordinary npm installs can still
-  // run its host-specific installer. PTY binaries are transitive optionals of
+  // Frida is an optional peer supplied by the host. PTY binaries are transitive optionals of
   // a runtime dependency and are included for every supported platform by the
   // archive producer.
   packageJson.bundleDependencies = Object.keys(manifest.dependencies ?? {});
