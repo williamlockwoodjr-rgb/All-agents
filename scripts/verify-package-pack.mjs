@@ -155,6 +155,17 @@ export async function verifyPackagePack({ root, workspace, commands }) {
     throw new Error(
       "package is not installable under the Claude plugin dependency policy",
     );
+  if (
+    !packedManifest.peerDependencies?.frida ||
+    packedManifest.peerDependenciesMeta?.frida?.optional !== true ||
+    packedManifest.dependencies?.frida !== undefined ||
+    packedManifest.optionalDependencies?.frida !== undefined ||
+    Object.keys(packedLock.packages).some((path) =>
+      path.endsWith("node_modules/frida"),
+    ) ||
+    packedFiles.some((path) => path.includes("/node_modules/frida/"))
+  )
+    throw new Error("Frida must remain an optional, unbundled peer");
   for (const dependency of Object.keys(packedManifest.dependencies))
     if (
       !packedFiles.includes(`package/node_modules/${dependency}/package.json`)

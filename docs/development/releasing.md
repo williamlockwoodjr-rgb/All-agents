@@ -409,7 +409,7 @@ fail packaging rather than being dropped. Source metadata is never rewritten.
 The archive bundles production dependencies because Codex fetches npm plugins
 without installing dependencies. The producer includes all locked PTY platform
 archives after checking their integrity, without re-resolving the runtime tree.
-Optional Frida stays outside the bundle so ordinary npm installation can retain
-its host-specific installer. This also lets Claude install locked dependencies under its plugin policy while
+Frida stays outside the bundle and runtime lock as an optional peer.
+Consumers explicitly supply the binding when needed. This also lets Claude install locked dependencies under its plugin policy while
 retaining development security overrides. Both plugin marketplaces select the
 same qualified npm artifact, which the release workflow publishes unchanged.

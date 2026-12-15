@@ -430,6 +430,7 @@
     "@types/write-file-atomic": "4.0.3",
     "@types/ws": "8.18.2",
     "@vitest/coverage-v8": "5.1.2",
+    "frida": "17.30.0",
     "husky": "9.1.7",
     "jscpd": "5.4.3",
     "knip": "6.49.0",
@@ -448,10 +449,12 @@
     "vitepress": "1.6.4",
     "vitest": "5.1.2"
   },
-  "optionalDependencies": {
+  "peerDependencies": {
     "frida": "17.30.0"
   },
-  "allowScripts": {
-    "frida@17.23.2": true
+  "peerDependenciesMeta": {
+    "frida": {
+      "optional": true
+    }
   }
 }
