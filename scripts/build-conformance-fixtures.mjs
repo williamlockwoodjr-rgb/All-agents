@@ -1,3 +1,4 @@
+import { systemCompiler } from "./lib/system-build-tool.mjs";
 import { execFile } from "node:child_process";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { arch, platform } from "node:os";
@@ -144,7 +145,9 @@ async function buildDarwinFixtures() {
     },
   });
   try {
-    const swiftc = (await exec("xcrun", ["--find", "swiftc"])).stdout.trim();
+    const swiftc = (
+      await exec("/usr/bin/xcrun", ["--find", "swiftc"])
+    ).stdout.trim();
     const swiftVersion = firstLine((await exec(swiftc, ["--version"])).stdout);
     await build({
       name: "swift",
@@ -206,8 +209,12 @@ async function build(input) {
 }
 
 async function macToolchain(architecture) {
-  const compiler = (await exec("xcrun", ["--find", "clang"])).stdout.trim();
-  const sdkPath = (await exec("xcrun", ["--show-sdk-path"])).stdout.trim();
+  const compiler = (
+    await exec("/usr/bin/xcrun", ["--find", "clang"])
+  ).stdout.trim();
+  const sdkPath = (
+    await exec("/usr/bin/xcrun", ["--show-sdk-path"])
+  ).stdout.trim();
   const clangArchitecture = architecture === "x64" ? "x86_64" : architecture;
   return {
     compiler,
@@ -226,12 +233,7 @@ async function macToolchain(architecture) {
 }
 
 async function linuxToolchain() {
-  const requested = process.env.CC ?? "cc";
-  const compiler = requested.includes("/")
-    ? resolve(requested)
-    : (await exec("which", [requested])).stdout.trim();
-  if (compiler.length === 0)
-    throw new Error(`C compiler not found: ${requested}`);
+  const compiler = systemCompiler(process.env.CC);
   return {
     compiler,
     version: firstLine((await exec(compiler, ["--version"])).stdout),

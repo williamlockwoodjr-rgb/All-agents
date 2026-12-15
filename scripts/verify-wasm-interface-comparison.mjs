@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { wabtExecutable } from "./lib/system-build-tool.mjs";
 import { execFile } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve, isAbsolute } from "node:path";
@@ -50,7 +51,7 @@ const source = (parameter) =>
 const assemble = async (name, wat) => {
   await writeFile(join(root, `${name}.wat`), wat);
   const path = join(root, `${name}.wasm`);
-  await command(join(bin, "wat2wasm"), [
+  await command(wabtExecutable(bin, "wat2wasm"), [
     "--enable-all",
     `${name}.wat`,
     "-o",
@@ -99,7 +100,7 @@ const compare = async (left, right, scope = "both") => {
 rootFixture.releaseAfter(() => client.close());
 await withVerifierFixture(rootFixture, async () => {
   assert.equal(
-    (await command(join(bin, "wat2wasm"), ["--version"])).trim(),
+    (await command(wabtExecutable(bin, "wat2wasm"), ["--version"])).trim(),
     "1.0.42",
   );
   await client.connect(transport);

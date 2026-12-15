@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { systemBuildTool, systemCompiler } from "./lib/system-build-tool.mjs";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
@@ -48,16 +49,22 @@ const run = (command, args) => {
     throw nativeAotCommandError(command, args[0], result);
   return result.stdout;
 };
-const dotnet = process.env.REA_NATIVEAOT_DOTNET ?? "dotnet";
+const dotnet = systemBuildTool(process.env.REA_NATIVEAOT_DOTNET ?? "dotnet", [
+  "dotnet",
+]);
 if (run(dotnet, ["--version"]).trim() !== "8.0.416")
   throw new Error(
     "NativeAOT fixtures require existing .NET SDK 8.0.416; REA does not install SDKs.",
   );
 if (process.platform === "linux") {
-  run(process.env.REA_NATIVEAOT_STRIP ?? "strip", ["--version"]);
-  run(process.env.REA_NATIVEAOT_NM ?? "nm", ["--version"]);
-  run(process.env.REA_NATIVEAOT_CC ?? "cc", ["--version"]);
-  run("clang", ["--version"]);
+  run(systemBuildTool(process.env.REA_NATIVEAOT_STRIP ?? "strip", ["strip"]), [
+    "--version",
+  ]);
+  run(systemBuildTool(process.env.REA_NATIVEAOT_NM ?? "nm", ["nm"]), [
+    "--version",
+  ]);
+  run(systemCompiler(process.env.REA_NATIVEAOT_CC), ["--version"]);
+  run(systemCompiler("clang"), ["--version"]);
 }
 const map = join(output, "NativeAotFixture.map");
 await buildNativeAotFixture(run, {
@@ -73,12 +80,21 @@ let symbols = "";
 if (process.platform === "linux") {
   // Preserve the symbol table as an independent oracle while avoiding a full
   // runtime DWARF import in this metadata-specific lane.
-  run(process.env.REA_NATIVEAOT_STRIP ?? "strip", ["--strip-debug", binary]);
-  symbols = run(process.env.REA_NATIVEAOT_NM ?? "nm", ["-n", binary]);
+  run(systemBuildTool(process.env.REA_NATIVEAOT_STRIP ?? "strip", ["strip"]), [
+    "--strip-debug",
+    binary,
+  ]);
+  symbols = run(systemBuildTool(process.env.REA_NATIVEAOT_NM ?? "nm", ["nm"]), [
+    "-n",
+    binary,
+  ]);
   await mkdir(join(output, "stripped"), { recursive: true });
   const stripped = join(output, "stripped", name);
   await copyFile(binary, stripped);
-  run(process.env.REA_NATIVEAOT_STRIP ?? "strip", ["--strip-all", stripped]);
+  run(systemBuildTool(process.env.REA_NATIVEAOT_STRIP ?? "strip", ["strip"]), [
+    "--strip-all",
+    stripped,
+  ]);
 } else {
   symbols = await readFile(map, "utf8");
 }
@@ -146,7 +162,7 @@ if (process.platform === "linux") {
     source,
     "int ordinary_probe(int x) { return x * 3 + 1; }\nint main(void) { return ordinary_probe(1); }\n",
   );
-  run(process.env.REA_NATIVEAOT_CC ?? "cc", [
+  run(systemCompiler(process.env.REA_NATIVEAOT_CC), [
     "-g",
     "-O0",
     source,
@@ -168,7 +184,7 @@ if (process.platform === "linux") {
       negative,
       `${row}\n${header}\nconst char data[16] = {0};\n${declaration}\n${extra}\nint main(void) { return 0; }\n`,
     );
-    run(process.env.REA_NATIVEAOT_CC ?? "cc", [
+    run(systemCompiler(process.env.REA_NATIVEAOT_CC), [
       "-O0",
       "-fno-pie",
       "-no-pie",

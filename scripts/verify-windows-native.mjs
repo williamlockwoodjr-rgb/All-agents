@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { boundaryExecutable } from "./lib/windows-boundary-fixture.mjs";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -33,6 +34,10 @@ if (process.platform !== "win32")
   throw new Error(
     "Windows native conformance requires a real Windows x64 host.",
   );
+const boundaryFixture =
+  process.argv[3] === undefined
+    ? undefined
+    : boundaryExecutable(process.argv[3]);
 const packageRoot = resolve(process.argv[2] ?? ".");
 const { quoteWindowsProcessArgument: quote } = await import(
   pathToFileURL(join(packageRoot, "dist/windows/WindowsOwnedProcess.js"))
@@ -257,11 +262,11 @@ process.stdout.write(JSON.stringify({executable:basename(process.execPath),abiVe
     const source = join(sourceDirectory, "target.bin");
     await writeFile(source, Buffer.alloc(1024 * 1024, 0x37));
     const observeVolumeSemantics = (path) =>
-      process.argv[3] === undefined
+      boundaryFixture === undefined
         ? undefined
         : JSON.parse(
             execFileSync(
-              resolve(process.argv[3]),
+              boundaryFixture,
               ["volume-semantics", parse(path).root],
               { encoding: "utf8" },
             ),
@@ -520,9 +525,9 @@ process.stdout.write(JSON.stringify({executable:basename(process.execPath),abiVe
     }
     const unrelatedFile = join(workspace, "unrelated-file");
     await writeFile(unrelatedFile, "preserve unrelated writes");
-    if (process.argv[3] !== undefined) {
+    if (boundaryFixture !== undefined) {
       await verifyVolumeRootAppendLease({
-        fixturePath: process.argv[3],
+        fixturePath: boundaryFixture,
         volumeRoot: parse(source).root,
         verifyAdmission: () => {
           const rootGuard = native.call("open", [source]);
@@ -538,10 +543,10 @@ process.stdout.write(JSON.stringify({executable:basename(process.execPath),abiVe
       );
       await assert.rejects(open(source, "r+"));
       await rename(unrelatedFile, `${unrelatedFile}-renamed`);
-      if (process.argv[3] !== undefined) {
+      if (boundaryFixture !== undefined) {
         const observation = JSON.parse(
           execFileSync(
-            resolve(process.argv[3]),
+            boundaryFixture,
             ["reparse-directory", sourceDirectory, workspace],
             { encoding: "utf8" },
           ),
@@ -997,7 +1002,6 @@ setInterval(()=>{},1000);\n`,
     } finally {
       native.call("process_close", [forwardProcess.handle]);
     }
-    const boundaryFixture = process.argv[3];
     if (boundaryFixture !== undefined) {
       const before = JSON.parse(
         execFileSync(boundaryFixture, [], { encoding: "utf8" }),

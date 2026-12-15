@@ -762,7 +762,8 @@ by the change:
    Starting an extra X server does not test the display REA creates and cleans up.
 
 For a full Linux Hopper setup check, run `npm run verify:setup:linux` on a clean
-root Linux runner. Set `REA_VERIFY_SERVER_COMMAND` to the installed REA command.
+root Linux runner. Set `REA_VERIFY_SERVER_COMMAND` to the absolute path of
+`.cache/rea-prefix/bin/rea` installed from the tarball in this checkout.
 This checks setup, doctor, CLI/MCP analysis and repeated setup on that runner.
 Report which host, package format and steps you tested. Inspecting a Linux package
 on macOS verifies package contents, not a working Linux installation.

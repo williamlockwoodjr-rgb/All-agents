@@ -1,4 +1,5 @@
 /** Build real PE TLS samples with Zig, then inspect through the public CLI. */
+import { systemBuildTool } from "./lib/system-build-tool.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { writeFile } from "node:fs/promises";
@@ -8,7 +9,7 @@ import {
   withVerifierFixture,
 } from "./lib/verifier-fixture.mjs";
 
-const zig = process.env.REA_ZIG ?? "zig";
+const zig = systemBuildTool(process.env.REA_ZIG ?? "zig", ["zig"]);
 const rootFixture = await VerifierFixture.open({
   prefix: "rea-pe-load-config-",
   private: false,

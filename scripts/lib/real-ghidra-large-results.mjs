@@ -1,3 +1,4 @@
+import { systemCompiler } from "./system-build-tool.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -21,7 +22,7 @@ export async function verifyGhidraLargeResults({
   // failure or timeout.
   const exec = (command, args, options) =>
     commands.exec(command, args, options);
-  const compiler = process.env.REA_CC ?? "cc";
+  const compiler = systemCompiler(process.env.REA_CC);
   try {
     await exec(compiler, ["--version"], { env, timeout: 30000 });
   } catch (cause) {

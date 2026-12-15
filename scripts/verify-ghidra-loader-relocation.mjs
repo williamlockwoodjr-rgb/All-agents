@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { systemCompiler } from "./lib/system-build-tool.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { sha256 as digest } from "./lib/conformance-fixtures.mjs";
@@ -99,7 +100,7 @@ const fixtureDirectory = fileURLToPath(
   new URL("../tests/conformance/ghidra", import.meta.url),
 );
 const bridge = join(bridgeDirectory, "ReaGhidraBridge.java");
-const compiler = process.env.REA_CC ?? "cc";
+const compiler = systemCompiler(process.env.REA_CC);
 let supervisor;
 let report;
 // Owned Ghidra processes may still use the workspace until cleanup proves

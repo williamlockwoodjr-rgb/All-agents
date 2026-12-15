@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { wabtExecutable } from "./lib/system-build-tool.mjs";
 import {
   assertCanonicalOutput,
   canonicalOutputSchema,
@@ -50,8 +51,7 @@ const execute = promisify(execFile);
 const environment = Object.fromEntries(
   Object.entries(process.env).filter(([, value]) => typeof value === "string"),
 );
-const toolPath = (tool) =>
-  join(directory, `${tool}${process.platform === "win32" ? ".exe" : ""}`);
+const toolPath = (tool) => wabtExecutable(directory, tool);
 const tool = (name, args, cwd) =>
   execute(toolPath(name), args, {
     cwd,

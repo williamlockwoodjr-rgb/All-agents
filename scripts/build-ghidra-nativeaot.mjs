@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { jdkExecutable } from "./lib/system-build-tool.mjs";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -41,7 +42,6 @@ const output = resolve(
   process.env.REA_NATIVEAOT_BUILD_ROOT ??
     join(root, "_reference/nativeaot-integration/extension"),
 );
-const java = process.env.JAVA_HOME ? join(process.env.JAVA_HOME, "bin") : null;
 const run = (command, args) => {
   const result = spawnSync(command, args, {
     cwd: root,
@@ -55,7 +55,7 @@ const run = (command, args) => {
     );
   return result.stdout.trim();
 };
-const javac = java ? join(java, "javac") : "javac";
+const javac = jdkExecutable("javac");
 const javacBanner = capture(javac, ["-version"]);
 const javacMajor = Number(/^javac (\d+)/mu.exec(javacBanner)?.[1]);
 if (!Number.isInteger(javacMajor) || javacMajor < SUPPORTED_GHIDRA_JAVA_MAJOR)
@@ -113,7 +113,7 @@ try {
     await readFile(join(source, "LICENSE.md")),
   );
   const jar = join(output, "rea-ghidra-nativeaot.jar");
-  run(java ? join(java, "jar") : "jar", [
+  run(jdkExecutable("jar"), [
     "--create",
     "--file",
     jar,

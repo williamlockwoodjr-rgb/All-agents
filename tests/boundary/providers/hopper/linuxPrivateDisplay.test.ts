@@ -460,7 +460,14 @@ it("passes the private X authority cookie through xauth stdin", () => {
   });
   expect(process.status, process.stderr).toBe(0);
   expect(JSON.parse(process.stdout)).toMatchObject({
-    arguments: ["fixture-xauth", "-q", "-f", expect.any(String), "source", "-"],
+    arguments: [
+      "/usr/bin/xauth",
+      "-q",
+      "-f",
+      expect.any(String),
+      "source",
+      "-",
+    ],
     stdin: `add :123 . ${"0123456789abcdef".repeat(2)}\n`,
     cookie_in_argv: false,
     mode: 0o600,
