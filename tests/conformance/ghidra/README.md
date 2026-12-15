@@ -86,7 +86,11 @@ no-overwrite CLI delivery. It checks the target and project files for changes.
   invalid counts are rejected before installation inspection or compilation.
 
 `scripts/verify-real-ghidra.mjs` uses `cc`, `clang`, and `lld-link` by default;
-`REA_CC`, `REA_CLANG`, and `REA_LLD_LINK` can select alternate commands. The
+`REA_CC` selects `cc`, `gcc`, or `clang` from trusted system installations in
+`/usr/bin`, `/usr/local/bin`, or `/opt/homebrew/bin`. On Windows the verifier
+uses LLVM clang in `C:\Program Files\LLVM\bin`. An exact listed compiler path
+is also accepted. Custom locations and compiler wrappers are rejected.
+`REA_CLANG` and `REA_LLD_LINK` select the cross-format tools. The
 verifier requires the verified bring-your-own Ghidra 12.1.4 installation through
 `GHIDRA_INSTALL_DIR` and validates header classification before starting the
 provider. Provider admission accepts newer 12.x (>=12.1) builds with an unverified-build limitation; this lane does

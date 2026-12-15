@@ -1,3 +1,4 @@
+import { ghidraCompiler } from "./ghidra-compiler.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -20,7 +21,7 @@ export async function verifyGhidraNamespaceAnnotations({
 }) {
   await requireNamespaceDemangler(env);
   const exec = promisify(execFile);
-  const compiler = process.env.REA_CC ?? "cc";
+  const compiler = ghidraCompiler();
   try {
     await exec(compiler, ["--version"], { env, timeout: 30000 });
   } catch (cause) {
