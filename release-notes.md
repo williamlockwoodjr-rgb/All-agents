@@ -621,6 +621,7 @@
 * **flutter:** read unlabeled Dart Version::String() from engines ([#7232](https://github.com/williamlockwoodjr-rgb/All-agents/issues/7232)) ([f59d884](https://github.com/williamlockwoodjr-rgb/All-agents/commit/f59d884f35a3fd87e9b108c29c75426180feca65))
 * **flutter:** retain snapshot cleanup ownership ([6b3a081](https://github.com/williamlockwoodjr-rgb/All-agents/commit/6b3a081f3699b7ba02b6df66dd668b7470a8e78e))
 * **flutter:** validate ELF build ID note padding ([#9609](https://github.com/williamlockwoodjr-rgb/All-agents/issues/9609)) ([d307ece](https://github.com/williamlockwoodjr-rgb/All-agents/commit/d307ece7670e003acc5819c74fef8d15d0ab676d))
+* format heart-soul.spec.ts with oxfmt ([fa33cef](https://github.com/williamlockwoodjr-rgb/All-agents/commit/fa33cef59385816ee0151ad55f5b52fe92b941fe))
 * **frida:** retain selected discovery endpoint on failure ([#7892](https://github.com/williamlockwoodjr-rgb/All-agents/issues/7892)) ([e03ff93](https://github.com/williamlockwoodjr-rgb/All-agents/commit/e03ff939130b90c37dd15f70378a46dae19bbde8))
 * **gdb:** keep inferior-tty verification for read-only queries ([#5539](https://github.com/williamlockwoodjr-rgb/All-agents/issues/5539)) ([0714eba](https://github.com/williamlockwoodjr-rgb/All-agents/commit/0714eba5058057a7c0539d64b3474cb528ac90d8))
 * **gdb:** keep sessions usable after an oversized stream record ([#8029](https://github.com/williamlockwoodjr-rgb/All-agents/issues/8029)) ([f042aaa](https://github.com/williamlockwoodjr-rgb/All-agents/commit/f042aaaf90d7528a2589a8b4e55071e8c2cdd013))
