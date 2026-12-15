@@ -454,6 +454,9 @@
     },
     "vitepress": {
       "vite": "6.4.6"
+    },
+    "frida": {
+      "minimatch": "11.0.10"
     }
   },
   "devDependencies": {
