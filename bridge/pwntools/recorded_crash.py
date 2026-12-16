@@ -4,6 +4,8 @@ Only this package's fixed sibling is executed; caller input stays in request.jso
 Interpreter startup failures before this boundary remain unclassified.
 """
 import os
+import runpy
+import stat
 import sys
 
 
@@ -20,12 +22,10 @@ def resource_exit(status, marker):
 
 try:
     implementation = os.path.join(os.path.dirname(__file__), "recorded_crash_impl.py")
-    with open(implementation, "rb") as handle:
-        source = handle.read()
-    exec(compile(source, implementation, "exec"), {
-        "__file__": implementation,
-        "__name__": "__main__",
-    })
+    # Only load a regular sibling. Reject links and directory entry points.
+    if not stat.S_ISREG(os.lstat(implementation).st_mode):
+        raise ValueError("Expected a regular implementation file")
+    runpy.run_path(implementation, run_name="__main__")
 except MemoryError:
     # Reserved status: an observed allocation failure, including imports/compile.
     resource_exit(75, b"M")
