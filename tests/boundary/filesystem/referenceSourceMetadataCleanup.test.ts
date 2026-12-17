@@ -218,6 +218,8 @@ it("preserves Git metadata cleanup failure and the completed source read", async
 it.each([
   { read: "loose", close: "loose", code: "EIO" },
   { read: "packed", close: "packed", code: "EIO" },
+  { read: "loose", close: "packed", code: "EIO" },
+  { read: "packed", close: "loose", code: "EIO" },
   { read: "packed", close: "loose", code: "EISDIR" },
 ] as const)(
   "keeps the $read ref $code primary and retains $close ref cleanup",
@@ -230,6 +232,7 @@ it.each([
         code,
       },
     );
+
     const closeFailure = new Error(`injected ${close} ref close failure`);
     const closeCalls = new Map<FileHandle, number>();
     let readAttempted = false;
@@ -274,3 +277,70 @@ it.each([
     expect(new Set(closeCalls.values())).toEqual(new Set([3]));
   },
 );
+
+it.each(["loose", "packed"] as const)(
+  "does not trust a resolved ref after a %s read fails",
+  async (read) => {
+    const { root, looseRef, packedRefs } = await createPackedRefRepository();
+    const target = resolve(read === "loose" ? looseRef : packedRefs);
+    let readAttempted = false;
+    openMock.mockImplementation(async (...args) => {
+      const handle = await actual.open(...args);
+      if (resolve(String(args[0])) === target)
+        vi.spyOn(handle, "read").mockImplementation(async () => {
+          readAttempted = true;
+          throw Object.assign(new Error("injected ref EIO"), { code: "EIO" });
+        });
+      return handle;
+    });
+    const resources = new ArtifactResourceScope();
+    try {
+      expect(await readReferenceSourceVcs(root, resources)).toEqual({
+        ok: true,
+        value: { kind: "unknown", head: null, dirty: null },
+      });
+      expect(readAttempted).toBe(true);
+    } finally {
+      await resources.close();
+    }
+  },
+);
+
+it("retains ref cleanup when cancellation occurs during close", async () => {
+  const { root, packedRefs } = await createPackedRefRepository();
+  const controller = new AbortController();
+  const resources = new ArtifactResourceScope();
+  let allowClose = false;
+  let closeCalls = 0;
+  openMock.mockImplementation(async (...args) => {
+    const handle = await actual.open(...args);
+    if (resolve(String(args[0])) === resolve(packedRefs)) {
+      const close = handle.close.bind(handle);
+      vi.spyOn(handle, "close").mockImplementation(async () => {
+        closeCalls += 1;
+        if (!allowClose) {
+          controller.abort();
+          throw new Error("injected packed ref close failure");
+        }
+        await close();
+      });
+    }
+    return handle;
+  });
+  try {
+    expect(
+      await readReferenceSourceVcs(root, resources, controller.signal),
+    ).toMatchObject({
+      ok: false,
+      error: {
+        code: "cancelled",
+        cleanup: { resources: [packedRefs] },
+      },
+    });
+    expect(closeCalls).toBe(2);
+  } finally {
+    allowClose = true;
+    await resources.close();
+  }
+  expect(closeCalls).toBe(3);
+});
