@@ -4,7 +4,8 @@
 from __future__ import annotations
 
 import argparse
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 import ctypes
 import hashlib
 import json
@@ -46,10 +47,8 @@ DIALOG_TIMEOUT_MAXIMUM_MS = 2_147_483_647
 DIALOG_TIMEOUT_ENV = "REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS"
 DIAGNOSTIC_PREFIX = "REA_X11_DIAGNOSTIC="
 X11_SOCKET_DIRECTORY = Path("/tmp/.X11-unix")
-TRUSTED_HOPPER_LAUNCHERS = {
-    "/Applications/Hopper Disassembler v5/Hopper Disassembler.app/Contents/MacOS/Hopper Disassembler":
-        "REPLACE_WITH_AUTHENTICATED_HOPPER_SHA256"
-}
+
+
 class AdapterFailure(Exception):
     def __init__(
         self,
@@ -262,14 +261,6 @@ def wait_for_hopper(child: subprocess.Popen[bytes], owner: OwnerLifetime) -> int
             continue
     # run_launch's finally owns cleanup of both direct, unreaped children.
     return 0
-
-
-def digest(path: Path) -> str:
-    value = hashlib.sha256()
-    with path.open("rb") as file:
-        for chunk in iter(lambda: file.read(1024 * 1024), b""):
-            value.update(chunk)
-    return value.hexdigest()
 
 
 def descendants(pid: int) -> set[int]:
@@ -825,46 +816,41 @@ def run_probe(args: argparse.Namespace) -> dict[str, object]:
             capture.close()
 
 
-def validate_hopper_path(path: str) -> None:
-    candidate = Path(path)
-    if not candidate.is_absolute():
-        raise AdapterFailure(
-            INVALID_LAUNCH_COMMAND,
-            "invalid_launch_command",
-            "Hopper path must be absolute",
-        )
-    if candidate.parts[:2] != ("/", "Applications"):
-        raise AdapterFailure(
-            INVALID_LAUNCH_COMMAND,
-            "invalid_launch_command",
-            "Hopper path must be located under /Applications",
-        )
-    if tuple(candidate.parts[-3:]) != ("Contents", "MacOS", "Hopper"):
-        raise AdapterFailure(
-            INVALID_LAUNCH_COMMAND,
-            "invalid_launch_command",
-            "invalid Hopper launch command",
-        )
-
-
-def verified_launcher(path: str, expected_sha256: str) -> Path:
-    validate_hopper_path(path)
+@contextmanager
+def verified_launcher(path: Path, expected_sha256: str) -> Iterator[int]:
+    # BridgeLauncher supplies the digest from inspectLinuxHopperLauncher.
+    # Pin the file while hashing so a rename cannot redirect exec.
     try:
-        hopper = Path(path).resolve(strict=True)
-        supported = digest(hopper) == expected_sha256
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     except OSError as error:
         raise AdapterFailure(
             INVALID_LAUNCH_COMMAND,
             "invalid_launch_command",
             "Hopper binary unavailable",
         ) from error
-    if not supported:
-        raise AdapterFailure(
-            UNSUPPORTED_HOPPER_BUILD,
-            "unsupported_hopper_build",
-            "Hopper binary differs from the authenticated release",
-        )
-    return hopper
+    try:
+        try:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise OSError("not a regular file")
+            value = hashlib.sha256()
+            for chunk in iter(lambda: os.read(fd, 1024 * 1024), b""):
+                value.update(chunk)
+            os.lseek(fd, 0, os.SEEK_SET)
+        except OSError as error:
+            raise AdapterFailure(
+                INVALID_LAUNCH_COMMAND,
+                "invalid_launch_command",
+                "Hopper binary unavailable",
+            ) from error
+        if value.hexdigest() != expected_sha256:
+            raise AdapterFailure(
+                UNSUPPORTED_HOPPER_BUILD,
+                "unsupported_hopper_build",
+                "Hopper binary differs from the authenticated release",
+            )
+        yield fd
+    finally:
+        os.close(fd)
 
 
 def resolved_command_launcher(command: list[str]) -> Path:
@@ -896,25 +882,19 @@ def run_launch(args: argparse.Namespace) -> int:
             "missing Hopper launch coordinates",
         )
     try:
-        requested_hopper = str(Path(args.hopper).resolve(strict=True))
+        hopper = Path(args.hopper).resolve(strict=True)
     except OSError as error:
         raise AdapterFailure(
             INVALID_LAUNCH_COMMAND,
             "invalid_launch_command",
             "Hopper binary unavailable",
         ) from error
-    trusted_sha256 = TRUSTED_HOPPER_LAUNCHERS.get(requested_hopper)
-    if trusted_sha256 is None or trusted_sha256 != args.expected_launcher_sha256:
-        raise AdapterFailure(
-            INVALID_LAUNCH_COMMAND,
-            "invalid_launch_command",
-            "untrusted Hopper launcher coordinates",
-        )
     owner = OwnerLifetime(args.owner_stdin)
     if not owner.alive():
         return 0
     socket = Path(args.socket)
-    hopper = verified_launcher(args.hopper, args.expected_launcher_sha256)
+    with verified_launcher(hopper, args.expected_launcher_sha256):
+        pass
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     command_launcher = resolved_command_launcher(command)
     if command_launcher != hopper:
@@ -945,14 +925,17 @@ def run_launch(args: argparse.Namespace) -> int:
             }
         )
         # Display startup may take time. Recheck the admitted bytes before launch.
-        hopper = verified_launcher(str(hopper), args.expected_launcher_sha256)
-        if not owner.alive():
-            return 0
-        # Children must not consume or retain REA's lifetime pipe.
-        child = subprocess.Popen(
-            # Use the verified absolute path even when argv[0] was a bare name.
-            [str(hopper), *command[1:]], env=hopper_environment, stdin=subprocess.DEVNULL
-        )
+        with verified_launcher(hopper, args.expected_launcher_sha256) as fd:
+            if not owner.alive():
+                return 0
+            # Preserve argv[0] and keep the owner's lifetime pipe private.
+            child = subprocess.Popen(
+                [str(hopper), *command[1:]],
+                executable=f"/proc/self/fd/{fd}",
+                pass_fds=(fd,),
+                env=hopper_environment,
+                stdin=subprocess.DEVNULL,
+            )
         leader = os.getpid()
         os.environ["XAUTHORITY"] = str(authority)
 
