@@ -821,7 +821,30 @@ def run_probe(args: argparse.Namespace) -> dict[str, object]:
             capture.close()
 
 
+def validate_hopper_path(path: str) -> None:
+    candidate = Path(path)
+    if not candidate.is_absolute():
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "Hopper path must be absolute",
+        )
+    if candidate.parts[:2] != ("/", "Applications"):
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "Hopper path must be located under /Applications",
+        )
+    if tuple(candidate.parts[-3:]) != ("Contents", "MacOS", "Hopper"):
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "invalid Hopper launch command",
+        )
+
+
 def verified_launcher(path: str, expected_sha256: str) -> Path:
+    validate_hopper_path(path)
     try:
         hopper = Path(path).resolve(strict=True)
         supported = digest(hopper) == expected_sha256
