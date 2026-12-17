@@ -263,6 +263,14 @@ def wait_for_hopper(child: subprocess.Popen[bytes], owner: OwnerLifetime) -> int
     return 0
 
 
+def digest_fd(fd: int) -> str:
+    value = hashlib.sha256()
+    for chunk in iter(lambda: os.read(fd, 1024 * 1024), b""):
+        value.update(chunk)
+    os.lseek(fd, 0, os.SEEK_SET)
+    return value.hexdigest()
+
+
 def descendants(pid: int) -> set[int]:
     found = {pid}
     changed = True
@@ -832,17 +840,14 @@ def verified_launcher(path: Path, expected_sha256: str) -> Iterator[int]:
         try:
             if not stat.S_ISREG(os.fstat(fd).st_mode):
                 raise OSError("not a regular file")
-            value = hashlib.sha256()
-            for chunk in iter(lambda: os.read(fd, 1024 * 1024), b""):
-                value.update(chunk)
-            os.lseek(fd, 0, os.SEEK_SET)
+            supported = digest_fd(fd) == expected_sha256
         except OSError as error:
             raise AdapterFailure(
                 INVALID_LAUNCH_COMMAND,
                 "invalid_launch_command",
                 "Hopper binary unavailable",
             ) from error
-        if value.hexdigest() != expected_sha256:
+        if not supported:
             raise AdapterFailure(
                 UNSUPPORTED_HOPPER_BUILD,
                 "unsupported_hopper_build",
