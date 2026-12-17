@@ -867,6 +867,23 @@ def verified_launcher(path: str, expected_sha256: str) -> Path:
     return hopper
 
 
+def resolved_command_launcher(command: list[str]) -> Path:
+    if not command:
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "invalid Hopper launch command",
+        )
+    try:
+        return Path(command[0]).resolve(strict=True)
+    except OSError as error:
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "invalid Hopper launch command",
+        ) from error
+
+
 def run_launch(args: argparse.Namespace) -> int:
     if (
         args.hopper is None or args.socket is None
@@ -899,7 +916,8 @@ def run_launch(args: argparse.Namespace) -> int:
     socket = Path(args.socket)
     hopper = verified_launcher(args.hopper, args.expected_launcher_sha256)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
-    if not command or Path(command[0]).resolve() != hopper:
+    command_launcher = resolved_command_launcher(command)
+    if command_launcher != hopper:
         raise AdapterFailure(
             INVALID_LAUNCH_COMMAND,
             "invalid_launch_command",
