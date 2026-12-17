@@ -409,11 +409,9 @@ it("retains reachable date source facts when an unreachable offset is invalid", 
 
   expect(metadata.dates).toHaveLength(1);
   expect(metadata.dates[0]?.secondsSince2001).toBe(0.1005);
-  if (!parsed.ok) throw parsed.error;
-  expect(parsed.value.value).toEqual([{ $plist_type: "date", iso8601: null }]);
-  expect(parsed.value.limitations).toContainEqual(
-    expect.stringMatching(/metadata.*could not.*observed.*precision/iu),
-  );
+  // Preserve scalar observations but refuse malformed offset tables.
+  if (parsed.ok) throw new Error("Expected an invalid offset rejection");
+  expect(parsed.error.message).toContain("bad offset for object 2");
 });
 
 it("does not rewrite shared bytes when a reachable date overlaps another object", () => {

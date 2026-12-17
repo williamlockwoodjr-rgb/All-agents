@@ -1,6 +1,7 @@
 import { posix } from "node:path";
 import { parse, type ParserOptions, type ParserPlugin } from "@babel/parser";
 import * as t from "@babel/types";
+import { traverseJavaScriptAst } from "./javascriptSemanticTraversal.js";
 import { javaScriptDefinitionExpression } from "./javascriptAstValues.js";
 import {
   explicitJavaScriptLoaderMode,
@@ -76,6 +77,70 @@ const hasRuntimeModuleDeclaration = (program: t.Program): boolean =>
     );
   });
 
+// Preserve omitted slots on recovery, adapted from upstream REA 129d6bf.
+const lowerBoundNumber = (
+  values: readonly number[],
+  target: number,
+): number => {
+  let low = 0;
+  let high = values.length;
+  while (low < high) {
+    const mid = low + Math.floor((high - low) / 2);
+    if (values[mid]! < target) low = mid + 1;
+    else high = mid;
+  }
+  return low;
+};
+const restoreOmittedArguments = (
+  program: t.Program,
+  errors: readonly { reasonCode: string; details: unknown; pos: number }[],
+): void => {
+  const commas = errors
+    .filter(
+      ({ reasonCode, details }) =>
+        reasonCode === "UnexpectedToken" &&
+        typeof details === "object" &&
+        details !== null &&
+        "unexpected" in details &&
+        details.unexpected === ",",
+    )
+    .map(({ pos }) => pos - 1)
+    .sort((a, b) => a - b);
+  if (commas.length === 0) return;
+
+  const appendOmissions = (slots: (t.Node | null)[], count: number): void => {
+    for (let i = 0; i < count; i++) slots.push(null);
+  };
+  traverseJavaScriptAst(program, {
+    enter(node) {
+      if (
+        !t.isCallExpression(node) &&
+        !t.isOptionalCallExpression(node) &&
+        !t.isNewExpression(node)
+      )
+        return;
+      const start = node.typeArguments?.end ?? node.callee.end;
+      if (start == null || node.end == null) return;
+      let cursor = lowerBoundNumber(commas, start);
+      const end = lowerBoundNumber(commas, node.end);
+      if (cursor === end) return;
+
+      const slots: typeof node.arguments = [];
+      for (const argument of node.arguments) {
+        if (argument.start == null || argument.end == null) return;
+        appendOmissions(
+          slots,
+          lowerBoundNumber(commas, argument.start) - cursor,
+        );
+        slots.push(argument);
+        cursor = lowerBoundNumber(commas, argument.end);
+      }
+      appendOmissions(slots, end - cursor);
+      if (slots.length !== node.arguments.length) node.arguments = slots;
+    },
+  });
+};
+
 const parseWithRuntimeContext = (
   source: string,
   sourcePath: string | undefined,
@@ -83,6 +148,8 @@ const parseWithRuntimeContext = (
   packageContext?: JavaScriptPackageType,
 ): ParsedJavaScriptSource => {
   const file = parse(source, options);
+  if (file.errors.length > 0)
+    restoreOmittedArguments(file.program, file.errors);
   const filenameMode = explicitJavaScriptLoaderMode(sourcePath);
   runtimeContextByProgram.set(
     file.program,

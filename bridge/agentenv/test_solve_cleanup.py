@@ -104,5 +104,21 @@ class SolveCleanupTest(unittest.TestCase):
         self.assertTrue((self.root / "unexpected").exists())
 
 
+class DockerCommandTest(unittest.TestCase):
+    def test_rejects_other_executables_before_spawn(self):
+        for value in ("docker", "/tmp/docker", "/usr/bin/other", "/usr/bin/../tmp/docker"):
+            with self.subTest(value=value), patch.dict(solve_cleanup.os.environ, {"REA_DOCKER_COMMAND": value}), patch.object(solve_cleanup.subprocess, "run") as run:
+                with self.assertRaisesRegex(RuntimeError, "No approved Docker"):
+                    solve_cleanup._docker("ps")
+                run.assert_not_called()
+
+    def test_uses_absolute_path_even_without_override(self):
+        with patch.dict(solve_cleanup.os.environ, {"REA_DOCKER_COMMAND": "", "PATH": "/tmp"}), patch.object(Path, "is_file", return_value=True), patch.object(solve_cleanup.os, "access", return_value=True), patch.object(solve_cleanup.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = ""
+            self.assertEqual(solve_cleanup._docker("ps"), "")
+            self.assertEqual(run.call_args.args[0], ["/usr/bin/docker", "ps"])
+
+
 if __name__ == "__main__":
     unittest.main()
