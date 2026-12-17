@@ -46,6 +46,10 @@ DIALOG_TIMEOUT_MAXIMUM_MS = 2_147_483_647
 DIALOG_TIMEOUT_ENV = "REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS"
 DIAGNOSTIC_PREFIX = "REA_X11_DIAGNOSTIC="
 X11_SOCKET_DIRECTORY = Path("/tmp/.X11-unix")
+TRUSTED_HOPPER_LAUNCHERS = {
+    "/Applications/Hopper Disassembler v5/Hopper Disassembler.app/Contents/MacOS/Hopper Disassembler":
+        "REPLACE_WITH_AUTHENTICATED_HOPPER_SHA256"
+}
 class AdapterFailure(Exception):
     def __init__(
         self,
@@ -873,6 +877,21 @@ def run_launch(args: argparse.Namespace) -> int:
             INVALID_LAUNCH_COMMAND,
             "invalid_launch_command",
             "missing Hopper launch coordinates",
+        )
+    try:
+        requested_hopper = str(Path(args.hopper).resolve(strict=True))
+    except OSError as error:
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "Hopper binary unavailable",
+        ) from error
+    trusted_sha256 = TRUSTED_HOPPER_LAUNCHERS.get(requested_hopper)
+    if trusted_sha256 is None or trusted_sha256 != args.expected_launcher_sha256:
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "untrusted Hopper launcher coordinates",
         )
     owner = OwnerLifetime(args.owner_stdin)
     if not owner.alive():
