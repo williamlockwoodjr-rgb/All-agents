@@ -861,6 +861,7 @@ def verified_launcher(path: Path, expected_sha256: str) -> Iterator[int]:
 def run_launch(args: argparse.Namespace) -> int:
     if (
         args.hopper is None or args.socket is None
+        or not os.path.isabs(args.hopper)
         or args.expected_launcher_sha256 is None
         or re.fullmatch(r"[a-f0-9]{64}", args.expected_launcher_sha256) is None
     ):
@@ -878,9 +879,7 @@ def run_launch(args: argparse.Namespace) -> int:
             "invalid Hopper launch command",
         )
     # BridgeLauncher always passes the verified absolute launcher path.
-    # Canonicalize before any access and reject non-absolute input so the
-    # coordinates cannot be reinterpreted relative to an attacker-chosen
-    # working directory; verified_launcher still authenticates the bytes.
+    # The raw argument was checked above, before realpath can apply the cwd.
     hopper_argument = os.path.realpath(args.hopper)
     if not hopper_argument.startswith("/"):
         raise AdapterFailure(
