@@ -858,23 +858,6 @@ def verified_launcher(path: Path, expected_sha256: str) -> Iterator[int]:
         os.close(fd)
 
 
-def resolved_command_launcher(command: list[str]) -> Path:
-    if not command:
-        raise AdapterFailure(
-            INVALID_LAUNCH_COMMAND,
-            "invalid_launch_command",
-            "invalid Hopper launch command",
-        )
-    try:
-        return Path(command[0]).resolve(strict=True)
-    except OSError as error:
-        raise AdapterFailure(
-            INVALID_LAUNCH_COMMAND,
-            "invalid_launch_command",
-            "invalid Hopper launch command",
-        ) from error
-
-
 def run_launch(args: argparse.Namespace) -> int:
     if (
         args.hopper is None or args.socket is None
@@ -885,6 +868,14 @@ def run_launch(args: argparse.Namespace) -> int:
             INVALID_LAUNCH_COMMAND,
             "invalid_launch_command",
             "missing Hopper launch coordinates",
+        )
+    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    # BridgeLauncher passes the same path twice. Reject a mismatch before any lookup.
+    if not command or command[0] != args.hopper:
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "invalid Hopper launch command",
         )
     try:
         hopper = Path(args.hopper).resolve(strict=True)
@@ -900,14 +891,6 @@ def run_launch(args: argparse.Namespace) -> int:
     socket = Path(args.socket)
     with verified_launcher(hopper, args.expected_launcher_sha256):
         pass
-    command = args.command[1:] if args.command[:1] == ["--"] else args.command
-    command_launcher = resolved_command_launcher(command)
-    if command_launcher != hopper:
-        raise AdapterFailure(
-            INVALID_LAUNCH_COMMAND,
-            "invalid_launch_command",
-            "invalid Hopper launch command",
-        )
     timeout_ms = configured_dialog_timeout_ms(
         getattr(args, "dialog_timeout_ms", None)
     )
