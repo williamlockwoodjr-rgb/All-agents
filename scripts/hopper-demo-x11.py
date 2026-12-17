@@ -835,9 +835,9 @@ def run_launch(args: argparse.Namespace) -> int:
     owner = OwnerLifetime(args.owner_stdin)
     if not owner.alive():
         return 0
-    hopper = Path(args.hopper)
     socket = Path(args.socket)
     try:
+        hopper = Path(args.hopper).resolve(strict=True)
         # The parent owns publisher/package interpretation. Recheck its admitted
         # launcher bytes immediately before execution, preserving all X11 guards.
         supported = digest(hopper) == args.expected_launcher_sha256
@@ -854,7 +854,7 @@ def run_launch(args: argparse.Namespace) -> int:
             "Hopper binary differs from the authenticated release",
         )
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
-    if not command or Path(command[0]).resolve() != hopper.resolve():
+    if not command or Path(command[0]).resolve() != hopper:
         raise AdapterFailure(
             INVALID_LAUNCH_COMMAND,
             "invalid_launch_command",
@@ -883,7 +883,8 @@ def run_launch(args: argparse.Namespace) -> int:
         )
         # Children must not consume or retain REA's lifetime pipe.
         child = subprocess.Popen(
-            command, env=hopper_environment, stdin=subprocess.DEVNULL
+            # Use the verified absolute path even when argv[0] was a bare name.
+            [str(hopper), *command[1:]], env=hopper_environment, stdin=subprocess.DEVNULL
         )
         leader = os.getpid()
         os.environ["XAUTHORITY"] = str(authority)
