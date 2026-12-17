@@ -821,6 +821,25 @@ def run_probe(args: argparse.Namespace) -> dict[str, object]:
             capture.close()
 
 
+def verified_launcher(path: str, expected_sha256: str) -> Path:
+    try:
+        hopper = Path(path).resolve(strict=True)
+        supported = digest(hopper) == expected_sha256
+    except OSError as error:
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "Hopper binary unavailable",
+        ) from error
+    if not supported:
+        raise AdapterFailure(
+            UNSUPPORTED_HOPPER_BUILD,
+            "unsupported_hopper_build",
+            "Hopper binary differs from the authenticated release",
+        )
+    return hopper
+
+
 def run_launch(args: argparse.Namespace) -> int:
     if (
         args.hopper is None or args.socket is None
@@ -836,23 +855,7 @@ def run_launch(args: argparse.Namespace) -> int:
     if not owner.alive():
         return 0
     socket = Path(args.socket)
-    try:
-        hopper = Path(args.hopper).resolve(strict=True)
-        # The parent owns publisher/package interpretation. Recheck its admitted
-        # launcher bytes immediately before execution, preserving all X11 guards.
-        supported = digest(hopper) == args.expected_launcher_sha256
-    except OSError as error:
-        raise AdapterFailure(
-            INVALID_LAUNCH_COMMAND,
-            "invalid_launch_command",
-            "Hopper binary unavailable",
-        ) from error
-    if not supported:
-        raise AdapterFailure(
-            UNSUPPORTED_HOPPER_BUILD,
-            "unsupported_hopper_build",
-            "Hopper binary differs from the authenticated release",
-        )
+    hopper = verified_launcher(args.hopper, args.expected_launcher_sha256)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command or Path(command[0]).resolve() != hopper:
         raise AdapterFailure(
@@ -881,6 +884,10 @@ def run_launch(args: argparse.Namespace) -> int:
                 "XDG_SESSION_TYPE": "x11",
             }
         )
+        # Display startup may take time. Recheck the admitted bytes before launch.
+        hopper = verified_launcher(str(hopper), args.expected_launcher_sha256)
+        if not owner.alive():
+            return 0
         # Children must not consume or retain REA's lifetime pipe.
         child = subprocess.Popen(
             # Use the verified absolute path even when argv[0] was a bare name.
