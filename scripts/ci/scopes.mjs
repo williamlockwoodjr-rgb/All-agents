@@ -605,6 +605,7 @@ const PATH_SCOPES = {
     "src/artifacts/readStableArtifact.ts",
   ],
   agentenv: [
+    "bridge/agentenv/**",
     ".github/workflows/real-agentenv.yml",
     "scripts/verify-agentenv-environment.mjs",
     "src/{application,server}/environment/**",
