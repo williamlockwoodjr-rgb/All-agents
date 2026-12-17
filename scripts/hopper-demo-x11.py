@@ -877,14 +877,18 @@ def run_launch(args: argparse.Namespace) -> int:
             "invalid_launch_command",
             "invalid Hopper launch command",
         )
-    try:
-        hopper = Path(args.hopper).resolve(strict=True)
-    except OSError as error:
+    # BridgeLauncher always passes the verified absolute launcher path.
+    # Canonicalize before any access and reject non-absolute input so the
+    # coordinates cannot be reinterpreted relative to an attacker-chosen
+    # working directory; verified_launcher still authenticates the bytes.
+    hopper_argument = os.path.realpath(args.hopper)
+    if not hopper_argument.startswith("/"):
         raise AdapterFailure(
             INVALID_LAUNCH_COMMAND,
             "invalid_launch_command",
-            "Hopper binary unavailable",
-        ) from error
+            "Hopper binary path must be absolute",
+        )
+    hopper = Path(hopper_argument)
     owner = OwnerLifetime(args.owner_stdin)
     if not owner.alive():
         return 0
