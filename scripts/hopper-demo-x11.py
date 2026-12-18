@@ -205,6 +205,10 @@ def configured_dialog_timeout_ms(requested: int | None) -> int:
     return parsed
 
 
+XAUTH_PATH = "/usr/bin/xauth"
+XVFB_PATH = "/usr/bin/Xvfb"
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--probe", action="store_true")
@@ -219,7 +223,6 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--mount-private-x11", action="store_true")
     # Keep dependency probes compatible without letting CLI input select programs.
-    parser.set_defaults(xvfb="/usr/bin/Xvfb", xauth="/usr/bin/xauth")
     parser.add_argument("--xvfb", dest="requested_xvfb")
     parser.add_argument("--xauth", dest="requested_xauth")
     parser.add_argument("--display-number", type=int)
@@ -763,11 +766,11 @@ def start_xvfb(
             if args.display_number is not None:
                 raise collision
             continue
-        authorize_display(authority, display_name, args.xauth)
+        authorize_display(authority, display_name, XAUTH_PATH)
         try:
             process = subprocess.Popen(
                 [
-                    args.xvfb,
+                    XVFB_PATH,
                     display_name,
                     "-screen",
                     "0",
@@ -1010,13 +1013,13 @@ def run_launch(args: argparse.Namespace) -> int:
 def main() -> int:
     args = parse_args()
     try:
-        if args.requested_xauth not in (None, args.xauth):
+        if args.requested_xauth not in (None, XAUTH_PATH):
             raise AdapterFailure(
                 RUNTIME_DEPENDENCY_UNAVAILABLE,
                 "missing_xauth",
                 "xauth executable unavailable",
             )
-        if args.requested_xvfb not in (None, args.xvfb):
+        if args.requested_xvfb not in (None, XVFB_PATH):
             raise AdapterFailure(
                 RUNTIME_DEPENDENCY_UNAVAILABLE,
                 "missing_xvfb",
