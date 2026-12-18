@@ -218,8 +218,10 @@ def parse_args() -> argparse.Namespace:
         default="direct",
     )
     parser.add_argument("--mount-private-x11", action="store_true")
-    parser.add_argument("--xvfb", default="/usr/bin/Xvfb")
-    parser.add_argument("--xauth", default="/usr/bin/xauth")
+    # Keep dependency probes compatible without letting CLI input select programs.
+    parser.set_defaults(xvfb="/usr/bin/Xvfb", xauth="/usr/bin/xauth")
+    parser.add_argument("--xvfb", dest="requested_xvfb")
+    parser.add_argument("--xauth", dest="requested_xauth")
     parser.add_argument("--display-number", type=int)
     parser.add_argument("--dialog-timeout-ms", type=positive_timeout)
     parser.add_argument("command", nargs=argparse.REMAINDER)
@@ -1008,6 +1010,18 @@ def run_launch(args: argparse.Namespace) -> int:
 def main() -> int:
     args = parse_args()
     try:
+        if args.requested_xauth not in (None, args.xauth):
+            raise AdapterFailure(
+                RUNTIME_DEPENDENCY_UNAVAILABLE,
+                "missing_xauth",
+                "xauth executable unavailable",
+            )
+        if args.requested_xvfb not in (None, args.xvfb):
+            raise AdapterFailure(
+                RUNTIME_DEPENDENCY_UNAVAILABLE,
+                "missing_xvfb",
+                "Xvfb executable unavailable",
+            )
         if args.mount_private_x11:
             mount_private_x11()
         if args.probe:
