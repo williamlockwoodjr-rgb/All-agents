@@ -584,20 +584,17 @@ export const snapshotEvidenceForQuery = (
   if (entry === undefined && workflowEntry === undefined) return undefined;
   let evidence: Evidence | undefined;
   for (const record of snapshot.evidence_bundle.records) {
-    if (
-      !(
-        record.subject?.digest.sha256 === target.sha256 &&
-        record.operation === operation &&
-        committedProvidersEqual(record.provider, provider) &&
-        record.analysis_profile !== null &&
-        analysisProfilesEqual(record.analysis_profile, evidenceProfile) &&
-        canonicalJson(record.parameters) === encodedParameters &&
-        ((entry !== undefined &&
-          evidenceMatchesEntry(record, entry, snapshot)) ||
-          (workflowEntry !== undefined &&
-            evidenceMatchesWorkflowEntry(record, workflowEntry, snapshot)))
-      )
-    )
+    if (!(
+      record.subject?.digest.sha256 === target.sha256 &&
+      record.operation === operation &&
+      committedProvidersEqual(record.provider, provider) &&
+      record.analysis_profile !== null &&
+      analysisProfilesEqual(record.analysis_profile, evidenceProfile) &&
+      canonicalJson(record.parameters) === encodedParameters &&
+      ((entry !== undefined && evidenceMatchesEntry(record, entry, snapshot)) ||
+        (workflowEntry !== undefined &&
+          evidenceMatchesWorkflowEntry(record, workflowEntry, snapshot)))
+    ))
       continue;
     // Entries bind the result, not every part of the Evidence commitment
     // (for example, upstream links). Do not choose provenance by ID sort order.

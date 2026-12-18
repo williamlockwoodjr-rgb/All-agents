@@ -1,14 +1,14 @@
 # EVM interface upstream profile
 
 REA integrates unchanged [EVMole](https://github.com/cdump/evmole) as the exact
-npm dependency `evmole@0.9.4`, with lockfile integrity verification.
+npm dependency `evmole@0.10.1`, with lockfile integrity verification.
 
 The JavaScript binding and WASM engine remain in the original upstream package;
 REA contains only carrier validation, a worker adapter and portable contracts.
 No submodule or vendored engine fork is required. No signature database,
 LLM decompiler, blockchain node or RPC dependency is acquired.
 
-Upstream is MIT, copyright (c) 2023 Maxim Andreev. The 0.9.4 npm archive
+Upstream is MIT, copyright (c) 2023 Maxim Andreev. The 0.10.1 npm archive
 includes that license, and the copy at [LICENSE](LICENSE) matches it.
 The engine is initialized through the upstream `no_tla`/`initSync` interface
 only inside an owned worker; importing REA services performs no WASM/file I/O.

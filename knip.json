@@ -25,6 +25,7 @@
   "vitepress": {
     "entry": ["docs/.vitepress/config.ts"]
   },
+  "ignore": ["heart-soul.spec.ts"],
   "ignoreBinaries": ["^g\\+\\+$", "mkfifo"],
   "ignoreDependencies": [
     "@stryker-mutator/command-runner",

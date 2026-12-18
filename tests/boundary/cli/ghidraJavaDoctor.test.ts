@@ -169,13 +169,11 @@ setTimeout(() => process.exit(92), 12000);
             await readFile(started, "utf8"),
           ) as typeof identity;
         } catch (cause: unknown) {
-          if (
-            !(
-              cause instanceof Error &&
-              "code" in cause &&
-              cause.code === "ENOENT"
-            )
-          )
+          if (!(
+            cause instanceof Error &&
+            "code" in cause &&
+            cause.code === "ENOENT"
+          ))
             throw cause;
         }
         if (identity !== undefined) break;

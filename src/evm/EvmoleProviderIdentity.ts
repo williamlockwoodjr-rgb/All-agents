@@ -2,5 +2,5 @@
 export const EVMOLE_PROVIDER_IDENTITY = {
   id: "evmole-interface",
   name: "REA EVM interface adapter",
-  version: "evmole@0.9.4",
+  version: "evmole@0.10.1",
 } as const;
