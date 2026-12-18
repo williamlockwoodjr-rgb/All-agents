@@ -521,6 +521,22 @@ const ZIP_FAILURE_REASONS: ReadonlyMap<string, "format" | "unavailable"> =
     ].map((message) => [message, "unavailable"] as const),
   ]);
 
+const codecErrorCode = (error: unknown): unknown => {
+  const seen = new Set<unknown>();
+  let current = error;
+  while (
+    current !== null &&
+    typeof current === "object" &&
+    !seen.has(current)
+  ) {
+    seen.add(current);
+    if ("code" in current && typeof current.code === "string")
+      return current.code;
+    current = "cause" in current ? current.cause : undefined;
+  }
+  return undefined;
+};
+
 /** Type a zip.js archive fault so consumers do not report it as file I/O. */
 const typedZipFailure = (
   cause: unknown,
@@ -530,7 +546,7 @@ const typedZipFailure = (
     return cause;
   // Only method 93 uses Node's native Zstandard decoder. Do not classify
   // cancellation or an unrelated codec/runtime error as malformed ZIP data.
-  const code = "code" in cause ? cause.code : undefined;
+  const code = codecErrorCode(cause);
   if (compressionMethod === 93 && code === "ZSTD_error_dictionary_wrong")
     return new ArtifactReaderFailure(
       "unavailable",

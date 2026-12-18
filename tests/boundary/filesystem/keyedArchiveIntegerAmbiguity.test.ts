@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { build, buildBinary, parseBinary } from "plist";
+import { build, buildBinary } from "plist";
 import { expect, it } from "vitest";
 import { inspectBundleKeyedArchive } from "../../../src/artifacts/apple/KeyedArchiveReader.js";
 import { keyedArchiveResultSchema } from "../../../src/domain/apple/keyedArchive.js";
@@ -49,10 +49,8 @@ const fixture = async (scenario: (typeof scenarios)[number]) => {
       bytes.readBigUInt64BE(trailer + 8) + 1n,
       trailer + 8,
     );
-    const original = parseBinary(bytes);
-    expect(original).toMatchObject({
-      $objects: ["$null", { real: 9007199254740992 }],
-    });
+    // plist 5.1 rejects the extra trailer object count. REA still reads the
+    // reachable real.
   } else {
     let xml = build(source)
       .replace(

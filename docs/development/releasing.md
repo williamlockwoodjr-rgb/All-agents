@@ -103,7 +103,7 @@ already have been updated. After correcting the setting, trigger a fresh main
 push to regenerate the proposal; rerunning the old push uses its original SHA
 and may not reflect newer main commits.
 
-The controller applies `patches/release-please+17.3.0.patch` only when invoked;
+The controller applies `patches/release-please+17.11.2.patch` only when invoked;
 normal dependency installation and published-package installation do not apply it.
 The patch avoids commit-file backfills, associated PR file lists and path splitting
 for a single root Node package with the default changelog, default or

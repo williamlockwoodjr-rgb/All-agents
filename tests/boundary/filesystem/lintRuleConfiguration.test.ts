@@ -292,6 +292,8 @@ export const unnecessary = /\!/;
         "--threads",
         "1",
         "--fix",
+        // oxlint 1.94 classifies this escape rewrite as a suggestion.
+        "--fix-suggestions",
         applicationSource,
       ],
       { cwd: project, timeoutMs: 15_000 },
