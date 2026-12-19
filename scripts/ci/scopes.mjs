@@ -138,6 +138,7 @@ const PATH_SCOPES = {
     "src/hopper/BridgeLauncher.ts",
     "src/domain/hopperErrors.ts",
     "tests/boundary/providers/hopper/hopperMacLaunchArguments.test.ts",
+    "tests/boundary/setup/macosHopperPublisherVerification.test.ts",
     "tests/acceptance/providers/hopperStartupRecovery.test.ts",
     "tests/boundary/providers/hopper/hopperClient.helperFailure.test.ts",
     "tests/boundary/providers/hopper/bridgeBootstrapCleanup.test.ts",
