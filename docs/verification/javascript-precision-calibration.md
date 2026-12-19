@@ -104,9 +104,10 @@ the pinned Node toolchain and installed locked dependencies, then run:
 
 ```sh
 REA_JS_REPO=/absolute/path/to/rea
+REA_JS_NODE=/absolute/path/to/node24
 REA_JS_DATA=/absolute/path/to/external-receipts
 REA_JS_ASSETS="$REA_JS_REPO/scripts/verify/analysis/javascript-precision-calibration"
-# Ensure the pinned Node toolchain's directory is first on PATH.
+export PATH="$(dirname "$REA_JS_NODE"):$PATH"
 python3 "$REA_JS_ASSETS/prepare.py" "$REA_JS_REPO" /absolute/path/to/theme.js.map "$REA_JS_DATA"
 for trial in 1 2 3; do
   for task in theme ms; do
