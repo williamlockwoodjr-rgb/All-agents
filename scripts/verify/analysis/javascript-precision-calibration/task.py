@@ -11,7 +11,6 @@ import subprocess
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('repo', type=Path)
-    parser.add_argument('node')
     parser.add_argument('inputs', type=Path)
     parser.add_argument('case', choices=['theme', 'ms'])
     parser.add_argument('budget', choices=['default', 'double'])
@@ -22,7 +21,7 @@ def main():
     source = target / oracle['source_file']
     if hashlib.sha256(source.read_bytes()).hexdigest() != oracle['source_sha256']:
         raise ValueError('Selected source digest does not match the oracle')
-    argv = [options.node, str(options.repo / 'scripts/rea.mjs'),
+    argv = ['node', str(options.repo / 'scripts/rea.mjs'),
             'analyze-javascript-application', str(target), '--max-heap-mb', '512',
             '--format', 'json']
     if options.budget == 'double':
