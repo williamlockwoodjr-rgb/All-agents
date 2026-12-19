@@ -124,9 +124,8 @@ const resolveSourceVcs = async (
     ...fs,
     promises: {
       ...fs.promises,
-      // Let isomorphic-git continue from a failed loose ref to packed-refs,
-      // then report the original read failure after resolution. This preserves
-      // both observations when packed metadata also fails cleanup.
+      // Continue lookup after a failed metadata read to collect independent
+      // cleanup failures, but never trust the resulting ref after a failure.
       readFile: async (
         path: string | undefined,
         options:
@@ -155,8 +154,15 @@ const resolveSourceVcs = async (
         } catch (cause: unknown) {
           if (cause instanceof ArtifactReaderFailure) {
             cleanupFailures.push(cause);
-          } else if (errorCode(cause) !== "ENOENT") failedRead ??= { cause };
-          throw cause;
+            if (isAborted(signal)) throw cause;
+          } else if (isAborted(signal)) {
+            throw cause;
+          } else if (errorCode(cause) !== "ENOENT") {
+            failedRead ??= { cause };
+          } else {
+            throw cause;
+          }
+          return null;
         }
       },
     },

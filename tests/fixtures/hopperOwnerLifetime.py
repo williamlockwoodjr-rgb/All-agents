@@ -64,7 +64,7 @@ if len(sys.argv) > 3:
         )
         return child, ":123", directory / "Xauthority", helper.CapturedStderr(child.stderr)
 
-    helper.digest = lambda _: "0" * 64
+    helper.digest_fd = lambda _: "0" * 64
     helper.start_xvfb = start_xvfb
     helper.ctypes.CDLL = lambda _: X11()
     helper.configure_x11 = lambda *_: None

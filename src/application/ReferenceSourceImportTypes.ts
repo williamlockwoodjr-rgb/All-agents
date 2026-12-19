@@ -123,10 +123,13 @@ export interface ReferenceSourceImportOptions {
 }
 
 export const DEFAULT_REFERENCE_SOURCE_IGNORE_PATTERNS = [
-  ".git/",
-  ".git/hooks/",
-  // Match pointer files after directory rules to preserve their provenance.
+  // Directory-only rules come after the pointer-file rule: ignore@7.0.14+
+  // attributes a match to the last matching rule (git check-ignore order),
+  // so a `.git` directory keeps its directory-only `.git/` provenance while
+  // a `.git` pointer file still matches the broader rule.
   ".git",
+  ".git/hooks/",
+  ".git/",
   "node_modules/",
   "dist/",
   "build/",
