@@ -921,15 +921,21 @@ jobs:
           path: .cache/windows-native-inspection-fixture/
       - name: Verify native inspection failure ownership and recovery
         run: node scripts/verify-windows-native-inspection.mjs
-      - name: Run curated Windows capability tests
+      - name: Verify Windows target paths and file identity
+        id: windows-identity
         run: >-
           npx vitest run --coverage.enabled=false
           src/process/capture/FilesystemSnapshot.test.ts
+          tests/acceptance/byteEntropyWindowsIdentity.test.ts
+          tests/boundary/filesystem/binaryTarget.test.ts
+          tests/boundary/filesystem/windowsTargetSeparators.test.ts
+      - name: Run curated Windows capability tests
+        if: success() || (failure() && !cancelled() && steps.windows-identity.outcome == 'failure')
+        run: >-
+          npx vitest run --coverage.enabled=false
           tests/process-global/filesystemSnapshotFallbackCancellation.test.ts
           tests/boundary/filesystem/typescriptCompiler.test.ts
           tests/boundary/filesystem/releaseProposal.test.ts
-          tests/acceptance/byteEntropyWindowsIdentity.test.ts
-          tests/boundary/filesystem/binaryTarget.test.ts
           src/contracts/sessionPathInputs.test.ts
           tests/boundary/filesystem/directAnalysisSnapshotReplay.test.ts
           tests/boundary/mcp/rawBinaryMcp.test.ts
@@ -938,7 +944,6 @@ jobs:
           tests/boundary/providers/native/artifactProvider.extractionCompleteness.test.ts
           tests/boundary/filesystem/setupUnavailableProvider.test.ts
           tests/boundary/filesystem/windowsNpxRegistration.test.ts
-          tests/boundary/filesystem/windowsTargetSeparators.test.ts
           tests/boundary/filesystem/claudeDesktopSkillUninstallWindows.test.ts
           tests/boundary/filesystem/clientConfigurationEnvironment.test.ts
           tests/boundary/filesystem/clientConfigurationLayeredEnvironment.test.ts
