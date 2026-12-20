@@ -119,7 +119,7 @@ the inventory sections below (not repeated here).
 | `application`                       | `application-workflow`     |    34 |
 | `session`                           | `session`                  |    24 |
 
-**Total: 253 tools** across 18 families.
+The pinned snapshot covers 18 families. See the current [catalog](../../reference/mcp-contracts.md#generated-catalog).
 
 ## Special-attention tools
 
@@ -535,7 +535,7 @@ derived from composed effects. Source = line in `toolEffects.ts`.
 
 | Item                                                                              | Finding                                                                                                                                                                                                                                                                                                    |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Missing effect audits                                                             | **None** — 253/253 tools audited                                                                                                                                                                                                                                                                           |
+| Missing effect audits                                                             | **None** — all entries reviewed                                                                                                                                                                                                                                                                            |
 | Empty object = incomplete docs?                                                   | **No** — means zero tracked side effects                                                                                                                                                                                                                                                                   |
 | Why empty-but-not-TCF tools exist                                                 | Effects ≠ content provenance. `get_evidence_bundle`, `list_unknowns`, `verify_unknown_resolution`, `evaluate_reconstruction_coverage`, `gdb_session_status` are read-only w.r.t. side effects but may return retained/target/provider text; they are intentionally absent from `TARGET_CONTENT_FREE_TOOLS` |
 | Per-error-path content audit beyond TCF set                                       | **Not re-derived here**; TCF comment (L951–961) names examples that stay out (`close_binary`, `binary_session`, adb/apktool probes)                                                                                                                                                                        |
