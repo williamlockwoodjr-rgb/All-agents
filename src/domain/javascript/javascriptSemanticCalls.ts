@@ -29,6 +29,7 @@ import {
 } from "./javascriptSemanticCallResolution.js";
 import { traverseJavaScriptValueAst } from "./javascriptSemanticTraversal.js";
 import { range } from "./javascriptStaticAnalysisHelpers.js";
+import { javaScriptProgramSource } from "./javascriptSourceParser.js";
 import { semanticCallableResultKind } from "./javascriptSemanticCallableResults.js";
 import { assignedSemanticResultBindings } from "./javascriptSemanticDataEffectHelpers.js";
 import { semanticPrimitiveSet } from "./javascriptSemanticPrimitives.js";
@@ -166,7 +167,15 @@ const collectCallSite = (
     bindingCache: context.bindingResolutionCache,
   });
   const callSiteId = semanticCallSiteId(node);
-  const argumentsValue = retainedArguments(node.arguments, state);
+  const argumentIndexes = recoveredArgumentIndexes(
+    javaScriptProgramSource(state.program),
+    node,
+  );
+  const argumentsValue = retainedArguments(
+    node.arguments,
+    argumentIndexes,
+    state,
+  );
   const site: JavaScriptSemanticCallSite = {
     callSiteId,
     kind: t.isNewExpression(node) ? "construct" : "call",
@@ -196,7 +205,7 @@ const collectCallSite = (
       state,
       output,
     );
-  collectArgumentFlows(site, node, context);
+  collectArgumentFlows(site, node, argumentIndexes, context);
   if (site.kind === "call")
     collectReturnFlows(site, callableById, state, output);
 };
@@ -230,6 +239,57 @@ const collectCallResultFlow = (
   }
 };
 
+/**
+ * Babel 8.1.3 drops a recovered call hole instead of leaving a null slot.
+ * Commas in the source between the callee and each retained argument restore
+ * that hole's original position. Comment commas are not argument separators.
+ */
+const commaCountOutsideComments = (gap: string): number => {
+  let count = 0;
+  for (let index = 0; index < gap.length; index += 1) {
+    const character = gap[index];
+    const next = gap[index + 1];
+    if (character === "/" && next === "/") {
+      const lineEnd = gap.indexOf("\n", index);
+      index = lineEnd < 0 ? gap.length : lineEnd;
+      continue;
+    }
+    if (character === "/" && next === "*") {
+      const commentEnd = gap.indexOf("*/", index + 2);
+      index = commentEnd < 0 ? gap.length : commentEnd + 1;
+      continue;
+    }
+    if (character === ",") count += 1;
+  }
+  return count;
+};
+
+const recoveredArgumentIndexes = (
+  source: string | undefined,
+  call: t.CallExpression | t.OptionalCallExpression | t.NewExpression,
+): ReadonlyMap<t.Node, number> => {
+  const indexes = new Map<t.Node, number>();
+  let origin = call.callee.end;
+  let previousIndex: number | undefined;
+  for (const [arrayIndex, argument] of call.arguments.entries()) {
+    if (argument === null) continue;
+    const start = argument.start;
+    const index =
+      source !== undefined &&
+      typeof origin === "number" &&
+      typeof start === "number"
+        ? previousIndex === undefined
+          ? commaCountOutsideComments(source.slice(origin, start))
+          : previousIndex +
+            commaCountOutsideComments(source.slice(origin, start))
+        : arrayIndex;
+    indexes.set(argument, index);
+    previousIndex = index;
+    if (typeof argument.end === "number") origin = argument.end;
+  }
+  return indexes;
+};
+
 const retainedArguments = (
   nodes: readonly (
     | t.Expression
@@ -238,12 +298,15 @@ const retainedArguments = (
     | t.ArgumentPlaceholder
     | null
   )[],
+  argumentIndexes: ReadonlyMap<t.Node, number>,
   state: JavaScriptSemanticAnalysisState,
 ): JavaScriptSemanticCallSite["arguments"] => {
   const retained: JavaScriptSemanticCallSite["arguments"][number][] = [];
-  for (const [index, node] of nodes.entries()) {
+  for (const node of nodes) {
     // Babel recovery can leave null slots; retain the other argument positions.
     if (node === null) continue;
+    const index = argumentIndexes.get(node);
+    if (index === undefined) continue;
     const valueNode =
       t.isExpression(node) && !t.isSpreadElement(node)
         ? unwrapJavaScriptExpression(node).node
@@ -284,18 +347,21 @@ const directLiteral = (
 const collectArgumentFlows = (
   site: JavaScriptSemanticCallSite,
   node: t.CallExpression | t.OptionalCallExpression | t.NewExpression,
+  argumentIndexes: ReadonlyMap<t.Node, number>,
   context: CallCollectionContext,
 ): void => {
   const { callableById, output } = context;
   const retainedIndexes = new Set(site.arguments.map(({ index }) => index));
   let positionIsExact = true;
-  for (const [index, argument] of node.arguments.entries()) {
-    if (t.isSpreadElement(argument)) {
+  for (const argument of node.arguments) {
+    if (argument !== null && t.isSpreadElement(argument)) {
       positionIsExact = false;
       continue;
     }
+    const index = argument === null ? undefined : argumentIndexes.get(argument);
     if (
       !positionIsExact ||
+      index === undefined ||
       !retainedIndexes.has(index) ||
       !t.isExpression(argument)
     )

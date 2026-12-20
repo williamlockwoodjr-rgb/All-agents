@@ -11,11 +11,22 @@ export function pluginPackageMetadata(manifest, lock) {
   // Claude skips dependency installation when a published manifest has
   // overrides. Preserve development security overrides in the source owner,
   // and reject any future runtime override rather than silently discarding it.
-  for (const name of Object.keys(manifest.overrides ?? {})) {
+  // npm marks a package `devOptional` when it is both a development dependency
+  // and an optional dependency of a production package. The published shrinkwrap
+  // keeps that copy, so a direct version override already recorded there does
+  // not need to be repeated in the manifest.
+  for (const [name, spec] of Object.entries(manifest.overrides ?? {})) {
     const matches = Object.entries(lock.packages).filter(([path]) =>
       path.endsWith(`node_modules/${name}`),
     );
-    if (matches.length === 0 || matches.some(([, entry]) => entry.dev !== true))
+    const removable = matches.every(
+      ([, entry]) =>
+        entry.dev === true ||
+        (entry.devOptional === true &&
+          typeof spec === "string" &&
+          entry.version === spec),
+    );
+    if (matches.length === 0 || !removable)
       throw new Error(`Cannot omit a runtime or unresolved override: ${name}`);
   }
 

@@ -34,6 +34,7 @@ import {
   declaredSensitiveValues,
   readMcpAddArguments,
   normalizeCliArguments,
+  splitCliTimingArguments,
   splitIncurBuiltinArguments,
 } from "./cliBuiltinArguments.js";
 import {
@@ -366,7 +367,12 @@ export const createCli = (
       // equals forms back to spaced forms before handing over to Incur.
       // Shared with the project-scope guard through
       // `expandMcpAddEqualsArguments`, so both read the same agent selection.
-      const serveArguments = expandMcpAddEqualsArguments(normalized);
+      // Incur 0.11 rejects an option-shaped token as `--agent`'s value. Timing
+      // globals are already consumed by the builtin pass, so remove them before
+      // Incur parses the same agent selection.
+      const serveArguments = splitCliTimingArguments(
+        expandMcpAddEqualsArguments(normalized),
+      ).arguments;
       // Incur's Amp registration overwrites an existing rea entry (dropping its
       // environment map) and reports success even when the settings file
       // prevents a save. Guard that path: reject a settings file REA cannot

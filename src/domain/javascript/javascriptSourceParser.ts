@@ -32,6 +32,12 @@ const runtimeContextByProgram = new WeakMap<
   t.Program,
   JavaScriptRuntimeContext
 >();
+const sourceByProgram = new WeakMap<t.Program, string>();
+
+/** Source text owned by the parser that produced this program. */
+export const javaScriptProgramSource = (
+  program: t.Program,
+): string | undefined => sourceByProgram.get(program);
 
 /** Only parser-owned facts establish module or CommonJS wrapper isolation. */
 export const javaScriptRuntimeContext = (
@@ -84,6 +90,7 @@ const parseWithRuntimeContext = (
 ): ParsedJavaScriptSource => {
   const file = parse(source, options);
   const filenameMode = explicitJavaScriptLoaderMode(sourcePath);
+  sourceByProgram.set(file.program, source);
   runtimeContextByProgram.set(
     file.program,
     filenameMode === "commonjs"

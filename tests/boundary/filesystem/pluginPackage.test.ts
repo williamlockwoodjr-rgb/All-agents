@@ -86,6 +86,29 @@ it("keeps an optional dependency out of the published dependency map", () => {
   expect(dependencies).toEqual({ runtime: "1.0.0", optional: "1.0.0" });
 });
 
+it("omits a direct override already pinned on a dev-and-optional package", () => {
+  const { manifest, lock } = fixture();
+  const packed = pluginPackageMetadata(
+    { ...manifest, overrides: { optional: "1.0.0" } },
+    lock,
+  );
+  expect("overrides" in packed.packageJson).toBe(false);
+  expect(packed.shrinkwrap.packages["node_modules/optional"]).toMatchObject({
+    version: "1.0.0",
+    devOptional: true,
+  });
+});
+
+it("refuses a dev-and-optional override that the lock does not pin", () => {
+  const { manifest, lock } = fixture();
+  expect(() =>
+    pluginPackageMetadata(
+      { ...manifest, overrides: { optional: "9.9.9" } },
+      lock,
+    ),
+  ).toThrow("runtime or unresolved override: optional");
+});
+
 it("refuses to discard a security override when the package is also used at runtime", () => {
   const { manifest, lock } = fixture();
   lock.packages["node_modules/builder"].dev = false;
