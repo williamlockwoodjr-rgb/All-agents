@@ -788,6 +788,8 @@ jobs:
       - name: Run native Apple and process boundary regressions
         run: >-
           npm run test:focused --
+          tests/boundary/filesystem/assetCatalogFinalization.test.ts
+          tests/boundary/mcp/nativePlistDiagnosticsMcp.test.ts
           tests/boundary/providers/hopper/hopperMacLaunchArguments.test.ts
           tests/boundary/setup/macosHopperPublisherVerification.test.ts
           tests/boundary/cli/hopperLaunchFailureCli.test.ts
