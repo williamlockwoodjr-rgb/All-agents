@@ -141,8 +141,16 @@ export async function verifyPackagePack({ root, workspace, commands }) {
       ])
     ).stdout,
   );
+  const retainedOverrides = packedManifest.overrides ?? {};
+  const directDependencies = new Set([
+    ...Object.keys(packedManifest.dependencies ?? {}),
+    ...Object.keys(packedManifest.optionalDependencies ?? {}),
+  ]);
   if (
-    packedManifest.overrides !== undefined ||
+    Object.entries(retainedOverrides).some(
+      ([name, spec]) =>
+        typeof spec !== "string" || directDependencies.has(name),
+    ) ||
     packedManifest.devDependencies !== undefined ||
     ![2, 3].includes(packedLock.lockfileVersion) ||
     packedLock.version !== packedManifest.version ||

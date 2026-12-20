@@ -9,30 +9,44 @@ export function pluginPackageMetadata(manifest, lock) {
     throw new Error("Plugin packaging requires the matching v3 package lock");
 
   // Claude skips dependency installation when a published manifest has
-  // overrides. Preserve development security overrides in the source owner,
-  // and reject any future runtime override rather than silently discarding it.
-  // npm marks a package `devOptional` when it is both a development dependency
-  // and an optional dependency of a production package. The published shrinkwrap
-  // keeps that copy, so a direct version override already recorded there does
-  // not need to be repeated in the manifest.
+  // overrides. Development-only security overrides stay in the source owner.
+  // npm can mark an override target as development-only when the pinned
+  // version is outside a dependent's range. An optional runtime package that
+  // still depends on that name needs the pin in the published manifest, or
+  // npm installs a different version. Nested or unresolved runtime overrides
+  // still fail instead of being dropped.
+  const dependencyNames = (entry) =>
+    Object.keys({
+      ...(entry.dependencies ?? {}),
+      ...(entry.optionalDependencies ?? {}),
+    });
+  const requiredByRuntime = new Set(
+    Object.entries(lock.packages).flatMap(([path, entry]) =>
+      path !== "" && entry.dev === true ? [] : dependencyNames(entry),
+    ),
+  );
+  const retainedOverrides = {};
   for (const [name, spec] of Object.entries(manifest.overrides ?? {})) {
     const matches = Object.entries(lock.packages).filter(([path]) =>
       path.endsWith(`node_modules/${name}`),
     );
-    const removable = matches.every(
-      ([, entry]) =>
-        entry.dev === true ||
-        (entry.devOptional === true &&
-          typeof spec === "string" &&
-          entry.version === spec),
-    );
-    if (matches.length === 0 || !removable)
+    const runtime = requiredByRuntime.has(name);
+    if (
+      matches.length === 0 ||
+      (runtime &&
+        (typeof spec !== "string" ||
+          matches.some(([, entry]) => entry.version !== spec))) ||
+      (!runtime && matches.some(([, entry]) => entry.dev !== true))
+    )
       throw new Error(`Cannot omit a runtime or unresolved override: ${name}`);
+    if (runtime) retainedOverrides[name] = spec;
   }
 
   const packageJson = { ...manifest };
   delete packageJson.devDependencies;
   delete packageJson.overrides;
+  if (Object.keys(retainedOverrides).length > 0)
+    packageJson.overrides = retainedOverrides;
   // Codex's npm source fetches the archive without installing dependencies.
   // Keep optional Frida outside the bundle so ordinary npm installs can still
   // run its host-specific installer. PTY binaries are transitive optionals of
@@ -53,10 +67,36 @@ export function pluginPackageMetadata(manifest, lock) {
         ([name]) => !Object.hasOwn(root.optionalDependencies, name),
       ),
     );
+  // The override target may be marked development-only in the source lock.
+  // Publish it, and the development-only packages it needs, without that flag
+  // so production installation still fetches the pinned version.
+  const promoted = new Set();
+  const pending = [];
+  for (const [name, spec] of Object.entries(retainedOverrides))
+    for (const [path, entry] of Object.entries(lock.packages))
+      if (path.endsWith(`node_modules/${name}`) && entry.version === spec)
+        pending.push(path);
+  while (pending.length > 0) {
+    const path = pending.pop();
+    if (promoted.has(path)) continue;
+    const entry = lock.packages[path];
+    if (entry?.dev !== true) continue;
+    promoted.add(path);
+    for (const name of dependencyNames(entry)) {
+      const child = `node_modules/${name}`;
+      if (lock.packages[child]?.dev === true) pending.push(child);
+    }
+  }
   const shrinkwrap = {
     ...lock,
     packages: Object.fromEntries(
-      Object.entries(lock.packages).filter(([, entry]) => entry.dev !== true),
+      Object.entries(lock.packages).flatMap(([path, entry]) => {
+        if (entry.dev === true && !promoted.has(path)) return [];
+        if (!promoted.has(path)) return [[path, entry]];
+        const published = { ...entry };
+        delete published.dev;
+        return [[path, published]];
+      }),
     ),
   };
   shrinkwrap.packages[""] = root;

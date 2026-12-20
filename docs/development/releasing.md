@@ -404,8 +404,10 @@ package requires a reviewed correction and a new version.
 Package verification selects files with npm, then packs an owned staging directory.
 The release manifest omits development dependencies and development-only overrides;
 its generated `npm-shrinkwrap.json` preserves the runtime dependency resolutions
-and integrity values from `package-lock.json`. Runtime or unresolved overrides
-fail packaging rather than being dropped. Source metadata is never rewritten.
+and integrity values from `package-lock.json`. A direct override pin that also
+covers an optional runtime package stays in the manifest, because npm otherwise
+resolves that package from the dependent's range instead of the locked version.
+Nested or unresolved runtime overrides fail packaging rather than being dropped. Source metadata is never rewritten.
 The archive bundles production dependencies because Codex fetches npm plugins
 without installing dependencies. The producer includes all locked PTY platform
 archives after checking their integrity, without re-resolving the runtime tree.

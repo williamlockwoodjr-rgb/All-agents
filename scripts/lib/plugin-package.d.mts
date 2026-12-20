@@ -30,6 +30,7 @@ export function pluginPackageMetadata<Manifest extends PackageManifest>(
 ): {
   packageJson: Omit<Manifest, "devDependencies" | "overrides"> & {
     bundleDependencies: string[];
+    overrides?: Manifest["overrides"];
   };
   shrinkwrap: PackageLock;
 };
