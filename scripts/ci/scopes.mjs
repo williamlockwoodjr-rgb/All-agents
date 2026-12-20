@@ -659,7 +659,7 @@ export const CI_LANES = {
     paths: [],
     required: {
       fast: ["build", "test-shard", "test-source"],
-      full: ["build", "test-shard"],
+      full: ["build", "test-shard", "test-source"],
     },
   },
   runtime: sameJobs([], ["windows-native-build", "package-e2e"]),
@@ -674,7 +674,7 @@ export const CI_LANES = {
   python: {
     paths: PATH_SCOPES.python,
     earlyAll: true,
-    required: { fast: ["python"], full: ["static-deep"] },
+    required: { fast: ["python"], full: ["static-deep", "python"] },
   },
   packet_capture: sameJobs(PATH_SCOPES.packet_capture, ["packet_capture"], {
     testInputs: true,

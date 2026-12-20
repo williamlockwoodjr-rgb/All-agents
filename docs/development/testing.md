@@ -999,7 +999,7 @@ attempt. A successful sweep requires both jobs and their nonempty reports;
 partial diagnostics and preflights do not establish complete mutation outcomes
 or qualify the release revision for mutation coverage.
 
-Fast CI starts the source-only projects after classification, independently of
+Fast-tier CI starts the source-only projects after classification, independently of
 build and static checks, and runs eight built-dependent shards after the build.
 Those nine test jobs still select every portable test. Full qualification keeps six
 complete Vitest shards with coverage. Neither tier retries tests. Canonical
@@ -1007,6 +1007,7 @@ project ownership lives in `scripts/lib/test-projects.mjs`, shared by Vitest,
 CI group execution, and development-test preparation. A test importing compiled
 verifier code belongs to the built group even if its directory is conformance.
 Source and built blobs have separate labels to prevent merge collisions.
+Every PR uses full qualification, including all provider and native host lanes.
 Each test job emits a blob report; the merge job produces JUnit and JSON diagnostics, a module timing
 report, plus aggregate coverage during full qualification. It retains available
 reports even when a shard fails, uploads available diagnostics, and writes the
@@ -1036,9 +1037,10 @@ Native, provider, fixture, SQLite compatibility, and website lanes wait for
 the fast static checks (typecheck, built lint, and format) to succeed before
 allocating their runners. Knip, duplication, architecture guards, test
 discovery, and the Python producer run in the separate full-tier deep static
-job and do not gate provider admission. On the fast tier, changes to Python
-bridges, analysis-efficiency inputs, or the Python test runner select a separate
-required Python job. That job installs locked dependencies and prepares the
+job and do not gate provider admission. The dedicated Python producer job also
+runs on full qualification so its check is not skipped. On fast-tier runs,
+changes to Python bridges, analysis-efficiency inputs, or the Python test runner
+select that required Python job. It installs locked dependencies and prepares the
 compiled runtime before the suite, because analysis-efficiency checks import
 built process modules. Bridge tests are discovered from the source tree. The
 mitmproxy, native, and pwndbg families must each contain a test module and

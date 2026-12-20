@@ -525,7 +525,7 @@ it("leaves cancellation ownership with CI so child lanes cannot cancel another t
   }
 });
 
-it("keeps fast feedback separate from complete qualification and release proof", async () => {
+it("runs complete qualification for every PR and keeps it separate from release proof", async () => {
   const ci = z
     .object({
       on: z.object({
@@ -562,6 +562,7 @@ it("keeps fast feedback separate from complete qualification and release proof",
               z.object({
                 run: z.string().optional(),
                 if: z.string().optional(),
+                env: z.record(z.string(), z.unknown()).optional(),
                 with: z.record(z.string(), z.unknown()).optional(),
               }),
             )
@@ -585,7 +586,17 @@ it("keeps fast feedback separate from complete qualification and release proof",
   expect(ci.concurrency.group).toContain("inputs.source_sha ||");
   expect(ci.concurrency.group).toContain("github.ref");
   expect(ci.concurrency["cancel-in-progress"]).toBe(
-    "${{ github.event_name == 'pull_request' && inputs.source_sha == '' && !contains(github.event.pull_request.labels.*.name, 'ci:full') }}",
+    "${{ github.event_name == 'pull_request' && inputs.source_sha == '' }}",
+  );
+  const plan = ci.jobs.changes?.steps?.find((step) =>
+    step.run?.includes("scripts/ci/plan.mjs"),
+  );
+  expect(plan?.env?.CI_FULL).toBe(
+    "${{ inputs.source_sha != '' || github.event_name == 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full') }}",
+  );
+  expect(ci.jobs.python?.if).toBe("needs.changes.outputs.python == 'true'");
+  expect(ci.jobs["test-source"]?.if).toBe(
+    "needs.changes.outputs.code == 'true'",
   );
   // Failed dependencies still reach the gate, but superseded PR runs must
   // release their concurrency slot without waiting for another runner.
@@ -734,12 +745,9 @@ it("rejects incomplete or malformed classification even when available jobs succ
   }
 });
 
-it("fails fast only for ordinary PR matrices and rejects partial portable feedback", async () => {
+it("retains every shard after failures and rejects partial portable feedback", async () => {
   const { jobs } = await workflow();
-  expect(jobs["test-shard"]?.strategy).toMatchObject({
-    "fail-fast":
-      "${{ github.event_name == 'pull_request' && needs.changes.outputs.tier == 'fast' }}",
-  });
+  expect(jobs["test-shard"]?.strategy).toMatchObject({ "fail-fast": false });
   expect(jobs["package-e2e"]?.strategy).toMatchObject({ "fail-fast": false });
   const flags = await scopeFlags();
   for (const result of ["failure", "cancelled", "skipped", "missing"]) {
@@ -785,7 +793,7 @@ it("binds each canonical lane to its explicit fast and full workflow jobs", asyn
   const expected: Record<string, { fast: string[]; full: string[] }> = {
     code: {
       fast: ["build", "test-shard", "test-source"],
-      full: ["build", "test-shard"],
+      full: ["build", "test-shard", "test-source"],
     },
     runtime: {
       fast: ["windows-native-build", "package-e2e"],
@@ -803,7 +811,7 @@ it("binds each canonical lane to its explicit fast and full workflow jobs", asyn
     },
     docs: { fast: ["docs"], full: ["docs"] },
     workflows: { fast: ["static"], full: ["static"] },
-    python: { fast: ["python"], full: ["static-deep"] },
+    python: { fast: ["python"], full: ["static-deep", "python"] },
     reverse_tools: {
       fast: ["reverse-tools-quality"],
       full: ["reverse-tools-quality"],
