@@ -390,6 +390,8 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: npm ci
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/qualified-npm-${{ github.run_attempt }}
       - uses: ./.github/actions/prepare-release-package
         id: package
       - name: Exercise the exact qualified tarball
@@ -459,6 +461,8 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: npm ci
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/qualified-npm-${{ github.run_attempt }}
       - uses: ./.github/actions/prepare-release-package
         id: package
       - name: Verify published npm bytes and dist-tag
