@@ -34,6 +34,7 @@ import {
   declaredSensitiveValues,
   readMcpAddArguments,
   normalizeCliArguments,
+  splitCliTimingArguments,
   splitIncurBuiltinArguments,
 } from "./cliBuiltinArguments.js";
 import {
@@ -366,7 +367,15 @@ export const createCli = (
       // equals forms back to spaced forms before handing over to Incur.
       // Shared with the project-scope guard through
       // `expandMcpAddEqualsArguments`, so both read the same agent selection.
-      const serveArguments = expandMcpAddEqualsArguments(normalized);
+      // Timing globals must not reach Incur's builtin `mcp add`: its early
+      // global pass stops at the first command flag, so a `--timings` spelling
+      // after `--agent`/`--command` survives and its hand-rolled parser then
+      // rejects the flag-shaped token as a missing option value. The builtin
+      // returns before global validation and middleware, so dropping the
+      // timing tokens here changes no observable timing behavior.
+      const serveArguments = splitCliTimingArguments(
+        expandMcpAddEqualsArguments(normalized),
+      ).arguments;
       // Incur's Amp registration overwrites an existing rea entry (dropping its
       // environment map) and reports success even when the settings file
       // prevents a save. Guard that path: reject a settings file REA cannot

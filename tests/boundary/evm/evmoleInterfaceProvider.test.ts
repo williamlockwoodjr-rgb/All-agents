@@ -32,6 +32,31 @@ const requestSchema = z.strictObject({
     cpu_seconds: z.number(),
   }),
 });
+
+async function writeWorkerReply(
+  requestPath: string | undefined,
+  raw: unknown = { functions: [] },
+) {
+  if (requestPath === undefined) throw new Error("request missing");
+  const request = requestSchema.parse(
+    JSON.parse(await readFile(requestPath, "utf8")),
+  );
+  const bytes = Buffer.from("60006000f3", "hex");
+  await writeFile(
+    request.reply_path,
+    JSON.stringify({
+      ok: true,
+      version: "0.10.1",
+      bytecode: {
+        sha256: createHash("sha256").update(bytes).digest("hex"),
+        bytes: bytes.length,
+        hex: bytes.toString("hex"),
+      },
+      raw,
+    }),
+  );
+}
+
 const fixture = async () => {
   const workspace = await createTestWorkspace("rea-evm-interface-boundary-");
   onTestFinished(() => removeTestWorkspace(workspace.root));
@@ -40,21 +65,26 @@ const fixture = async () => {
   return { path, root: workspace.root };
 };
 
-it.runIf(unsupportedHost)(
-  "names the host requirement instead of asking for another target",
-  async () => {
-    const result = await new EvmoleInterfaceProvider({}).inspect({
-      path: "/selected.hex",
-      encoding: "hex",
+it("names the host requirement instead of asking for another target", async () => {
+  const arch = Object.getOwnPropertyDescriptor(process, "arch");
+  if (!arch) throw new Error("Missing process architecture");
+  if (!unsupportedHost) {
+    Object.defineProperty(process, "arch", { ...arch, value: "arm64" });
+    onTestFinished(() => {
+      Object.defineProperty(process, "arch", arch);
     });
-    if (result.ok) throw new Error("Expected a host refusal");
-    expect(result.error._tag).toBe("AnalysisCapabilityUnavailableError");
-    const projected = projectAnalysisError(result.error);
-    expect(projected).toMatchObject({ code: "capability_unavailable" });
-    expect(projected.message).toContain("Linux x64");
-    expect(projected.remediation.action).toContain("Linux x64");
-  },
-);
+  }
+  const result = await new EvmoleInterfaceProvider({}).inspect({
+    path: "/selected.hex",
+    encoding: "hex",
+  });
+  if (result.ok) throw new Error("Expected a host refusal");
+  expect(result.error._tag).toBe("AnalysisCapabilityUnavailableError");
+  const projected = projectAnalysisError(result.error);
+  expect(projected).toMatchObject({ code: "capability_unavailable" });
+  expect(projected.message).toContain("Linux x64");
+  expect(projected.remediation.action).toContain("Linux x64");
+});
 
 it.runIf(!unsupportedHost).each(["SIGXCPU", "SIGXFSZ", "EFBIG"])(
   "preserves %s with configured limits distinct from unknown effective limits",
@@ -236,7 +266,7 @@ it.runIf(!unsupportedHost).each(["completed", "malformed-reply"] as const)(
             request.reply_path,
             JSON.stringify({
               ok: true,
-              version: "0.9.3",
+              version: "0.10.1",
               bytecode: {
                 sha256: createHash("sha256").update(bytes).digest("hex"),
                 bytes: bytes.length,
@@ -337,25 +367,7 @@ it.runIf(!unsupportedHost).each([1048576, 1048577])(
     let ownedPath = "";
     const provider = new EvmoleInterfaceProvider({}, async (spawn) => {
       ownedPath = spawn.cwd ?? "";
-      const requestPath = spawn.arguments.at(-1);
-      if (requestPath === undefined) throw new Error("Request missing");
-      const request = requestSchema.parse(
-        JSON.parse(await readFile(requestPath, "utf8")),
-      );
-      const bytes = Buffer.from("60006000f3", "hex");
-      await writeFile(
-        request.reply_path,
-        JSON.stringify({
-          ok: true,
-          version: "0.9.3",
-          bytecode: {
-            sha256: createHash("sha256").update(bytes).digest("hex"),
-            bytes: bytes.length,
-            hex: bytes.toString("hex"),
-          },
-          raw: { functions: [] },
-        }),
-      );
+      await writeWorkerReply(spawn.arguments.at(-1));
       return spawnOwnedProviderProcess({
         ...spawn,
         command: process.execPath,
@@ -451,7 +463,7 @@ it
                     : {
                         ok: true,
                         version:
-                          scenario === "wrong-version" ? "0.0.0" : "0.9.3",
+                          scenario === "wrong-version" ? "0.0.0" : "0.10.1",
                         bytecode: {
                           sha256: createHash("sha256")
                             .update(bytes)
@@ -554,25 +566,7 @@ it.runIf(!unsupportedHost)(
     let ownedRoot = "";
     const provider = new EvmoleInterfaceProvider({}, async (spawn) => {
       ownedRoot = spawn.cwd ?? "";
-      const requestPath = spawn.arguments.at(-1);
-      if (requestPath === undefined) throw new Error("request missing");
-      const request = requestSchema.parse(
-        JSON.parse(await readFile(requestPath, "utf8")),
-      );
-      const bytes = Buffer.from("60006000f3", "hex");
-      await writeFile(
-        request.reply_path,
-        JSON.stringify({
-          ok: true,
-          version: "0.9.3",
-          bytecode: {
-            sha256: createHash("sha256").update(bytes).digest("hex"),
-            bytes: bytes.length,
-            hex: bytes.toString("hex"),
-          },
-          raw,
-        }),
-      );
+      await writeWorkerReply(spawn.arguments.at(-1), raw);
       return spawnOwnedProviderProcess({
         ...spawn,
         command: process.execPath,
@@ -840,25 +834,7 @@ it
     const provider = new EvmoleInterfaceProvider(
       {},
       async (spawn) => {
-        const requestPath = spawn.arguments.at(-1);
-        if (requestPath === undefined) throw new Error("request missing");
-        const request = requestSchema.parse(
-          JSON.parse(await readFile(requestPath, "utf8")),
-        );
-        const bytes = Buffer.from("60006000f3", "hex");
-        await writeFile(
-          request.reply_path,
-          JSON.stringify({
-            ok: true,
-            version: "0.9.3",
-            bytecode: {
-              sha256: createHash("sha256").update(bytes).digest("hex"),
-              bytes: bytes.length,
-              hex: bytes.toString("hex"),
-            },
-            raw: { functions: [] },
-          }),
-        );
+        await writeWorkerReply(spawn.arguments.at(-1));
         return spawnOwnedProviderProcess({
           ...spawn,
           command: process.execPath,

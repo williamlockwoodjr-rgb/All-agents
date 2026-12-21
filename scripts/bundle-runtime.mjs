@@ -47,7 +47,6 @@ export const bundleRuntime = async (root) => {
           name: "preserve-compiled-module-locations",
           transform(code, id) {
             if (id === RUNTIME_MODULE_ID) return null;
-            if (!code.includes("import.meta")) return null;
             const sourcePath = relative(compiledRoot, id);
             if (
               isAbsolute(sourcePath) ||
@@ -55,6 +54,15 @@ export const bundleRuntime = async (root) => {
               sourcePath.startsWith(`..${sep}`)
             )
               throw new Error(`Runtime bundle input is outside dist: ${id}`);
+            // Chunks carry hashed names and rolldown strips line comments, so
+            // mark each module's origin with a legal comment to keep
+            // phase-of-load observation possible inside a bundled chunk. A
+            // shebang stays on the first line.
+            const marker = `/*! #region dist/${sourcePath.split(sep).join("/")} */\n`;
+            code = code.startsWith("#!")
+              ? code.replace(/^#!.*\n/u, (shebang) => shebang + marker)
+              : marker + code;
+            if (!code.includes("import.meta")) return { code, map: null };
             // Each output directory is directly under dist. Preserve the original
             // module URL, including URL escaping, for bridges and createRequire.
             const moduleUrl = `new URL(${JSON.stringify(`../${sourcePath.split(sep).map(encodeURIComponent).join("/")}`)}, import.meta.url).href`;

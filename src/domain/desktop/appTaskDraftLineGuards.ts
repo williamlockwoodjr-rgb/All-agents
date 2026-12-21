@@ -20,12 +20,27 @@ const markerOf = (line: string): string | undefined =>
 /** Whether a line is a command, as LyX's `\begin_layout Section` or `\end_layout`. */
 const isCommand = (line: string) => /^\s*\\[\p{L}_]+\b/u.test(line);
 
+/** Collect text outside angle-bracket pairs for classification only.
+ * Stop at an unmatched opener so a long run of '<' is scanned once. */
+const textOutsideTags = (line: string): string => {
+  const parts: string[] = [];
+  let start = 0;
+  while (start < line.length) {
+    const open = line.indexOf("<", start);
+    if (open === -1) break;
+    const close = line.indexOf(">", open + 1);
+    if (close === -1) break;
+    parts.push(line.slice(start, open));
+    start = close + 1;
+  }
+  parts.push(line.slice(start));
+  return parts.join("");
+};
+
 /** Whether a line is only markup: a command, tags with no text between them, as KmPlot's `<fonts>` or `</node>`, or a key alone, as a RedNotebook day's `24:`. */
 const isMarkup = (line: string) =>
   isCommand(line) ||
-  !/[\p{L}\d]/u.test(
-    line.replaceAll(/<[^>]*>/gu, "").replace(/^\s*[^\s:]+:\s*$/u, ""),
-  );
+  !/[\p{L}\d]/u.test(textOutsideTags(line).replace(/^\s*[^\s:]+:\s*$/u, ""));
 
 /** The keyword a line of a line-keyed format opens with, as a gettext catalogue's `msgstr "…"`, or its `key:` or `key =`. */
 const keywordOf = (line: string): string | undefined =>

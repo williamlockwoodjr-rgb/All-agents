@@ -383,13 +383,21 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: ${{ needs.merged-release.outputs.sha || needs.release-please.outputs.sha }}
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
           persist-credentials: false
+      - name: Verify checkout matches the qualified release
+        env:
+          QUALIFIED_SHA: ${{ needs.merged-release.outputs.sha || needs.release-please.outputs.sha }}
+        shell: bash
+        run: |
+          [[ "$QUALIFIED_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$(git rev-parse HEAD)" == "$QUALIFIED_SHA" ]] || exit 1
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: npm ci
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/qualified-npm-${{ github.run_attempt }}
       - uses: ./.github/actions/prepare-release-package
         id: package
       - name: Exercise the exact qualified tarball
@@ -414,8 +422,14 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: ${{ needs.merged-release.outputs.sha || needs.release-please.outputs.sha }}
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
           persist-credentials: false
+      - name: Verify checkout matches the qualified release
+        env:
+          QUALIFIED_SHA: ${{ needs.merged-release.outputs.sha || needs.release-please.outputs.sha }}
+        shell: bash
+        run: |
+          [[ "$QUALIFIED_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$(git rev-parse HEAD)" == "$QUALIFIED_SHA" ]] || exit 1
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
@@ -452,13 +466,21 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: ${{ needs.merged-release.outputs.sha || needs.release-please.outputs.sha }}
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
           persist-credentials: false
+      - name: Verify checkout matches the qualified release
+        env:
+          QUALIFIED_SHA: ${{ needs.merged-release.outputs.sha || needs.release-please.outputs.sha }}
+        shell: bash
+        run: |
+          [[ "$QUALIFIED_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ "$(git rev-parse HEAD)" == "$QUALIFIED_SHA" ]] || exit 1
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: npm ci
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/qualified-npm-${{ github.run_attempt }}
       - uses: ./.github/actions/prepare-release-package
         id: package
       - name: Verify published npm bytes and dist-tag

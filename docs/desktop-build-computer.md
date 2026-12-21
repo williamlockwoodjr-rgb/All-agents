@@ -80,7 +80,10 @@ rest of this page is the same setup by hand.
   virtual environment.
 - `REA_DOCKER_COMMAND`, the absolute path of the Docker CLI, lets REA remove a
   computer whose agentenv teardown was not confirmed. Without it, REA names the
-  command to run instead.
+  command to run instead. The separate solve cleanup check accepts Docker
+  in `/usr/bin`, `/usr/local/bin`, `/bin`, `/opt/homebrew/bin` or `/snap/bin`.
+  It refuses other overrides and leaves cleanup unverified when it cannot
+  find an approved executable. Keep those installation directories trusted.
 - For a request, `REA_BUILD_COMPUTER_REA_ARCHIVE`: the absolute path of a tar
   archive of a runnable REA, with its production dependencies, whose one top
   folder holds `scripts/rea.mjs`. The computer runs REA from it. From a
