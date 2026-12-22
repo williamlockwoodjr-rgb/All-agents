@@ -24,9 +24,7 @@ async function main() {
     url.password !== "" ||
     !/^\/[\w.-]+\/[\w.-]+$/u.test(repositoryPath)
   ) {
-    throw new Error(
-      `Unsupported canonical repository URL: ${repositoryUrl}`,
-    );
+    throw new Error(`Unsupported canonical repository URL: ${repositoryUrl}`);
   }
 
   const remote = `https://github.com${repositoryPath}.git`;
