@@ -14,11 +14,17 @@ export async function startPageCdpProxy(upstreamEndpoint) {
   const upstreams = new Set();
   const server = createServer(async (request, response) => {
     try {
-      if (request.url !== "/json/version" && request.url !== "/json/list") {
+      const upstreamPath =
+        request.url === "/json/version"
+          ? "/json/version"
+          : request.url === "/json/list"
+            ? "/json/list"
+            : undefined;
+      if (upstreamPath === undefined) {
         response.writeHead(404).end();
         return;
       }
-      const value = await upstreamJson(upstreamEndpoint, request.url);
+      const value = await upstreamJson(upstreamEndpoint, upstreamPath);
       const pageScoped =
         request.url === "/json/version"
           ? await pageScopedVersion(upstreamEndpoint, value)
