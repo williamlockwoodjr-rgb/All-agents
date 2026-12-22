@@ -606,22 +606,22 @@ not make native host acceptance unavailable.
 
 Pull requests that change only root `README*.md` files, `docs/`, `AGENTS.md`,
 `CONTRIBUTING.md`, `CHANGELOG.md`, `SECURITY.md`, `native/windows/README.md`,
-or the GitHub issue and pull-request templates run formatting and
-generated-document validation, including the small onboarding example consistency
-suite, without the source-test shards or native package
-lanes. Classification compares the PR head with its merge base, so later
-base-branch changes do not expand that scope. Static and portable-test aggregate jobs
-remain present and fail if classification fails. Every code change retains the
-complete portable Linux suite; individual test files are not selected by
-imports or filenames.
+or the GitHub issue and pull-request templates still run the complete CI suite.
+Formatting and generated-document validation, including the small onboarding
+example consistency suite, run alongside source tests and native package lanes.
+Static and portable-test aggregate jobs remain present and fail if
+classification fails. Individual test files are not selected by imports or
+filenames.
 
-Ordinary PRs also produce an **observational** test-selection plan. The candidate
+Every PR runs full qualification and also produces an **observational**
+test-selection plan. The candidate
 leaf-adapter ownership table lives in `scripts/ci/test-selection.mjs`, separately
 from provider-job scopes. It proposes keeping affected owners plus every unowned
 test, including all CLI/MCP, acceptance, composition, conformance, and process
 tests. Shared inputs, unknown paths, missing owner tests, and removed tests fall
 back to the complete inventory. Renames account for both paths. Main, scheduled,
-manual, and `ci:full` runs always propose the full suite.
+manual, and `ci:full` runs always propose the full suite. The proposal is
+diagnostic only: it never omits tests from a PR run.
 
 The source group and every built shard together still execute the complete suite. The existing report merge
 compares the proposal with actual module outcomes and retains
@@ -706,24 +706,25 @@ pinned `agentenv-framework` release; it passes when the smoke task passes and
 no container remains. It claims nothing about any hosted platform or another
 framework version.
 
-This narrower selection trades PR-time coverage for runner capacity. A change to
-unowned shared runtime code that fails only on arm64, macOS, Windows, the Apple
-artifact lane, or a provider lane that does not own the file is not caught on
-the PR; scheduled full qualification reports it after merge. Ownership globs do
-not follow imports. Use the `ci:full` label when a change may have native-host
-or provider effects outside its owners.
+Fast-tier main pushes trade broader owner coverage for runner capacity. A change
+to unowned shared runtime code that fails only on arm64, macOS, Windows, the
+Apple artifact lane, or a provider lane that does not own the file may not be
+caught until full qualification. Ownership globs do not follow imports. Every
+PR runs full qualification, so the `ci:full` label is only needed to request an
+additional exact-revision run.
 
-Ordinary main pushes use the same owner scopes as PRs. Their diff starts at a
+Main pushes use owner scopes selected from their diff. Their diff starts at a
 successful ancestor push run of this CI workflow, rather than the preceding
 push: changes from failed or cancelled intermediate runs remain in scope.
 Missing, untrusted, or non-ancestor history selects the fast Linux x64
 baseline: portable checks and the Linux runtime lane. The lookup is
 bounded to the last 100 successful push runs; lookup failures broaden selection.
-Every code change still selects the source group and all eight fast built shards, without coverage
-instrumentation in this fast tier. Ordinary PR matrices cancel remaining
-shards after the first failure; passing PRs execute the complete suite. Main,
-`ci:full`, scheduled, manual, and release qualification retain every shard's
-results after a failure. Available failed-shard reports remain diagnostic only:
+Every code change on the fast tier selects the source group and all eight fast
+built shards, without coverage instrumentation. PRs run full qualification with
+six complete covered shards and every provider and native-host lane; every
+shard's results are retained after a failure. Main, scheduled, manual, and
+release qualification also retain every shard's results.
+Available failed-shard reports remain diagnostic only:
 failed, cancelled, skipped, or missing selected shards cannot pass the gate or
 publish successful timing history. This deliberately avoids relying on an
 import graph for generated files, filesystem inputs, subprocesses, or bridges.
@@ -747,16 +748,17 @@ observation. Manual dispatch, `ci:full`, and exact release qualification always
 run full validation.
 
 Full qualification includes aggregate coverage,
-every portable provider lane, and all native hosts below. Adding `ci:full`
-immediately starts the separate `Full PR qualification` workflow against the
-label event's merge revision; subsequent PR revisions also select the full tier
-in normal CI while that label remains. Unrelated labels do not start validation
-jobs or replace the main CI checks. Manual dispatch also requests full validation.
+every portable provider lane, and all native hosts below. Every PR runs this
+tier automatically, selecting all CI scopes so every path-gated lane runs.
+Adding `ci:full` still starts the separate `Full PR
+qualification` workflow against the label event's merge revision; it is an
+optional exact-revision rerun, not a prerequisite for full PR coverage.
+Unrelated labels do not start validation jobs or replace the main CI checks.
+Manual dispatch also requests full validation.
 Fast-tier broad fallbacks keep the portable suite and the Linux x64 runtime
 baseline. They do not start every owner lane or the three-host package
-matrix. Intel macOS and coverage remain full-tier obligations. Real provider
-lanes stay path-gated, and a shared registration file listed by many lanes
-does not start those lanes on a fast PR. Each
+matrix. Intel macOS and coverage run on every PR. Real provider lanes also run
+on every PR. Each
 classification job records its selection and broad-fallback reasons in the run
 summary. Representative Git-diff cases live in
 `tests/boundary/filesystem/ciChangeScope.test.ts`.
@@ -772,7 +774,7 @@ should require this aggregate, `Static checks`, `Portable tests`, and
 reopening, commits, and edits; correcting a title refreshes only this lightweight
 check. It reads title text through an environment variable, executes no PR code,
 and has no token permissions. Its separate concurrency group cannot cancel
-test runs. Fast PR runs cancel superseded feedback for the same PR. Main push
+test runs. New commits cancel superseded full PR qualification for the same PR. Main push
 runs keep one active run and the latest pending run for that branch.
 Scheduled/manual qualification has a separate concurrency group: active work
 finishes and only the latest pending run is retained. Release qualification uses
@@ -789,17 +791,17 @@ provider workflows and the Android smoke test retain their explicit triggers.
 
 CI exercises the pinned Node.js runtime on native hosted runners:
 
-| Host                  | Runner             | Baseline checks                                                                             |
-| --------------------- | ------------------ | ------------------------------------------------------------------------------------------- |
-| Linux x64             | `ubuntu-latest`    | Installed package and real Node Inspector CLI/MCP                                           |
-| Linux arm64 (aarch64) | `ubuntu-24.04-arm` | Installed package and real Node Inspector CLI/MCP                                           |
-| macOS 15 arm64        | `macos-15`         | Installed package and real Node Inspector CLI/MCP                                           |
-| macOS 15 x64          | `macos-15-intel`   | Installed package and real Node Inspector CLI/MCP (hourly, dispatch, release and `ci:full`) |
-| Windows x64           | `windows-latest`   | Curated capabilities, native controls, installed package and real Node Inspector CLI/MCP    |
+| Host                  | Runner             | Baseline checks                                                                                 |
+| --------------------- | ------------------ | ----------------------------------------------------------------------------------------------- |
+| Linux x64             | `ubuntu-latest`    | Installed package and real Node Inspector CLI/MCP                                               |
+| Linux arm64 (aarch64) | `ubuntu-24.04-arm` | Installed package and real Node Inspector CLI/MCP                                               |
+| macOS 15 arm64        | `macos-15`         | Installed package and real Node Inspector CLI/MCP                                               |
+| macOS 15 x64          | `macos-15-intel`   | Installed package and real Node Inspector CLI/MCP (PR, hourly, dispatch, release and `ci:full`) |
+| Windows x64           | `windows-latest`   | Curated capabilities, native controls, installed package and real Node Inspector CLI/MCP        |
 
-macOS x64 is the slowest package host. Ordinary PRs and main pushes omit it,
-so darwin x64 installed-package and Inspector regressions surface in full
-qualification. Schedule admission can be delayed by GitHub; the hourly trigger
+macOS x64 is the slowest package host. Fast-tier main pushes omit it, so darwin
+x64 installed-package and Inspector regressions surface in full qualification.
+Every PR includes it. Schedule admission can be delayed by GitHub; the hourly trigger
 does not guarantee an hourly completed result. Release publication waits for
 its own complete result at the exact released revision.
 

@@ -418,7 +418,7 @@ it("runs the existing onboarding and Python producer guards from their selected 
   );
   expect(scripts["test:python"]).toBe("python3 scripts/run-python-tests.py");
   expect(jobs.python.if).toContain("outputs.python == 'true'");
-  expect(jobs.python.if).toContain("tier == 'fast'");
+  expect(jobs.python.if).not.toContain("tier == 'fast'");
   const downloadCache = jobs.python.steps.findIndex(
     (step) => step.uses === "./.github/actions/npm-cache",
   );

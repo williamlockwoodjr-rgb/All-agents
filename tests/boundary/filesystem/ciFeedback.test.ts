@@ -280,10 +280,7 @@ it("starts source feedback before build and requires both groups without waiving
           CI_QUALIFICATION_DIRECTORY: "",
         },
       });
-      if (
-        result === "success" ||
-        (tier === "full" && ["skipped", "missing"].includes(result))
-      )
+      if (result === "success")
         await expect(run).resolves.toMatchObject({ stderr: "" });
       else
         await expect(run).rejects.toMatchObject({
