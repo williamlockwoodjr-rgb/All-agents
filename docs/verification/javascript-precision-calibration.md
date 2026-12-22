@@ -107,6 +107,7 @@ REA_JS_REPO=/absolute/path/to/rea
 REA_JS_NODE=/absolute/path/to/node24
 REA_JS_DATA=/absolute/path/to/external-receipts
 REA_JS_ASSETS="$REA_JS_REPO/scripts/verify/analysis/javascript-precision-calibration"
+export PATH="$(dirname "$REA_JS_NODE"):$PATH"
 python3 "$REA_JS_ASSETS/prepare.py" "$REA_JS_REPO" /absolute/path/to/theme.js.map "$REA_JS_DATA"
 for trial in 1 2 3; do
   for task in theme ms; do
@@ -114,7 +115,7 @@ for trial in 1 2 3; do
       python3 "$REA_JS_REPO/scripts/verify/analysis/budget-calibration-run.py" \
         --output "$REA_JS_DATA/r${trial}-${task}-${budget}.metrics.json" \
         --cwd "$REA_JS_REPO" --timeout-seconds 90 --memory-mib 1536 -- \
-        python3 "$REA_JS_ASSETS/task.py" "$REA_JS_REPO" "$REA_JS_NODE" \
+        python3 "$REA_JS_ASSETS/task.py" "$REA_JS_REPO" \
         "$REA_JS_DATA" "$task" "$budget" "$REA_JS_DATA/r${trial}-${task}-${budget}.replies.json"
     done
   done
