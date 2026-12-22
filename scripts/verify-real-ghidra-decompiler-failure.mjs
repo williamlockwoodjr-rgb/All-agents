@@ -1,3 +1,4 @@
+import { ghidraCompiler } from "./lib/ghidra-compiler.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
@@ -61,7 +62,7 @@ try {
     process.platform === "darwin" ? "cross-format.dylib" : "cross-format.so",
   );
   const compiler = {
-    command: process.env.REA_CC ?? "cc",
+    command: ghidraCompiler(),
     arguments: [
       ...(process.platform === "darwin" ? ["-dynamiclib"] : ["-shared"]),
       "-fPIC",

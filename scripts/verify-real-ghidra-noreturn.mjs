@@ -1,3 +1,4 @@
+import { ghidraCompiler } from "./lib/ghidra-compiler.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -65,7 +66,7 @@ try {
           "-D_FORTIFY_SOURCE=0",
         ]
       : ["-shared"];
-  await exec(process.env.REA_CC ?? "cc", [
+  await exec(ghidraCompiler(), [
     ...targetOptions,
     "-fPIC",
     "-O0",

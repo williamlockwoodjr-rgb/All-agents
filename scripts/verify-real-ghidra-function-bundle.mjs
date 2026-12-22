@@ -2,6 +2,7 @@
 
 // Exercise the public one-shot CLI on a caller-owned saved project. The report
 // is intentionally synthetic; it is not a claim about Ghidra's analysis history.
+import { ghidraCompiler } from "./lib/ghidra-compiler.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
@@ -70,7 +71,7 @@ public class SetHistory extends GhidraScript {
 }
 `,
   );
-  await run(process.env.REA_CC ?? "cc", ["-O0", "-g", source, "-o", target]);
+  await run(ghidraCompiler(), ["-O0", "-g", source, "-o", target]);
   await run(join(installation, "support", "analyzeHeadless"), [
     projectDir,
     "SourceControl",
