@@ -131,6 +131,9 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
+      - name: Fetch canonical published release tags
+        run: node scripts/fetch-release-tags.mjs
+
       - run: npm ci
 
       - name: Validate reviewed merge before release creation
@@ -252,6 +255,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+
+      - name: Fetch canonical published release tags
+        run: node scripts/fetch-release-tags.mjs
 
       - name: Install checkpoint validation dependencies
         run: npm ci
