@@ -42,12 +42,23 @@ const fixture = async (scenario: (typeof scenarios)[number]) => {
         $objects: ["$null", { real: 9007199254740992 }],
       }),
     );
+    const packedTrailer = bytes.length - 32;
+    const offsetWidth = bytes[packedTrailer + 6]!;
+    const objectCount = Number(bytes.readBigUInt64BE(packedTrailer + 8));
+    const offsetTable = Number(bytes.readBigUInt64BE(packedTrailer + 24));
+    // Add one unreachable offset entry. plist >= 5.1 rejects an entry that the
+    // trailer bytes would back, so insert offset-table capacity between the
+    // table and the trailer instead: the added entry duplicates an existing
+    // object offset, and no reference selects it.
+    const grown = Buffer.alloc(bytes.length + offsetWidth);
+    bytes.copy(grown, 0, 0, packedTrailer);
+    bytes.copy(grown, packedTrailer + offsetWidth, packedTrailer);
+    bytes = grown;
     const trailer = bytes.length - 32;
-    // Add one unreachable offset entry backed by the first trailer byte. The
-    // locked primary decoder accepts it; supplemental pre-trailer capacity does not.
-    bytes.writeBigUInt64BE(
-      bytes.readBigUInt64BE(trailer + 8) + 1n,
-      trailer + 8,
+    bytes.writeBigUInt64BE(BigInt(objectCount + 1), trailer + 8);
+    bytes.set(
+      bytes.subarray(offsetTable + offsetWidth, offsetTable + offsetWidth * 2),
+      offsetTable + objectCount * offsetWidth,
     );
     // plist 5.1 rejects the extra trailer object count. REA still reads the
     // reachable real.

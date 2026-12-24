@@ -355,7 +355,7 @@ describe("OpenStep plist owned depth", () => {
   });
 
   it.each(["(x, y,)", "{ key = x next = (y,); }", "{ key = (); next = {}; }"])(
-    "preserves pinned separator and compound-key semantics for %s",
+    "preserves pinned separator semantics for %s",
     (text) => {
       expect(parseXmlPropertyList(text)).toEqual({
         value: parse(text),
@@ -363,12 +363,10 @@ describe("OpenStep plist owned depth", () => {
     },
   );
 
-  it("keeps coercible compound keys that plist 5.1 rejects as object keys", () => {
+  it("preserves compound keys as OpenStep dictionary member names", () => {
     expect(
       parseXmlPropertyList("{ (compound, key) = x; { nested = key; } = y; }"),
-    ).toEqual({
-      value: { "compound,key": "x", "[object Object]": "y" },
-    });
+    ).toEqual({ value: { "compound,key": "x", "[object Object]": "y" } });
   });
 
   it("ignores brackets in quoted strings, escaped quotes, comments, and data", () => {

@@ -11,7 +11,16 @@ from pathlib import Path
 
 
 def _docker(*args: str) -> str:
-    command = os.environ.get("REA_DOCKER_COMMAND") or "docker"
+    # Do not trust a caller-selected program to attest to cleanup.
+    requested = os.environ.get("REA_DOCKER_COMMAND")
+    for command in ("/usr/bin/docker", "/usr/local/bin/docker", "/bin/docker",
+                    "/opt/homebrew/bin/docker", "/snap/bin/docker"):
+        if requested and requested != command:
+            continue
+        if Path(command).is_file() and os.access(command, os.X_OK):
+            break
+    else:
+        raise RuntimeError("No approved Docker CLI available for cleanup verification")
     result = subprocess.run([command, *args], capture_output=True, text=True, check=False)
     if result.returncode:
         raise RuntimeError(f"Docker {' '.join(args[:2])} failed: {result.stderr[-1000:]}")

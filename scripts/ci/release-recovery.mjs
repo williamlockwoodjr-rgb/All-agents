@@ -170,6 +170,9 @@ async function main() {
       "--verify",
       `refs/tags/rea-agents-${version}^{commit}`,
     ]);
+    // Only recover commits reachable from main at dispatch time.
+    const mainSha = sha.parse(process.env.GITHUB_SHA);
+    await command("git", ["merge-base", "--is-ancestor", tagSha, mainSha]);
     const selection = selectRecoveryRelease({
       repository,
       version,

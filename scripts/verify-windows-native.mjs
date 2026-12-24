@@ -29,6 +29,13 @@ if (process.platform !== "win32")
   throw new Error(
     "Windows native conformance requires a real Windows x64 host.",
   );
+// Exercise both separator styles in a single native path.
+const mixedSeparatorPath = (path) => {
+  const first = path.indexOf("\\");
+  assert.ok(first >= 0 && path.includes("\\", first + 1));
+  return `${path.slice(0, first)}/${path.slice(first + 1)}`;
+};
+
 const packageRoot = resolve(process.argv[2] ?? ".");
 const { requireWindowsNativeAuthority } = await import(
   pathToFileURL(join(packageRoot, "dist/windows/WindowsNativeLoader.js"))
@@ -249,7 +256,7 @@ process.stdout.write(JSON.stringify({executable:basename(process.execPath),abiVe
   try {
     for (const requested of [
       source.replaceAll("\\", "/"),
-      source.replace(/\\/u, "/"),
+      mixedSeparatorPath(source),
     ]) {
       const admitted = native.call("open", [requested]);
       try {
@@ -344,7 +351,7 @@ process.stdout.write(JSON.stringify({executable:basename(process.execPath),abiVe
   assert.equal(await exists(driveRootRuntime.path), false);
   report.controls.driveRootRuntimeParent = true;
   const snapshotOwner = WindowsPrivateRuntime.create(
-    workspace.replace(/\\/u, "/"),
+    mixedSeparatorPath(workspace),
     "single-flight-",
   );
   try {

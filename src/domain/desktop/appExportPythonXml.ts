@@ -1,3 +1,5 @@
+import { portableXmlNamePattern } from "./expatXmlNames.js";
+
 /** The generated module's XML reader: REA's XML view of a document, built with expat. */
 export const PYTHON_XML_READER = String.raw`#: XML's whitespace, which alone can be formatting between elements; Unicode's wider set is text.
 XML_WHITESPACE = " \t\r\n"
@@ -5,6 +7,12 @@ PREDEFINED_ENTITIES = ("amp", "lt", "gt", "apos", "quot")
 ENTITY_REFERENCE = re.compile(r"&([^#;][^;]*);")
 #: A line ending as XML normalizes it before parsing; expat leaves a DOCTYPE's system literal as written.
 XML_LINE_ENDING = re.compile(r"\r\n?")
+
+
+def _check_xml_name(name: str) -> None:
+    """Keep exported views portable across Expat versions."""
+    if not re.fullmatch(r"${portableXmlNamePattern}", name):
+        raise ValueError("unsupported XML name")
 
 
 def _expat(namespaces: bool, doctype=None):
@@ -16,6 +24,7 @@ def _expat(namespaces: bool, doctype=None):
     parser.SetParamEntityParsing(expat.XML_PARAM_ENTITY_PARSING_NEVER)
 
     def declared(name: str, system_id, public_id, internal_subset: bool) -> None:
+        _check_xml_name(name)
         if internal_subset:
             raise ValueError("the document's DOCTYPE has an internal subset")
         if doctype is not None:
@@ -67,7 +76,8 @@ class _XmlReader:
         parser.StartElementHandler, parser.EndElementHandler = self._start, self._end
         parser.CharacterDataHandler = self._data
         parser.StartCdataSectionHandler, parser.EndCdataSectionHandler = self._cdata_start, self._cdata_end
-        parser.CommentHandler = parser.ProcessingInstructionHandler = self._other
+        parser.CommentHandler = self._other
+        parser.ProcessingInstructionHandler = self._instruction
         parser.Parse(text, True)
 
     def _doctype(self, declared: dict) -> None:
@@ -113,7 +123,14 @@ class _XmlReader:
         if self.open:
             self._admit()
 
+    def _instruction(self, target: str, data: str) -> None:
+        _check_xml_name(target)
+        self._other(target, data)
+
     def _start(self, name: str, attributes: dict) -> None:
+        _check_xml_name(name)
+        for key in attributes:
+            _check_xml_name(key)
         self._flush()
         parent = self.open[-1] if self.open else [None, False, False, False]
         parent[2] = True

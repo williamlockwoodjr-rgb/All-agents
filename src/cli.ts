@@ -367,9 +367,12 @@ export const createCli = (
       // equals forms back to spaced forms before handing over to Incur.
       // Shared with the project-scope guard through
       // `expandMcpAddEqualsArguments`, so both read the same agent selection.
-      // Incur 0.11 rejects an option-shaped token as `--agent`'s value. Timing
-      // globals are already consumed by the builtin pass, so remove them before
-      // Incur parses the same agent selection.
+      // Timing globals must not reach Incur's builtin `mcp add`: its early
+      // global pass stops at the first command flag, so a `--timings` spelling
+      // after `--agent`/`--command` survives and its hand-rolled parser then
+      // rejects the flag-shaped token as a missing option value. The builtin
+      // returns before global validation and middleware, so dropping the
+      // timing tokens here changes no observable timing behavior.
       const serveArguments = splitCliTimingArguments(
         expandMcpAddEqualsArguments(normalized),
       ).arguments;

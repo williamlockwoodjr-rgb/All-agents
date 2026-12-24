@@ -2,7 +2,7 @@ REA npm dependency inventory
 Prepared from the root package-lock.json; refresh this inventory when locked dependencies change.
 License identifiers are upstream lockfile declarations, not a legal assessment.
 Runtime includes transitive and optional platform packages; development includes build, test and website tooling.
-Locked package entries: 925; runtime: 170.
+Locked package entries: 928; runtime: 169.
 Full runtime copyright/license/NOTICE texts: npm-runtime-notices.txt.
 
 @algolia/abtesting@1.25.0 | development | MIT
@@ -555,6 +555,11 @@ unist-util-visit-parents@3.1.1 | development | MIT
   Package: https://www.npmjs.com/package/@google-automations/git-file-utils/v/3.2.1
   Archive: https://registry.npmjs.org/@google-automations/git-file-utils/-/git-file-utils-3.2.1.tgz
   Integrity: sha512-LYOjAnGu/xtEkYYh6W3/1RmeK9HB/fV+xMe7nHc+WiDYrnxAJWBfcyUucoJtYS8XAhVUzNWrQvYDPRbxe67DNQ==
+minimatch@10.2.6 | development | BlueOak-1.0.0
+  Lockfile path: node_modules/@google-automations/git-file-utils/node_modules/minimatch
+  Package: https://www.npmjs.com/package/minimatch/v/10.2.6
+  Archive: https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz
+  Integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==
 @iarna/toml@3.0.0 | development | ISC
   Lockfile path: node_modules/@iarna/toml
   Package: https://www.npmjs.com/package/@iarna/toml/v/3.0.0
@@ -650,7 +655,7 @@ unist-util-visit-parents@3.1.1 | development | MIT
   Package: https://www.npmjs.com/package/@inquirer/type/v/4.2.0
   Archive: https://registry.npmjs.org/@inquirer/type/-/type-4.2.0.tgz
   Integrity: sha512-2rnHX8RPo4glJYqnFc/v3nQeIhDcjyRRyaT7MGcfL/8xv/8K03SXYoA2tX06WVSKywWOE/ncbG3dtuzLjR5TCQ==
-@isaacs/nonrecursive-glob-match@1.1.0 | runtime | BlueOak-1.0.0
+@isaacs/nonrecursive-glob-match@1.1.0 | development | BlueOak-1.0.0
   Lockfile path: node_modules/@isaacs/nonrecursive-glob-match
   Package: https://www.npmjs.com/package/@isaacs/nonrecursive-glob-match/v/1.1.0
   Archive: https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz
@@ -1510,6 +1515,11 @@ unist-util-visit-parents@3.1.1 | development | MIT
   Package: https://www.npmjs.com/package/@stryker-mutator/core/v/10.1.1
   Archive: https://registry.npmjs.org/@stryker-mutator/core/-/core-10.1.1.tgz
   Integrity: sha512-4xJAOCw9utJMLyrTk9gINi434tBxnyuwt8lU/InyoKagKd2/zh/2ui7ncWoD0qZeJrxClYzblg8iUh5ewBAB3Q==
+minimatch@10.2.6 | development | BlueOak-1.0.0
+  Lockfile path: node_modules/@stryker-mutator/core/node_modules/minimatch
+  Package: https://www.npmjs.com/package/minimatch/v/10.2.6
+  Archive: https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz
+  Integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==
 @stryker-mutator/instrumenter@10.1.1 | development | Apache-2.0
   Lockfile path: node_modules/@stryker-mutator/instrumenter
   Package: https://www.npmjs.com/package/@stryker-mutator/instrumenter/v/10.1.1
@@ -2665,6 +2675,11 @@ frida@17.30.0 | runtime, optional | LGPL-2.0 WITH WxWindows-exception-3.1
   Package: https://www.npmjs.com/package/frida/v/17.30.0
   Archive: https://registry.npmjs.org/frida/-/frida-17.30.0.tgz
   Integrity: sha512-j7JF7wWaz62uCrmB8Vz0piW8F0A2dTcNPPIyaWsaRKM4iCtdsMxu/In5djZ3Dt5ueqB1a3lnNUYNpgixgd4XAg==
+minimatch@10.2.6 | runtime, optional | BlueOak-1.0.0
+  Lockfile path: node_modules/frida/node_modules/minimatch
+  Package: https://www.npmjs.com/package/minimatch/v/10.2.6
+  Archive: https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz
+  Integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==
 fs-constants@1.0.0 | runtime, optional | MIT
   Lockfile path: node_modules/fs-constants
   Package: https://www.npmjs.com/package/fs-constants/v/1.0.0
@@ -3280,7 +3295,7 @@ minimalistic-assert@1.0.1 | development | ISC
   Package: https://www.npmjs.com/package/minimalistic-assert/v/1.0.1
   Archive: https://registry.npmjs.org/minimalistic-assert/-/minimalistic-assert-1.0.1.tgz
   Integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==
-minimatch@11.0.10 | runtime | BlueOak-1.0.0
+minimatch@11.0.10 | development | BlueOak-1.0.0
   Lockfile path: node_modules/minimatch
   Package: https://www.npmjs.com/package/minimatch/v/11.0.10
   Archive: https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz

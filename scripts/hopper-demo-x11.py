@@ -4,7 +4,8 @@
 from __future__ import annotations
 
 import argparse
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 import ctypes
 import hashlib
 import json
@@ -46,6 +47,8 @@ DIALOG_TIMEOUT_MAXIMUM_MS = 2_147_483_647
 DIALOG_TIMEOUT_ENV = "REA_HOPPER_DEMO_DIALOG_TIMEOUT_MS"
 DIAGNOSTIC_PREFIX = "REA_X11_DIAGNOSTIC="
 X11_SOCKET_DIRECTORY = Path("/tmp/.X11-unix")
+
+
 class AdapterFailure(Exception):
     def __init__(
         self,
@@ -202,6 +205,10 @@ def configured_dialog_timeout_ms(requested: int | None) -> int:
     return parsed
 
 
+XAUTH_PATH = "/usr/bin/xauth"
+XVFB_PATH = "/usr/bin/Xvfb"
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--probe", action="store_true")
@@ -215,8 +222,9 @@ def parse_args() -> argparse.Namespace:
         default="direct",
     )
     parser.add_argument("--mount-private-x11", action="store_true")
-    parser.add_argument("--xvfb", default="/usr/bin/Xvfb")
-    parser.add_argument("--xauth", default="/usr/bin/xauth")
+    # Keep dependency probes compatible without letting CLI input select programs.
+    parser.add_argument("--xvfb", dest="requested_xvfb")
+    parser.add_argument("--xauth", dest="requested_xauth")
     parser.add_argument("--display-number", type=int)
     parser.add_argument("--dialog-timeout-ms", type=positive_timeout)
     parser.add_argument("command", nargs=argparse.REMAINDER)
@@ -260,11 +268,11 @@ def wait_for_hopper(child: subprocess.Popen[bytes], owner: OwnerLifetime) -> int
     return 0
 
 
-def digest(path: Path) -> str:
+def digest_fd(fd: int) -> str:
     value = hashlib.sha256()
-    with path.open("rb") as file:
-        for chunk in iter(lambda: file.read(1024 * 1024), b""):
-            value.update(chunk)
+    for chunk in iter(lambda: os.read(fd, 1024 * 1024), b""):
+        value.update(chunk)
+    os.lseek(fd, 0, os.SEEK_SET)
     return value.hexdigest()
 
 
@@ -758,11 +766,11 @@ def start_xvfb(
             if args.display_number is not None:
                 raise collision
             continue
-        authorize_display(authority, display_name, args.xauth)
+        authorize_display(authority, display_name, XAUTH_PATH)
         try:
             process = subprocess.Popen(
                 [
-                    args.xvfb,
+                    XVFB_PATH,
                     display_name,
                     "-screen",
                     "0",
@@ -821,9 +829,44 @@ def run_probe(args: argparse.Namespace) -> dict[str, object]:
             capture.close()
 
 
+@contextmanager
+def verified_launcher(path: Path, expected_sha256: str) -> Iterator[int]:
+    # BridgeLauncher supplies the digest from inspectLinuxHopperLauncher.
+    # Pin the file while hashing so a rename cannot redirect exec.
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError as error:
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "Hopper binary unavailable",
+        ) from error
+    try:
+        try:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise OSError("not a regular file")
+            supported = digest_fd(fd) == expected_sha256
+        except OSError as error:
+            raise AdapterFailure(
+                INVALID_LAUNCH_COMMAND,
+                "invalid_launch_command",
+                "Hopper binary unavailable",
+            ) from error
+        if not supported:
+            raise AdapterFailure(
+                UNSUPPORTED_HOPPER_BUILD,
+                "unsupported_hopper_build",
+                "Hopper binary differs from the authenticated release",
+            )
+        yield fd
+    finally:
+        os.close(fd)
+
+
 def run_launch(args: argparse.Namespace) -> int:
     if (
         args.hopper is None or args.socket is None
+        or not os.path.isabs(args.hopper)
         or args.expected_launcher_sha256 is None
         or re.fullmatch(r"[a-f0-9]{64}", args.expected_launcher_sha256) is None
     ):
@@ -832,34 +875,30 @@ def run_launch(args: argparse.Namespace) -> int:
             "invalid_launch_command",
             "missing Hopper launch coordinates",
         )
-    owner = OwnerLifetime(args.owner_stdin)
-    if not owner.alive():
-        return 0
-    hopper = Path(args.hopper)
-    socket = Path(args.socket)
-    try:
-        # The parent owns publisher/package interpretation. Recheck its admitted
-        # launcher bytes immediately before execution, preserving all X11 guards.
-        supported = digest(hopper) == args.expected_launcher_sha256
-    except OSError as error:
-        raise AdapterFailure(
-            INVALID_LAUNCH_COMMAND,
-            "invalid_launch_command",
-            "Hopper binary unavailable",
-        ) from error
-    if not supported:
-        raise AdapterFailure(
-            UNSUPPORTED_HOPPER_BUILD,
-            "unsupported_hopper_build",
-            "Hopper binary differs from the authenticated release",
-        )
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
-    if not command or Path(command[0]).resolve() != hopper.resolve():
+    # BridgeLauncher passes the same path twice. Reject a mismatch before any lookup.
+    if not command or command[0] != args.hopper:
         raise AdapterFailure(
             INVALID_LAUNCH_COMMAND,
             "invalid_launch_command",
             "invalid Hopper launch command",
         )
+    # BridgeLauncher always passes the verified absolute launcher path.
+    # The raw argument was checked above, before realpath can apply the cwd.
+    hopper_argument = os.path.realpath(args.hopper)
+    if not hopper_argument.startswith("/"):
+        raise AdapterFailure(
+            INVALID_LAUNCH_COMMAND,
+            "invalid_launch_command",
+            "Hopper binary path must be absolute",
+        )
+    hopper = Path(hopper_argument)
+    owner = OwnerLifetime(args.owner_stdin)
+    if not owner.alive():
+        return 0
+    socket = Path(args.socket)
+    with verified_launcher(hopper, args.expected_launcher_sha256):
+        pass
     timeout_ms = configured_dialog_timeout_ms(
         getattr(args, "dialog_timeout_ms", None)
     )
@@ -881,10 +920,18 @@ def run_launch(args: argparse.Namespace) -> int:
                 "XDG_SESSION_TYPE": "x11",
             }
         )
-        # Children must not consume or retain REA's lifetime pipe.
-        child = subprocess.Popen(
-            command, env=hopper_environment, stdin=subprocess.DEVNULL
-        )
+        # Display startup may take time. Recheck the admitted bytes before launch.
+        with verified_launcher(hopper, args.expected_launcher_sha256) as fd:
+            if not owner.alive():
+                return 0
+            # Preserve argv[0] and keep the owner's lifetime pipe private.
+            child = subprocess.Popen(
+                [str(hopper), *command[1:]],
+                executable=f"/proc/self/fd/{fd}",
+                pass_fds=(fd,),
+                env=hopper_environment,
+                stdin=subprocess.DEVNULL,
+            )
         leader = os.getpid()
         os.environ["XAUTHORITY"] = str(authority)
 
@@ -966,6 +1013,18 @@ def run_launch(args: argparse.Namespace) -> int:
 def main() -> int:
     args = parse_args()
     try:
+        if args.requested_xauth not in (None, XAUTH_PATH):
+            raise AdapterFailure(
+                RUNTIME_DEPENDENCY_UNAVAILABLE,
+                "missing_xauth",
+                "xauth executable unavailable",
+            )
+        if args.requested_xvfb not in (None, XVFB_PATH):
+            raise AdapterFailure(
+                RUNTIME_DEPENDENCY_UNAVAILABLE,
+                "missing_xvfb",
+                "Xvfb executable unavailable",
+            )
         if args.mount_private_x11:
             mount_private_x11()
         if args.probe:
