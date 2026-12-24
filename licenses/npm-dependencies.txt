@@ -2,7 +2,7 @@ REA npm dependency inventory
 Prepared from the root package-lock.json; refresh this inventory when locked dependencies change.
 License identifiers are upstream lockfile declarations, not a legal assessment.
 Runtime includes transitive and optional platform packages; development includes build, test and website tooling.
-Locked package entries: 942; runtime: 169.
+Locked package entries: 928; runtime: 169.
 Full runtime copyright/license/NOTICE texts: npm-runtime-notices.txt.
 
 @algolia/abtesting@1.25.0 | development | MIT
@@ -1710,16 +1710,6 @@ minimatch@10.2.6 | development | BlueOak-1.0.0
   Package: https://www.npmjs.com/package/@types/ws/v/8.18.2
   Archive: https://registry.npmjs.org/@types/ws/-/ws-8.18.2.tgz
   Integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==
-@types/yargs@16.0.11 | development | MIT
-  Lockfile path: node_modules/@types/yargs
-  Package: https://www.npmjs.com/package/@types/yargs/v/16.0.11
-  Archive: https://registry.npmjs.org/@types/yargs/-/yargs-16.0.11.tgz
-  Integrity: sha512-sbtvk8wDN+JvEdabmZExoW/HNr1cB7D/j4LT08rMiuikfA7m/JNJg7ATQcgzs34zHnoScDkY0ZRSl29Fkmk36g==
-@types/yargs-parser@21.0.3 | development | MIT
-  Lockfile path: node_modules/@types/yargs-parser
-  Package: https://www.npmjs.com/package/@types/yargs-parser/v/21.0.3
-  Archive: https://registry.npmjs.org/@types/yargs-parser/-/yargs-parser-21.0.3.tgz
-  Integrity: sha512-I4q9QU9MQv4oEOz4tAHJtNz1cwuLxn2F3xcc2iV5WdqLPpUnj30aUuxt1mAxYTG+oe8CZMV/+6rU4S4gRDzqtQ==
 @typescript/typescript-aix-ppc64@7.0.2 | development, optional | Apache-2.0
   Lockfile path: node_modules/@typescript/typescript-aix-ppc64
   Package: https://www.npmjs.com/package/@typescript/typescript-aix-ppc64/v/7.0.2
@@ -2285,61 +2275,6 @@ wrap-ansi@7.0.0 | development | MIT
   Package: https://www.npmjs.com/package/wrap-ansi/v/7.0.0
   Archive: https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz
   Integrity: sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
-code-suggester@5.0.1 | development | Apache-2.0
-  Lockfile path: node_modules/code-suggester
-  Package: https://www.npmjs.com/package/code-suggester/v/5.0.1
-  Archive: https://registry.npmjs.org/code-suggester/-/code-suggester-5.0.1.tgz
-  Integrity: sha512-8qJiiSCfkbPNWvjEFzdG1UW3axL+Bs0ldV1/TdlBKmF9I/a/WooSQZQCi9M44HoXbVTQesn/IQr6+nIWNnVIWA==
-ansi-regex@5.0.1 | development | MIT
-  Lockfile path: node_modules/code-suggester/node_modules/ansi-regex
-  Package: https://www.npmjs.com/package/ansi-regex/v/5.0.1
-  Archive: https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz
-  Integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==
-ansi-styles@4.3.0 | development | MIT
-  Lockfile path: node_modules/code-suggester/node_modules/ansi-styles
-  Package: https://www.npmjs.com/package/ansi-styles/v/4.3.0
-  Archive: https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz
-  Integrity: sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==
-cliui@7.0.4 | development | ISC
-  Lockfile path: node_modules/code-suggester/node_modules/cliui
-  Package: https://www.npmjs.com/package/cliui/v/7.0.4
-  Archive: https://registry.npmjs.org/cliui/-/cliui-7.0.4.tgz
-  Integrity: sha512-OcRE68cOsVMXp1Yvonl/fzkQOyjLSu/8bhPDfQt0e0/Eb283TKP20Fs2MqoPsr9SwA595rRCA+QMzYc9nBP+JQ==
-diff@8.0.4 | development | BSD-3-Clause
-  Lockfile path: node_modules/code-suggester/node_modules/diff
-  Package: https://www.npmjs.com/package/diff/v/8.0.4
-  Archive: https://registry.npmjs.org/diff/-/diff-8.0.4.tgz
-  Integrity: sha512-DPi0FmjiSU5EvQV0++GFDOJ9ASQUVFh5kD+OzOnYdi7n3Wpm9hWWGfB/O2blfHcMVTL5WkQXSnRiK9makhrcnw==
-emoji-regex@8.0.0 | development | MIT
-  Lockfile path: node_modules/code-suggester/node_modules/emoji-regex
-  Package: https://www.npmjs.com/package/emoji-regex/v/8.0.0
-  Archive: https://registry.npmjs.org/emoji-regex/-/emoji-regex-8.0.0.tgz
-  Integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==
-is-fullwidth-code-point@3.0.0 | development | MIT
-  Lockfile path: node_modules/code-suggester/node_modules/is-fullwidth-code-point
-  Package: https://www.npmjs.com/package/is-fullwidth-code-point/v/3.0.0
-  Archive: https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz
-  Integrity: sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg==
-string-width@4.2.3 | development | MIT
-  Lockfile path: node_modules/code-suggester/node_modules/string-width
-  Package: https://www.npmjs.com/package/string-width/v/4.2.3
-  Archive: https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz
-  Integrity: sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
-strip-ansi@6.0.1 | development | MIT
-  Lockfile path: node_modules/code-suggester/node_modules/strip-ansi
-  Package: https://www.npmjs.com/package/strip-ansi/v/6.0.1
-  Archive: https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz
-  Integrity: sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
-wrap-ansi@7.0.0 | development | MIT
-  Lockfile path: node_modules/code-suggester/node_modules/wrap-ansi
-  Package: https://www.npmjs.com/package/wrap-ansi/v/7.0.0
-  Archive: https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz
-  Integrity: sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
-yargs@16.2.2 | development | MIT
-  Lockfile path: node_modules/code-suggester/node_modules/yargs
-  Package: https://www.npmjs.com/package/yargs/v/16.2.2
-  Archive: https://registry.npmjs.org/yargs/-/yargs-16.2.2.tgz
-  Integrity: sha512-Nt9ZJjXTv5R8MHbqby/wXQ6Gi0Bb3TcYZkR1bzuL4yB2OxWPkXknz513gEF0GoA6tn00UpbPvERW8rzCuWCA6w==
 color-convert@2.0.1 | development | MIT
   Lockfile path: node_modules/color-convert
   Package: https://www.npmjs.com/package/color-convert/v/2.0.1
@@ -3585,11 +3520,6 @@ pako@1.0.11 | runtime | (MIT AND Zlib)
   Package: https://www.npmjs.com/package/pako/v/1.0.11
   Archive: https://registry.npmjs.org/pako/-/pako-1.0.11.tgz
   Integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==
-parse-diff@0.11.1 | development | MIT
-  Lockfile path: node_modules/parse-diff
-  Package: https://www.npmjs.com/package/parse-diff/v/0.11.1
-  Archive: https://registry.npmjs.org/parse-diff/-/parse-diff-0.11.1.tgz
-  Integrity: sha512-Oq4j8LAOPOcssanQkIjxosjATBIEJhCxMCxPhMu+Ci4wdNmAEdx0O+a7gzbR2PyKXgKPvRLIN5g224+dJAsKHA==
 parse-github-repo-url@1.4.1 | development | MIT
   Lockfile path: node_modules/parse-github-repo-url
   Package: https://www.npmjs.com/package/parse-github-repo-url/v/1.4.1
@@ -3840,11 +3770,11 @@ regex-utilities@2.3.0 | development | MIT
   Package: https://www.npmjs.com/package/regex-utilities/v/2.3.0
   Archive: https://registry.npmjs.org/regex-utilities/-/regex-utilities-2.3.0.tgz
   Integrity: sha512-8VhliFJAWRaUiVvREIiW2NXXTmHs4vMNnSzuJVhscgmGav3g9VDxLrQndI3dZZVVdp0ZO/5v0xmX516/7M9cng==
-release-please@17.3.0 | development | Apache-2.0
+release-please@17.11.2 | development | Apache-2.0
   Lockfile path: node_modules/release-please
-  Package: https://www.npmjs.com/package/release-please/v/17.3.0
-  Archive: https://registry.npmjs.org/release-please/-/release-please-17.3.0.tgz
-  Integrity: sha512-dB7HsFUpAvU1Wj9RGCINUz8Zi2qQDZiGbDEEVnJ7baNfJmk5XdYhuUFL6RcuDGjReGhp1gzY8Tc2g7vHlM4zpg==
+  Package: https://www.npmjs.com/package/release-please/v/17.11.2
+  Archive: https://registry.npmjs.org/release-please/-/release-please-17.11.2.tgz
+  Integrity: sha512-we0+NgyHjvczxrilD6aujnRNuASd65Jem0dY5evevxSZvz8BnKnB/QRN3UzGA229fcV09lKCYbqeE9HgkXzGmA==
 @types/unist@2.0.11 | development | MIT
   Lockfile path: node_modules/release-please/node_modules/@types/unist
   Package: https://www.npmjs.com/package/@types/unist/v/2.0.11

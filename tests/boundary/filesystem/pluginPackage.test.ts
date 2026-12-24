@@ -58,7 +58,81 @@ it("preserves locked runtime facts and optional dependencies without mutating so
   });
 });
 
-it("refuses to discard a security override when the package is also used at runtime", () => {
+it("keeps an optional dependency out of the published dependency map", () => {
+  const { manifest, lock } = fixture();
+  const dependencies = { runtime: "1.0.0", optional: "1.0.0" };
+  const packed = pluginPackageMetadata(
+    { ...manifest, optionalDependencies: { optional: "1.0.0" } },
+    {
+      ...lock,
+      packages: {
+        ...lock.packages,
+        "": {
+          ...lock.packages[""],
+          dependencies,
+          optionalDependencies: { optional: "1.0.0" },
+        },
+      },
+    },
+  );
+  expect(packed.packageJson).toMatchObject({
+    dependencies: { runtime: "1.0.0" },
+    optionalDependencies: { optional: "1.0.0" },
+  });
+  expect(packed.shrinkwrap.packages[""]).toMatchObject({
+    dependencies: { runtime: "1.0.0" },
+    optionalDependencies: { optional: "1.0.0" },
+  });
+  expect(dependencies).toEqual({ runtime: "1.0.0", optional: "1.0.0" });
+});
+
+it("keeps a direct runtime pin that the lock already records", () => {
+  const { manifest, lock } = fixture();
+  const packages: Record<string, Record<string, unknown>> = lock.packages;
+  packages["node_modules/runtime"] = {
+    ...packages["node_modules/runtime"],
+    devOptional: true,
+  };
+  const packed = pluginPackageMetadata(
+    { ...manifest, overrides: { runtime: "1.0.0" } },
+    lock,
+  );
+  expect(packed.packageJson.overrides).toEqual({ runtime: "1.0.0" });
+});
+
+it("publishes an override pin npm recorded as a development package", () => {
+  const { manifest, lock } = fixture();
+  const packages: Record<string, Record<string, unknown>> = lock.packages;
+  packages["node_modules/runtime"] = {
+    ...packages["node_modules/runtime"],
+    optional: true,
+    dependencies: { builder: "^1.0.0" },
+  };
+  packages["node_modules/builder"] = {
+    ...packages["node_modules/builder"],
+    dev: true,
+    dependencies: { nested: "2.0.0" },
+  };
+  packages["node_modules/nested"] = {
+    version: "2.0.0",
+    dev: true,
+  };
+  const packed = pluginPackageMetadata(
+    { ...manifest, overrides: { builder: "1.0.0" } },
+    lock,
+  );
+  expect(packed.packageJson.overrides).toEqual({ builder: "1.0.0" });
+  expect(packed.shrinkwrap.packages["node_modules/builder"]).toEqual({
+    version: "1.0.0",
+    dependencies: { nested: "2.0.0" },
+  });
+  expect(packed.shrinkwrap.packages["node_modules/nested"]).toEqual({
+    version: "2.0.0",
+  });
+  expect(lock.packages["node_modules/builder"].dev).toBe(true);
+});
+
+it("refuses to discard a nested override when the package is also used at runtime", () => {
   const { manifest, lock } = fixture();
   lock.packages["node_modules/builder"].dev = false;
   expect(() => pluginPackageMetadata(manifest, lock)).toThrow(

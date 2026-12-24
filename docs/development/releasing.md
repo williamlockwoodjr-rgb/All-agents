@@ -103,7 +103,7 @@ already have been updated. After correcting the setting, trigger a fresh main
 push to regenerate the proposal; rerunning the old push uses its original SHA
 and may not reflect newer main commits.
 
-The controller applies `patches/release-please+17.3.0.patch` only when invoked;
+The controller applies `patches/release-please+17.11.2.patch` only when invoked;
 normal dependency installation and published-package installation do not apply it.
 The patch avoids commit-file backfills, associated PR file lists and path splitting
 for a single root Node package with the default changelog, default or
@@ -404,8 +404,10 @@ package requires a reviewed correction and a new version.
 Package verification selects files with npm, then packs an owned staging directory.
 The release manifest omits development dependencies and development-only overrides;
 its generated `npm-shrinkwrap.json` preserves the runtime dependency resolutions
-and integrity values from `package-lock.json`. Runtime or unresolved overrides
-fail packaging rather than being dropped. Source metadata is never rewritten.
+and integrity values from `package-lock.json`. A direct override pin that also
+covers an optional runtime package stays in the manifest, because npm otherwise
+resolves that package from the dependent's range instead of the locked version.
+Nested or unresolved runtime overrides fail packaging rather than being dropped. Source metadata is never rewritten.
 The archive bundles production dependencies because Codex fetches npm plugins
 without installing dependencies. The producer includes all locked PTY platform
 archives after checking their integrity, without re-resolving the runtime tree.

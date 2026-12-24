@@ -18,6 +18,18 @@ it.each([
   expect(decodeOpenStepPropertyList(text)).toEqual(parseOpenStep(text));
 });
 
+it("keeps coercible compound keys that plist 5.1 rejects as object keys", () => {
+  expect(
+    decodeOpenStepPropertyList(
+      "{ (one, two) = array; { nested = key; } = object; <01ff> = data; }",
+    ),
+  ).toEqual({
+    "one,two": "array",
+    "[object Object]": "object",
+    "1,255": "data",
+  });
+});
+
 const syntaxFailure = (read: () => unknown): Error => {
   try {
     read();
