@@ -506,19 +506,32 @@ it("binds npm and MCP publication to the same immutable release SHA", async () =
   );
   expect(workflow.jobs.publish.needs).toContain("merged-release");
   expect(workflow.jobs["publish-mcp"].needs).toContain("merged-release");
-  for (const job of [
-    workflow.jobs.rehearsal,
-    workflow.jobs.publish,
-    workflow.jobs["publish-mcp"],
-  ]) {
+  for (const job of [workflow.jobs.rehearsal, workflow.jobs.publish]) {
     const checkout = job.steps.find((step) =>
       step.uses?.startsWith("actions/checkout@"),
     );
     expect(checkout?.with).toMatchObject({
-      ref: "${{ needs.merged-release.outputs.sha || needs.release-please.outputs.sha }}",
+      ref: "${{ github.event.pull_request.merge_commit_sha || github.sha }}",
       "persist-credentials": false,
     });
+    const verify = job.steps.find(
+      (step) => step.name === "Verify checkout matches the qualified release",
+    );
+    expect(verify?.env).toMatchObject({
+      QUALIFIED_SHA:
+        "${{ needs.merged-release.outputs.sha || needs.release-please.outputs.sha }}",
+    });
+    expect(verify?.run).toContain(
+      '[[ "$(git rev-parse HEAD)" == "$QUALIFIED_SHA" ]]',
+    );
   }
+  const mcpCheckout = workflow.jobs["publish-mcp"].steps.find((step) =>
+    step.uses?.startsWith("actions/checkout@"),
+  );
+  expect(mcpCheckout?.with).toMatchObject({
+    ref: "${{ needs.merged-release.outputs.sha || needs.release-please.outputs.sha }}",
+    "persist-credentials": false,
+  });
   const preparation = [
     "Check out release pull request",
     "Set up Node.js for generated documentation",
@@ -936,6 +949,9 @@ it("rehearses the qualified archive before npm authority and retains registry ve
   expect(
     publish.steps.filter((step) => step.run).map((step) => step.run),
   ).toEqual([
+    expect.stringContaining(
+      '[[ "$(git rev-parse HEAD)" == "$QUALIFIED_SHA" ]]',
+    ),
     "node scripts/ci/prepare-npm-publication.mjs",
     expect.stringContaining(
       "npm publish .cache/verified-package/package.tgz --ignore-scripts",
