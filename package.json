@@ -413,7 +413,7 @@
       "qs": "6.16.1"
     },
     "vitepress": {
-      "vite": "6.4.5"
+      "vite": "6.4.6"
     }
   },
   "devDependencies": {
@@ -451,6 +451,6 @@
     "frida": "17.30.0"
   },
   "allowScripts": {
-    "frida@17.23.2": true
+    "frida@17.30.0": true
   }
 }

@@ -43,7 +43,7 @@ only license and author metadata: their missing original copyright documents
 remain explicitly identified in the runtime texts. Do not describe those
 entries as complete recovered attribution.
 
-`frida@17.23.2` also lacks an original standalone notice in its npm archive and
+`frida@17.30.0` also lacks an original standalone notice in its npm archive and
 tagged Node source. Its declared license and the preserved licensing supplements
 are recorded explicitly without inferring a copyright holder or year.
 
